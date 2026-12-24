@@ -102,6 +102,8 @@
   .chk input { accent-color: var(--blue); margin: 0; }
   .chk .dim { color: var(--tx3); margin-left: auto; }
   .chk.tg { justify-content: space-between; cursor: pointer; height: 32px; }
+  .chk.tg > span:first-child { flex: 1; }
+  .chk.tg > :not(:first-child):not(input):not(i) { margin-left: 0; margin-right: 4px; }
   .chk.tg input { position: absolute; opacity: 0; pointer-events: none; }
   .chk.tg i { width: 28px; height: 16px; border-radius: 8px; background: var(--line2); position: relative; flex: none; transition: .15s; }
   .chk.tg i::after { content: ''; position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; border-radius: 50%; background: #fff; transition: .15s; box-shadow: 0 1px 2px #0003; }
@@ -312,7 +314,8 @@
   .panel.right .tfont .ff { flex: 1; position: relative; }
   .panel.right .tfont .ff select { appearance: none; -webkit-appearance: none; }
   .panel.right .tfont .fs { width: 92px; flex: none; }
-  .panel.right .tfont .fs input { width: 100%; }
+  .panel.right .tfont .fs input { width: 100%; min-width: 0; }
+  .panel.right .tfont .fz0 { border: 0; background: none; color: var(--blue); padding: 0 0 0 4px; cursor: pointer; font-size: 13px; }
   .panel.right .tcol { margin-top: 4px; }
   .panel.right .cpick { flex: 1; gap: 8px; }
   .panel.right .cpick input[type=color] { width: 22px; height: 22px; padding: 0; border: 0; border-radius: 50%; background: none; flex: none; cursor: pointer; }
@@ -1670,10 +1673,8 @@ function blockPanel(b) {
       const tk = ui.sel && tks.includes(ui.sel.f) ? ui.sel.f : tks.includes('title') ? 'title' : tks[0]
       const fs = fxState(b, tk)
       h += `<div class="sec"><div class="sech">텍스트<span class="sp"></span><small>${LABEL[tk] || tk}</small></div>
-      <div class="tools2"><div class="seg ico fx">${[['b', '두껍게 ⌘B', RI.bold, fs.b], ['i', '기울임 ⌘I', RI.italic, fs.i]].map(([v, n, ic, on]) => `<button class="${on ? 'on' : ''}" data-fx="${v}" data-fk="${tk}" title="${n}" aria-label="${n}">${ic}</button>`).join('')}</div>
-      <div class="fxtabs">${tks.map((k) => `<button class="${k === tk ? 'on' : ''}" data-fsel="${k}">${LABEL[k] || k}</button>`).join('')}</div></div>
-      ${(() => { const fx = (styleOf(b).fx || {})[tk] || {}; const dv = ui.dev; const own = fx[dv]; const autoMo = dv === 'mo' && !fx.mo && fx.pc; return `<div class="tfont"><div class="field ff"><select data-fxfont="${tk}" aria-label="글꼴">${FONTS.map(([v, n]) => `<option value="${v}"${(fx.font || '') === v ? ' selected' : ''}>${n}</option>`).join('')}</select><span>▾</span></div><div class="field fs" title="${dv === 'pc' ? 'PC' : '모바일'} 글자 크기"><input type="number" min="8" max="160" data-fxsize="${tk}" value="${own || ''}" placeholder="${fs.size}"><span>px</span></div></div>
-      <div class="tcap"><span>글꼴 · ${FONTS.find(([v]) => v === (fx.font || ''))[1]}</span><span>크기 · ${dv === 'pc' ? 'PC' : '모바일'} ${own ? own + 'px' : autoMo ? `${fs.size}px · 자동` : `${fs.size}px · 기본`}${own ? ` <span class="lnk" data-fxsize0="${tk}" title="디자인 기본 크기로">↺</span>` : ''}</span></div>
+      <div class="tools2"><div class="seg ico fx">${[['b', '두껍게 ⌘B', RI.bold, fs.b], ['i', '기울임 ⌘I', RI.italic, fs.i]].map(([v, n, ic, on]) => `<button class="${on ? 'on' : ''}" data-fx="${v}" data-fk="${tk}" title="${n}" aria-label="${n}">${ic}</button>`).join('')}</div></div>
+      ${(() => { const fx = (styleOf(b).fx || {})[tk] || {}; const dv = ui.dev; const own = fx[dv]; return `<div class="tfont"><div class="field ff"><select data-fxfont="${tk}" aria-label="글꼴">${FONTS.map(([v, n]) => `<option value="${v}"${(fx.font || '') === v ? ' selected' : ''}>${n}</option>`).join('')}</select><span>▾</span></div><div class="field fs" title="${dv === 'pc' ? 'PC' : '모바일'} 글자 크기"><input type="number" min="8" max="160" data-fxsize="${tk}" value="${own || ''}" placeholder="${fs.size}"><span>px</span>${own ? `<button class="fz0" data-fxsize0="${tk}" title="디자인 기본 크기로">↺</button>` : ''}</div></div>
       <div class="row tcol"><label>글자색</label><div class="field cpick"><input type="color" data-fxcolor="${tk}" value="${fx.c || fs.color}" aria-label="글자색 직접 고르기"><span>${(fx.c || fs.color).toUpperCase()}</span></div></div>
       <div class="swatches">${TCOLORS.map((c) => `<button class="sw${(fx.c || '') === c ? ' on' : ''}" data-fxc="${c}" data-fk="${tk}" title="${c || '디자인 기본'}" style="background:${c || 'linear-gradient(135deg,#fff 45%,#f24822 45% 55%,#fff 55%)'}"></button>`).join('')}</div>` })()}
       <div class="note">캔버스에서 글을 눌러도 그 글이 골라져요. 크기는 지금 보는 화면(${ui.dev === 'pc' ? 'PC' : '모바일'})에만 적용되고, 모바일을 따로 안 정하면 PC 크기에 맞춰 줄어요.</div></div>`
@@ -1753,12 +1754,12 @@ function floatPanel(k) {
   }
   h += `</div>`
   if (k === 'quick') {
-    h += `<div class="sec"><div class="sech">버튼<span class="sp"></span><small>위에서부터 순서대로</small></div>${Object.keys(QUICK).map((key) => `<label class="chk"><input type="checkbox" data-item="${key}" ${f.items[key] ? 'checked' : ''}>${QUICK[key][1]}${dupWarn('quick', key)}</label>`).join('')}
+    h += `<div class="sec"><div class="sech">버튼<span class="sp"></span><small>위에서부터 순서대로</small></div>${Object.keys(QUICK).map((key) => `<label class="chk tg"><span>${QUICK[key][1]}</span>${dupWarn('quick', key)}<input type="checkbox" data-item="${key}" ${f.items[key] ? 'checked' : ''}><i></i></label>`).join('')}
       <div class="row"><label>방향</label><div class="seg"><button class="${f.dir === 'v' ? 'on' : ''}" data-dir="v">세로</button><button class="${f.dir === 'h' ? 'on' : ''}" data-dir="h">가로</button></div></div>
       <div class="note">휴대폰에서는 작은 가로 막대로 보여요.</div></div>`
   }
   if (k === 'btns') {
-    h += `<div class="sec"><div class="sech">버튼</div>${Object.keys(BTN).map((key) => `<label class="chk"><input type="checkbox" data-item="${key}" ${f.items[key] ? 'checked' : ''}>${BTN[key][2]}${key === 'call' ? `<span class="dim">${esc(doc.site.phone)}</span>` : ''}${dupWarn('btns', key)}</label>`).join('')}
+    h += `<div class="sec"><div class="sech">버튼</div>${Object.keys(BTN).map((key) => `<label class="chk tg"><span>${BTN[key][2]}</span>${key === 'call' ? `<span class="dim">${esc(doc.site.phone)}</span>` : ''}${dupWarn('btns', key)}<input type="checkbox" data-item="${key}" ${f.items[key] ? 'checked' : ''}><i></i></label>`).join('')}
       <div class="note">버튼은 한 묶음으로 같이 움직여요. 전화번호는 사이트 기본정보에서 가져와요.</div></div>`
   }
   if (k === 'popup') {
