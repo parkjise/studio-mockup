@@ -2308,7 +2308,13 @@ canvas.addEventListener('pointerup', (e) => {
   }
   if (d.kind === 'nd' || d.kind === 'ndh' || d.kind === 'mv') {
     $$('.nguide,.ndtag').forEach((g) => g.remove())
-    if (!d.moved || !d.cur) return
+    if (!d.moved || !d.cur) {
+      // 끌기를 잡느라 클릭이 캔버스로 가므로 여기서 바로 고른다
+      suppressClick = true
+      setTimeout(() => (suppressClick = false), 0)
+      const f = d.kind === 'mv' ? d.key : d.n.k
+      return select({ k: 'block', id: d.b.id, f }, d.dev)
+    }
     const lab = d.kind === 'mv' ? (d.key.startsWith('btn') ? '버튼' : fieldLabel(d.b, d.key)) : NODE_DEF[d.n.t].lab
     const where = d.dev === 'mo' ? '모바일에서 ' : ''
     if (d.kind === 'mv') return setMv(d.b, d.key, d.dev, d.cur.x || d.cur.y ? d.cur : null, d.cur.x || d.cur.y ? `${where}${eul(lab)} 옮겼어요` : `${eul(lab)} 원래 자리로 옮겼어요`)
