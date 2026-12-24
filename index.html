@@ -152,12 +152,22 @@
   .dcard .tn small { display: block; color: var(--tx2); font-weight: 400; font-size: 11px; }
   .dcard .star { color: var(--purple); font-size: 15px; }
   .dcard.purple .th { box-shadow: 0 0 0 1px #e2d0ff; }
-  .egrid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin: 0 6px 12px; }
-  .egrid button { height: 70px; border: 1px solid var(--line); background: #fff; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 11px; color: var(--tx); }
-  .egrid button:hover { border-color: var(--blue); color: var(--blue-tx); }
-  .egrid button.off { opacity: .45; }
-  .egrid svg { width: 18px; height: 18px; }
-  .egrid .ic2 { font-size: 16px; line-height: 18px; color: var(--blue); }
+  .egrid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 6px 16px; }
+  .egrid button { height: 73px; border: 1px solid #eceef3; background: #f8f9fb; border-radius: 7px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; font-size: 12px; font-weight: 550; color: #212125; }
+  .egrid button:hover { background: #f0f1f5; border-color: #dfe2ea; }
+  .egrid button.off { opacity: .5; }
+  .egrid button.off small { color: var(--blue-tx); }
+  .egrid button small { font-size: 10px; font-weight: 400; color: var(--tx2); margin-top: -5px; }
+  .egrid svg { width: 23px; height: 23px; fill: currentColor; }
+  .h3x { display: flex; align-items: center; margin: 4px 6px 10px; font: 700 13px/1.5 inherit; }
+  .h3x span { flex: 1; font-weight: 700; font-size: 13px; }
+  .h3x small { font-weight: 400; font-size: 11px; color: var(--tx2); }
+  .h3x button { border: 0; background: none; color: #0878e7; font-weight: 550; font-size: 12px; padding: 0; }
+  .pgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 6px 16px; }
+  .pgrid button { aspect-ratio: 4 / 3; border: 0; padding: 0; border-radius: 7px; background: center/cover; }
+  .pgrid button:hover { box-shadow: 0 0 0 2px var(--blue); }
+  .tip { display: flex; gap: 10px; margin: 0 6px 16px; padding: 13px; border-radius: 9px; background: #f6f5ff; color: #6450ba; line-height: 1.55; }
+  .tip svg { width: 17px; height: 17px; fill: currentColor; flex: none; margin-top: 1px; }
   .mgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 0 6px 12px; }
   .mgrid button { aspect-ratio: 1; border: 0; border-radius: 6px; background: center/cover; padding: 0; box-shadow: 0 0 0 1px #0000001a; }
   .mgrid button:hover, .mgrid button.on { box-shadow: 0 0 0 2px var(--blue); }
@@ -547,6 +557,22 @@ const LI = {
   T: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5h14M12 5v15"/></svg>',
   btn: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3l12 7-5.2 1.4L10 17z"/><path d="M14 15l4 5" stroke="currentColor" stroke-width="2"/></svg>',
 }
+/* 요소 아이콘 — 글 · 제목 · 버튼 · 이미지 · 구분선 · 목록 · 단 · 이동은 Remix Icon (Apache-2.0), 나머지는 같은 굵기로 그림 */
+const EI = {
+  text: '<svg viewBox="0 0 24 24"><path d="M13 6V21H11V6H5V4H19V6H13Z"/></svg>',
+  heading: '<svg viewBox="0 0 24 24"><path d="M17 11V4H19V21H17V13H7V21H5V4H7V11H17Z"/></svg>',
+  cursor: '<svg viewBox="0 0 24 24"><path d="M15.3873 13.4975L17.9403 20.5117L13.2418 22.2218L10.6889 15.2076L6.79004 17.6529L8.4086 1.63318L19.9457 12.8646L15.3873 13.4975ZM15.3768 19.3163L12.6618 11.8568L15.6212 11.4459L9.98201 5.9561L9.19088 13.7863L11.7221 12.1988L14.4371 19.6583L15.3768 19.3163Z"/></svg>',
+  image: '<svg viewBox="0 0 24 24"><path d="M2.9918 21C2.44405 21 2 20.5551 2 20.0066V3.9934C2 3.44476 2.45531 3 2.9918 3H21.0082C21.556 3 22 3.44495 22 3.9934V20.0066C22 20.5552 21.5447 21 21.0082 21H2.9918ZM20 15V5H4V19L14 9L20 15ZM20 17.8284L14 11.8284L6.82843 19H20V17.8284ZM8 11C6.89543 11 6 10.1046 6 9C6 7.89543 6.89543 7 8 7C9.10457 7 10 7.89543 10 9C10 10.1046 9.10457 11 8 11Z"/></svg>',
+  sep: '<svg viewBox="0 0 24 24"><path d="M2 11H4V13H2V11ZM6 11H18V13H6V11ZM20 11H22V13H20V11Z"/></svg>',
+  list: '<svg viewBox="0 0 24 24"><path d="M19 22H5C3.34315 22 2 20.6569 2 19V3C2 2.44772 2.44772 2 3 2H17C17.5523 2 18 2.44772 18 3V15H22V19C22 20.6569 20.6569 22 19 22ZM18 17V19C18 19.5523 18.4477 20 19 20C19.5523 20 20 19.5523 20 19V17H18ZM16 20V4H4V19C4 19.5523 4.44772 20 5 20H16ZM6 7H14V9H6V7ZM6 11H14V13H6V11ZM6 15H11V17H6V15Z"/></svg>',
+  cols: '<svg viewBox="0 0 24 24"><path d="M11 5H5V19H11V5ZM13 5V19H19V5H13ZM4 3H20C20.5523 3 21 3.44772 21 4V20C21 20.5523 20.5523 21 20 21H4C3.44772 21 3 20.5523 3 20V4C3 3.44772 3.44772 3 4 3Z"/></svg>',
+  move: '<svg viewBox="0 0 24 24"><path d="M11 11V5.82843L9.17157 7.65685L7.75736 6.24264L12 2L16.2426 6.24264L14.8284 7.65685L13 5.82843V11H18.1716L16.3431 9.17157L17.7574 7.75736L22 12L17.7574 16.2426L16.3431 14.8284L18.1716 13H13V18.1716L14.8284 16.3431L16.2426 17.7574L12 22L7.75736 17.7574L9.17157 16.3431L11 18.1716V13H5.82843L7.65685 14.8284L6.24264 16.2426L2 12L6.24264 7.75736L7.65685 9.17157L5.82843 11H11Z"/></svg>',
+  pin: '<svg viewBox="0 0 24 24"><path d="M12 23.7l-6.4-6.4a9 9 0 1112.8 0zm4.9-7.8a7 7 0 10-9.9 0l4.9 5zM12 13a2 2 0 110-4 2 2 0 010 4zm0 2a4 4 0 100-8 4 4 0 000 8z"/></svg>',
+  grid: '<svg viewBox="0 0 24 24"><path d="M3 3h8v8H3zm2 2v4h4V5zm8-2h8v8h-8zm2 2v4h4V5zM3 13h8v8H3zm2 2v4h4v-4zm8-2h8v8h-8zm2 2v4h4v-4z"/></svg>',
+  quick: '<svg viewBox="0 0 24 24"><path d="M9 2h6a3 3 0 013 3v14a3 3 0 01-3 3H9a3 3 0 01-3-3V5a3 3 0 013-3zm0 2a1 1 0 00-1 1v14a1 1 0 001 1h6a1 1 0 001-1V5a1 1 0 00-1-1zm1.5 2.5h3v3h-3zm0 4.5h3v3h-3zm0 4.5h3v3h-3z"/></svg>',
+  chat: '<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 11-4.6 18.9L2 22l1.1-5.4A10 10 0 0112 2zm0 2a8 8 0 00-6.9 12l.3.6-.6 2.8 2.8-.6.6.3A8 8 0 1012 4zm-4 7h2v2H8zm3 0h2v2h-2zm3 0h2v2h-2z"/></svg>',
+  popup: '<svg viewBox="0 0 24 24"><path d="M3 3h18a1 1 0 011 1v16a1 1 0 01-1 1H3a1 1 0 01-1-1V4a1 1 0 011-1zm1 2v14h16V5zm3 3h10v6H7zm8.3-1.7l1.4-1.4 1.4 1.4-1.4 1.4z"/></svg>',
+}
 const FIELD_ICON = (k) => (k.startsWith('btn') ? LI.btn : k === 'title' ? LI.H : LI.T)
 const ICON = { hero: '▣', intro: '◫', cards: '▦', notice: '☰', text: '¶', list: '≣', map: '⌖', sub: '▭', cta: '◇', header: '#', footer: '#', btns: '⬭', divider: '—', image: '▨' }
 const TYPE_NAME = { hero: '메인 비주얼', intro: '소개', cards: '메뉴 카드', notice: '소식 목록', text: '글', list: '메뉴판', map: '지도 · 오시는 길', sub: '서브 상단 이미지', cta: '예약 안내 띠', btns: '버튼', divider: '구분선', image: '이미지' }
@@ -922,12 +948,13 @@ function renderLeft() {
     if (!list.length && (ui.dchip || 0) === 2) h += `<div class="note" style="margin:0 6px">고친 블록을 오른쪽 <b>내 디자인 저장</b>으로 모아 두는 곳이에요. 2단계(2027-03)에서 열려요.</div>`
     else if (!list.length) h += `<div class="note" style="margin:0 6px">맞는 디자인이 없어요.</div>`
   } else if (lt === 'elem') {
-    h += `<div class="h3">기본 블록<small>위아래로 쌓여요</small></div><div class="egrid">`
-    const EL = [['text', LI.T, '글'], ['hero', LI.H, '큰 제목'], ['notice', '<span class="ic2">☰</span>', '소식 목록'], ['map', '<span class="ic2">⌖</span>', '지도'], ['cards', '<span class="ic2">▦</span>', '카드'], ['intro', '<span class="ic2">◫</span>', '사진 + 글'], ['btns', LI.btn, '버튼'], ['divider', '<span class="ic2">—</span>', '구분선'], ['image', '<span class="ic2">▨</span>', '이미지']]
-    h += EL.map(([t, ic, n]) => `<button data-add="${t}">${ic}${n}</button>`).join('') + `</div>`
-    h += `<div class="h3">떠 있는 요소<small>끌어서 옮겨요</small></div><div class="egrid">`
-    for (const [k, f] of Object.entries(doc.floats)) h += `<button class="${f.on ? '' : 'off'}" data-addf="${k}"><span class="ic2">${f.icon}</span>${esc(f.name.split(' · ')[0])}</button>`
-    h += `</div><div class="note" style="margin:0 6px">본문 블록은 쌓기만 해서 휴대폰에서도 깨지지 않아요. 퀵메뉴 · 팝업 · 떠 있는 버튼만 자유롭게 옮겨요.</div>`
+    const EL = [['hero', EI.heading, '큰 제목'], ['text', EI.text, '글'], ['btns', EI.cursor, '버튼'], ['image', EI.image, '이미지'], ['divider', EI.sep, '구분선'], ['intro', EI.cols, '사진 + 글'], ['cards', EI.grid, '카드'], ['notice', EI.list, '소식 목록'], ['map', EI.pin, '지도']]
+    h += `<div class="h3x"><span>기본 요소</span><small>위아래로 쌓여요</small></div><div class="egrid">${EL.map(([t, ic, n]) => `<button data-add="${t}">${ic}${n}</button>`).join('')}</div>`
+    const FI = { quick: EI.quick, btns: EI.chat, popup: EI.popup }
+    h += `<div class="h3x"><span>떠 있는 요소</span><small>끌어서 옮겨요</small></div><div class="egrid">`
+    for (const [k, f] of Object.entries(doc.floats)) h += `<button class="${f.on ? '' : 'off'}" data-addf="${k}">${FI[k] || EI.popup}${esc(f.name.split(' · ')[0])}${f.on ? '' : '<small>눌러서 켜기</small>'}</button>`
+    h += `</div><div class="h3x"><span>사진</span><button data-ltab="media">전체 보기</button></div><div class="pgrid">${['pasta-making', 'dish-pappardelle', 'dish-burrata', 'dish-fish'].map((im) => `<button data-addimg="${im}" title="이미지 블록으로 넣기" style="background-image:url(${IMG}${im}.webp)"></button>`).join('')}</div>`
+    h += `<div class="tip">${EI.move}<span>요소를 누르면 ${ui.sel && ui.sel.k === 'block' ? '선택한 블록 아래에' : '페이지 끝에'} 쌓여요. 퀵메뉴 · 떠 있는 버튼 · 팝업만 캔버스에서 끌어 옮겨요.</span></div>`
   } else if (lt === 'layers') {
     // 레이어
     h += `<div class="grp"><span class="sp">${esc(p.name)} 페이지</span><button class="ib" data-act="foldAll" title="전체 접기 또는 펼치기">${LI.fold}</button></div><div class="tree">`
@@ -1531,6 +1558,8 @@ $('#left').addEventListener('click', (e) => {
     if (!sb || (sb.t !== 'sub' && sb.t !== 'image')) return toast('사진이 있는 블록을 먼저 고르세요')
     return change(() => { sb.img = ph.dataset.photo }, '사진을 바꿨어요')
   }
+  const ai2 = t.closest('[data-addimg]')
+  if (ai2) { addBlock('image'); const nb = findBlock(ui.sel && ui.sel.id); if (nb && nb.t === 'image') { nb.img = ai2.dataset.addimg; render() } return }
   const adm = t.closest('[data-admin]')
   if (adm) return toast(`관리자 화면의 ${adm.dataset.admin} 메뉴로 이동해요 (목업)`)
   const pg = t.closest('[data-page]')
