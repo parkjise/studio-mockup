@@ -50,6 +50,16 @@
   #top .outline { border: 1px solid var(--line); }
   #top .primary { background: var(--blue); color: #fff; padding: 0 14px; }
   #top .primary:hover { background: #0b8ae6; }
+  #top .pvname { font-weight: 600; padding: 0 4px; }
+  #top .pvtag { background: #eef1ff; color: var(--blue-tx); border-radius: 99px; padding: 3px 9px; font-weight: 600; font-size: 11px; }
+  #pvstage { position: fixed; left: 0; right: 0; top: 52px; bottom: 0; z-index: 15; background: #e9e9ee; overflow: hidden; display: flex; justify-content: center; align-items: flex-start; }
+  #pvstage.mo { align-items: center; }
+  #pvstage .pvwrap { position: relative; flex: none; }
+  #pvstage .frame { --inv: 1; left: 0; top: 0; }
+  #pvstage.mo .frame { border-radius: 28px; overflow: hidden; box-shadow: 0 0 0 10px #1e1e21, 0 20px 60px #0003; }
+  #pvstage .t-header nav span, #pvstage .t-header .lg, #pvstage .cta-btn, #pvstage .bb, #pvstage .rv, #pvstage .fl i, #pvstage .pf span, #pvstage .t-notice li { cursor: pointer; }
+  body.pvmode .toast { z-index: 30; }
+  body.pvmode .hintbar, body.pvmode .toolbar, body.pvmode .zoombox, body.pvmode .tipx { display: none !important; }
   @media (max-width: 1180px) { #top .brand, #top .save span { display: none; } }
 
   /* ── 패널 공통 ─────────────────────────── */
@@ -1970,6 +1980,12 @@ const SVG = {
   globe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg>',
 }
 function renderTop() {
+  if (ui.pv) {
+    $('#top').innerHTML = `<div class="row"><div class="logo">${SVG.logo}</div><b class="brand">Studio</b><div class="sep"></div><span class="pvname">${esc(doc.site.name)} · ${esc(curPage().name)}</span><span class="pvtag">미리보기</span></div>
+    <div class="tools">${[['pc', 'PC'], ['mo', '모바일']].map(([k, n]) => `<button class="${ui.pv === k ? 'on' : ''}" data-pvd="${k}" title="${n}">${SVG[k]}</button>`).join('')}</div>
+    <div class="row"><span class="save">공개 전 화면이에요 · Esc</span><button class="primary" data-act="pvExit">편집으로 돌아가기</button></div>`
+    return
+  }
   const v = ui.frames.pc && ui.frames.mo ? 'both' : ui.frames.pc ? 'pc' : 'mo'
   const tb = (k, tip) => `<button class="${v === k ? 'on' : ''}" data-view="${k}" title="${tip}">${SVG[k]}</button>`
   $('#top').innerHTML = `<div class="row"><div class="logo">${SVG.logo}</div><b class="brand">Studio</b><div class="sep"></div><button class="site" data-act="site" title="사이트 바꾸기">${esc(doc.site.name)} ▾</button><div class="sep"></div><button data-act="undo" title="실행 취소 ⌘Z"${undoStack.length ? '' : ' disabled'}>${SVG.undo}</button><button data-act="redo" title="다시 실행 ⇧⌘Z"${redoStack.length ? '' : ' disabled'}>${SVG.redo}</button></div>
@@ -2812,6 +2828,8 @@ function runAI() {
 $('#top').addEventListener('click', (e) => {
   const t = e.target.closest('button')
   if (!t) return
+  if (t.dataset.pvd) { ui.pv = t.dataset.pvd; renderTop(); return paintPv() }
+  if (t.dataset.act === 'pvExit') return closePreview()
   if (t.dataset.view) {
     const k = t.dataset.view
     ui.frames = { pc: k !== 'mo', mo: k !== 'pc' }
@@ -2854,6 +2872,7 @@ $('.zoombox').addEventListener('click', (e) => {
 /* 키보드 */
 const typing = (e) => e.target.closest('input,textarea,select,[contenteditable="true"]')
 addEventListener('keydown', (e) => {
+  if (ui.pv) { if (e.key === 'Escape') closePreview(); return }
   if (e.key === ' ' && !typing(e)) { if (!ui.space) { ui.space = true; canvas.classList.add('pan') } e.preventDefault(); return }
   if (typing(e)) return
   const mod = e.metaKey || e.ctrlKey
@@ -2896,26 +2915,40 @@ addEventListener('keydown', (e) => {
   }
 })
 addEventListener('keyup', (e) => { if (e.key === ' ') { ui.space = false; if (ui.tool !== 'hand') canvas.classList.remove('pan') } })
-addEventListener('resize', fit)
+addEventListener('resize', () => (ui.pv ? paintPv() : fit()))
 
 /* 미리보기 · 공개 */
 function openPreview() {
-  let dev = ui.dev
-  const el = document.createElement('div')
-  el.className = 'preview'
-  const paint = () => {
-    const sc = Math.min((innerHeight - 80) / H[dev], (innerWidth - 64) / W[dev], 1)
-    el.innerHTML = `<div class="pbar"><b>미리보기</b><span style="color:#ffffff99">${esc(curPage().name)} · 공개 전 화면이에요</span><span class="sp"></span><div class="seg"><button class="${dev === 'pc' ? 'on' : ''}" data-pv="pc">PC</button><button class="${dev === 'mo' ? 'on' : ''}" data-pv="mo">모바일</button></div><span class="sp"></span><button class="btn" data-pv="x">닫기 Esc</button></div>
-      <div class="pstage"><div style="width:${W[dev] * sc}px;height:${H[dev] * sc}px"><div style="transform:scale(${sc});transform-origin:0 0;width:${W[dev]}px;height:${H[dev]}px">${frameHTML(dev, 0, false)}</div></div></div>`
-  }
-  paint()
-  el.addEventListener('click', (e) => {
-    const b = e.target.closest('[data-pv]')
-    if (!b) return
-    if (b.dataset.pv === 'x') return el.remove()
-    dev = b.dataset.pv; paint()
-  })
-  document.body.appendChild(el)
+  ui.pv = ui.dev
+  closePop(); $$('.modal-bg').forEach((m) => m.remove())
+  document.body.classList.add('pvmode')
+  let st = $('#pvstage')
+  if (!st) { st = document.createElement('div'); st.id = 'pvstage'; document.body.appendChild(st); st.addEventListener('click', pvClick) }
+  renderTop(); paintPv()
+}
+function closePreview() {
+  ui.pv = null
+  document.body.classList.remove('pvmode')
+  const st = $('#pvstage'); if (st) st.remove()
+  render()
+}
+function paintPv() {
+  const st = $('#pvstage'); if (!st) return
+  const dev = ui.pv, sw = st.clientWidth, sh = st.clientHeight
+  const sc = dev === 'pc' ? Math.min(1.6, sw / W.pc) : 1
+  const fh = dev === 'pc' ? Math.ceil(sh / sc) : Math.min(844, sh - 48)
+  st.className = dev
+  st.innerHTML = `<div class="pvwrap" style="width:${W[dev] * sc}px;height:${fh * sc}px"><div style="transform:scale(${sc});transform-origin:0 0;width:${W[dev]}px;height:${fh}px">${frameHTML(dev, 0, false)}</div></div>`
+  const fr = $('.frame', st); fr.style.height = fh + 'px'
+}
+function pvClick(e) {
+  const nav = e.target.closest('.t-header nav span')
+  if (nav) { const pg = doc.pages.filter((p) => p.k !== 'home' && p.menu)[[...nav.parentElement.children].indexOf(nav)]; if (pg) { ui.page = pg.k; renderTop(); return paintPv() } }
+  if (e.target.closest('.t-header .lg')) { ui.page = 'home'; renderTop(); return paintPv() }
+  const close = e.target.closest('.fl-popup .pf span')
+  if (close) { const pd = close.closest('.pop-dim') || close.closest('.fl-popup'); pd.remove(); return }
+  const link = e.target.closest('.cta-btn,.bb,.rv,.fl i,.t-notice li')
+  if (link) toast(`‘${link.innerText.trim().split('\n').pop()}’ 누르면 이동해요 · 목업이라 실제로는 안 움직여요`)
 }
 function changes() {
   const pub = JSON.parse(published)
