@@ -268,6 +268,17 @@
   .panel.right .seg { background: #f3f4f7; border-radius: 9px; padding: 3px; gap: 2px; }
   .panel.right .seg button { height: 27px; border-radius: 7px; font-weight: 550; color: #616673; }
   .panel.right .seg button.on { background: #fff; color: var(--tx); box-shadow: 0 1px 3px #0000001f; }
+  .panel.right .tools2 { display: flex; gap: 8px; padding: 0 16px; align-items: center; }
+  .panel.right .seg.ico { flex: 1; }
+  .panel.right .seg.ico button { height: 28px; display: grid; place-items: center; padding: 0; }
+  .panel.right .seg.ico svg { width: 17px; height: 17px; }
+  .panel.right .seg.ico.fx { flex: none; width: 76px; }
+  .panel.right .tcap { display: flex; justify-content: space-between; padding: 6px 16px 0; color: #858a97; }
+  .panel.right .tcap span { flex: 1; text-align: center; }
+  .panel.right .fxtabs { display: flex; gap: 4px; flex: 1; overflow: hidden; }
+  .panel.right .fxtabs button { height: 28px; border: 0; border-radius: 7px; background: none; color: #616673; padding: 0 7px; white-space: nowrap; font-weight: 550; }
+  .panel.right .fxtabs button.on { background: #e8f3ff; color: #0b72d9; }
+  .panel.right .fxtabs button:hover:not(.on) { background: #f3f4f7; }
   .panel.right .swatches { gap: 9px; padding: 6px 16px; }
   .panel.right .sw { width: 22px; height: 22px; border-radius: 50%; border: 1px solid #0000002a; }
   .panel.right .note { border-radius: 7px; padding: 9px 11px; line-height: 18px; }
@@ -437,6 +448,7 @@
   .t-notice ul { list-style: none; margin: 0; padding: 0; text-align: left; border-top: 1px solid #2f3b2a33; }
   .t-notice li { display: flex; gap: 32px; padding: 20px 4px; border-bottom: 1px solid #2f3b2a22; }
   .t-notice li time { color: #a37a3f; font-variant-numeric: tabular-nums; width: 96px; flex: none; }
+  .fx-b { font-weight: 700 !important; } .fx-nb { font-weight: 400 !important; } .fx-i { font-style: italic !important; } .fx-ni { font-style: normal !important; }
   .t-notice ul.lk-card { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; border: 0; }
   .t-notice .lk-card li { flex-direction: column; gap: 8px; padding: 0 0 8px; border: 0; }
   .t-notice .lk-card .pim { aspect-ratio: 4 / 3; background: center/cover; margin-bottom: 6px; }
@@ -637,6 +649,23 @@ const RI = {
   down: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 16.17V4h-2v12.17l-5.36-5.36-1.42 1.42L12 20l7.78-7.78-1.42-1.42L13 16.17Z"/></svg>',
   copy: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 6V3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-3v3c0 .55-.45 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h3Zm-2 2v12h10V8H5Zm4-4v2h8v10h2V4H9Z"/></svg>',
   del: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17 6h5v2h-2v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V8H2V6h5V3a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v3Zm1 2H6v12h12V8Zm-9 3h2v6H9v-6Zm4 0h2v6h-2v-6ZM9 4v2h6V4H9Z"/></svg>',
+}
+Object.assign(RI, {
+  bold: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 11h4.5a2.5 2.5 0 0 0 0-5H8v5Zm10 4.5a4.5 4.5 0 0 1-4.5 4.5H6V4h6.5a4.5 4.5 0 0 1 3.26 7.6A4.5 4.5 0 0 1 18 15.5ZM8 13v5h5.5a2.5 2.5 0 0 0 0-5H8Z"/></svg>',
+  italic: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M15 20H7v-2h2.93l2.12-12H9V4h8v2h-2.93l-2.12 12H15v2Z"/></svg>',
+  al: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 4h18v2H3V4Zm0 15h14v2H3v-2Zm0-5h18v2H3v-2Zm0-5h14v2H3V9Z"/></svg>',
+  ac: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 4h18v2H3V4Zm2 15h14v2H5v-2Zm-2-5h18v2H3v-2Zm2-5h14v2H5V9Z"/></svg>',
+  ar: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 4h18v2H3V4Zm4 15h14v2H7v-2Zm-4-5h18v2H3v-2Zm4-5h14v2H7V9Z"/></svg>',
+  padS: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 18h16"/><rect x="7" y="9.5" width="10" height="5" rx="1" fill="currentColor" stroke="none"/></svg>',
+  padM: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16M4 20h16"/><rect x="7" y="9.5" width="10" height="5" rx="1" fill="currentColor" stroke="none"/></svg>',
+  padL: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 2h16M4 22h16" /><rect x="7" y="10" width="10" height="4" rx="1" fill="currentColor" stroke="none"/><path d="M12 4.5v3M12 16.5v3" stroke-width="1.5"/></svg>',
+})
+const TEXT_KEYS = (b) => Object.keys(fieldsOf(b)).filter((k) => !k.startsWith('btn'))
+function fxState(b, k) {
+  const el = document.querySelector(`.frame [data-b="${b.id}"] [data-f="${k}"]`)
+  if (!el) return { b: false, i: false }
+  const cs = getComputedStyle(el)
+  return { b: parseInt(cs.fontWeight, 10) >= 600, i: cs.fontStyle === 'italic' }
 }
 const FIELD_ICON = (k) => (k === 'img' ? EI.image : k.startsWith('btn') ? LI.btn : k === 'title' ? LI.H : LI.T)
 const ICON = { hero: '▣', intro: '◫', cards: '▦', notice: '☰', text: '¶', list: '≣', map: '⌖', sub: '▭', cta: '◇', header: '#', footer: '#', btns: '⬭', divider: '—', image: '▨' }
@@ -856,7 +885,9 @@ function clampRect(r, FW, FH) {
 /* ───────────────────────── 홈페이지 그리기 ───────────────────────── */
 function F(b, key, tag = 'span', cls = '') {
   const v = fieldsOf(b)[key]
-  return `<${tag} data-f="${key}" class="${cls}">${esc(v)}</${tag}>`
+  const fx = (styleOf(b).fx || {})[key] || {}
+  const c = [cls, fx.b === true ? 'fx-b' : fx.b === false ? 'fx-nb' : '', fx.i === true ? 'fx-i' : fx.i === false ? 'fx-ni' : ''].filter(Boolean).join(' ')
+  return `<${tag} data-f="${key}" class="${c}">${esc(v)}</${tag}>`
 }
 function crumbHTML(dev) {
   const slot = doc.crumb[dev]
@@ -1188,6 +1219,11 @@ function designFoot(b) {
     <div class="row"><button class="btn soft" style="flex:1" data-ltab="design">디자인 교체</button><button class="ib" data-act="up" title="위로">${RI.up}</button><button class="ib" data-act="down" title="아래로">${RI.down}</button><button class="ib" data-act="del" title="삭제">${RI.del}</button></div>
     <button class="btn full" data-act="saveMine">내 디자인 저장</button></div>`
 }
+function toggleFx(k, which) {
+  const b = findBlock(ui.sel.id)
+  const cur = fxState(b, k)[which]
+  change(() => { const o = styleOf(b); o.fx = o.fx || {}; o.fx[k] = { ...(o.fx[k] || {}), [which]: !cur } }, `${LABEL[k] || k} ${which === 'b' ? '두껍게' : '기울임'} ${cur ? '끔' : '켬'}`)
+}
 function blockPanel(b) {
   if (ui.sel && isMenuKey(ui.sel.f)) return menuPanel(b, ui.sel.f)
   if (ui.sel && isPostKey(ui.sel.f)) return postPanel(b, ui.sel.f)
@@ -1207,9 +1243,19 @@ function blockPanel(b) {
   if (HAS_IMG.includes(b.t)) h += `<div class="row"${ui.sel && ui.sel.f === 'img' ? ' style="background:var(--blue-bg);border-radius:6px;margin:0 8px;padding:0 8px"' : ''}><label>사진</label><div class="field" style="flex:1"><span>🖼</span><input value="${imgOf(b)}.webp" readonly></div><button class="ib" data-act="swapImg" title="사진 바꾸기">↻</button></div>${ui.sel && ui.sel.f === 'img' ? '<div class="note blue">사진을 골랐어요. 왼쪽 <b>미디어</b>에서 누르거나 ↻ 로 바꿔요.</div>' : ''}`
   h += `</div>`
   if (b.t !== 'sub') {
+    const tks = TEXT_KEYS(b)
+    if (tks.length) {
+      const tk = ui.sel && tks.includes(ui.sel.f) ? ui.sel.f : tks.includes('title') ? 'title' : tks[0]
+      const fs = fxState(b, tk)
+      h += `<div class="sec"><div class="sech">텍스트<span class="sp"></span><small>${LABEL[tk] || tk}</small></div>
+      <div class="tools2"><div class="seg ico fx">${[['b', '두껍게 ⌘B', RI.bold, fs.b], ['i', '기울임 ⌘I', RI.italic, fs.i]].map(([v, n, ic, on]) => `<button class="${on ? 'on' : ''}" data-fx="${v}" data-fk="${tk}" title="${n}" aria-label="${n}">${ic}</button>`).join('')}</div>
+      <div class="fxtabs">${tks.map((k) => `<button class="${k === tk ? 'on' : ''}" data-fsel="${k}">${LABEL[k] || k}</button>`).join('')}</div></div>
+      <div class="note">캔버스에서 글을 눌러도 그 글이 골라져요. 글꼴 · 크기 · 색은 디자인에 맞춰 고정이에요.</div></div>`
+    }
     h += `<div class="sec"><div class="sech">배치</div>
-      <div class="row"><label>정렬</label><div class="seg">${[['left', '왼쪽'], ['center', '가운데'], ['right', '오른쪽']].map(([v, n]) => `<button class="${st.align === v ? 'on' : ''}" data-st="align" data-v="${v}">${n}</button>`).join('')}</div></div>
-      <div class="row"><label>위아래 여백</label><div class="seg">${[['s', '좁게'], ['m', '보통'], ['l', '넓게']].map(([v, n]) => `<button class="${st.pad === v ? 'on' : ''}" data-st="pad" data-v="${v}">${n}</button>`).join('')}</div></div>
+      <div class="tools2"><div class="seg ico">${[['left', '왼쪽 정렬', RI.al], ['center', '가운데 정렬', RI.ac], ['right', '오른쪽 정렬', RI.ar]].map(([v, n, ic]) => `<button class="${st.align === v ? 'on' : ''}" data-st="align" data-v="${v}" title="${n}" aria-label="${n}">${ic}</button>`).join('')}</div>
+      <div class="seg ico">${[['s', '위아래 여백 좁게', RI.padS], ['m', '위아래 여백 보통', RI.padM], ['l', '위아래 여백 넓게', RI.padL]].map(([v, n, ic]) => `<button class="${st.pad === v ? 'on' : ''}" data-st="pad" data-v="${v}" title="${n}" aria-label="${n}">${ic}</button>`).join('')}</div></div>
+      <div class="tcap"><span>정렬 · ${{ left: '왼쪽', center: '가운데', right: '오른쪽' }[st.align] || '왼쪽'}</span><span>여백 · ${{ s: '좁게', m: '보통', l: '넓게' }[st.pad] || '보통'}</span></div>
       <div class="note">휴대폰에서는 여백이 알아서 줄고, 여러 칸은 한 줄로 내려가요.</div></div>`
     const seg = (key, opts) => `<div class="seg">${opts.map(([v, n]) => `<button class="${b[key] === v ? 'on' : ''}" data-bo="${key}" data-v="${v}">${n}</button>`).join('')}</div>`
     if (b.t === 'notice') h += `<div class="sec"><div class="sech">데이터 연결</div>
@@ -1952,6 +1998,10 @@ $('#right').addEventListener('click', (e) => {
   if (rt) { ui.rtab = rt.dataset.rtab; return renderRight() }
   const z = t.closest('[data-z]')
   if (z) { fit(); return }
+  const fxb = t.closest('[data-fx]')
+  if (fxb) return toggleFx(fxb.dataset.fk, fxb.dataset.fx)
+  const fsb = t.closest('[data-fsel]')
+  if (fsb) return select({ k: 'block', id: ui.sel.id, f: fsb.dataset.fsel })
   const st = t.closest('[data-st]')
   if (st) { const b = findBlock(ui.sel.id); return change(() => { styleOf(b)[st.dataset.st] = st.dataset.v }) }
   const bo = t.closest('[data-bo]')
@@ -2054,6 +2104,10 @@ addEventListener('keydown', (e) => {
   const mod = e.metaKey || e.ctrlKey
   if (mod && e.key.toLowerCase() === 'z') { e.preventDefault(); return e.shiftKey ? redo() : undo() }
   if (mod && e.key.toLowerCase() === 'd') { e.preventDefault(); return dupBlock() }
+  if (mod && (e.key.toLowerCase() === 'b' || e.key.toLowerCase() === 'i') && ui.sel && ui.sel.k === 'block') {
+    const fb = $(`#right [data-fx="${e.key.toLowerCase()}"]`)
+    if (fb) { e.preventDefault(); return toggleFx(fb.dataset.fk, fb.dataset.fx) }
+  }
   if (e.shiftKey && e.key === '!') return fit()
   if (e.key === 'v' || e.key === 'V') { ui.tool = 'select'; canvas.classList.remove('pan'); return renderToolbar() }
   if (e.key === 'h' || e.key === 'H') { ui.tool = 'hand'; canvas.classList.add('pan'); return renderToolbar() }
