@@ -288,6 +288,10 @@
   .ed .blk.hov { outline: calc(1px * var(--inv)) solid var(--blue); outline-offset: calc(-1px * var(--inv)); }
   .ed .blk.sel { outline: calc(2px * var(--inv)) solid var(--blue); outline-offset: calc(-2px * var(--inv)); z-index: 2; }
   .ed .blk.sel.common { outline-color: var(--purple); }
+  @keyframes flash { 0%, 100% { box-shadow: inset 0 0 0 0 #0d99ff00; } 30% { box-shadow: inset 0 0 0 calc(6px * var(--inv)) #0d99ff66; } }
+  .ed .blk.flash { animation: flash .9s ease; }
+  .t-image .rh { position: absolute; left: 50%; bottom: calc(-6px * var(--inv)); width: calc(44px * var(--inv)); height: calc(12px * var(--inv)); margin-left: calc(-22px * var(--inv)); border-radius: 99px; background: #fff; box-shadow: 0 0 0 calc(1.5px * var(--inv)) var(--blue); cursor: ns-resize; z-index: 5; }
+  .t-image .rh::after { content: attr(data-r); position: absolute; left: 50%; top: calc(16px * var(--inv)); transform: translateX(-50%); background: var(--blue); color: #fff; font: 500 calc(11px * var(--inv)) / calc(18px * var(--inv)) Inter, Pretendard, system-ui; padding: 0 calc(6px * var(--inv)); border-radius: calc(3px * var(--inv)); white-space: nowrap; pointer-events: none; }
   .ed .blk.hov.common { outline-color: var(--purple); }
   .ed .blk.sel::after { content: attr(data-name); position: absolute; left: 0; top: 0; z-index: 9; background: var(--blue); color: #fff; font: 500 calc(11px * var(--inv)) / calc(18px * var(--inv)) Inter, Pretendard, system-ui; padding: 0 calc(6px * var(--inv)); border-bottom-right-radius: calc(3px * var(--inv)); pointer-events: none; white-space: nowrap; }
   .ed .blk.sel.common::after { background: var(--purple); }
@@ -437,14 +441,16 @@
   .t-divider hr.thick { border-top: 3px solid #c08a4a; }
   .t-divider hr.short { width: 120px; display: inline-block; vertical-align: middle; }
   .t-image figure { margin: 0; }
-  .t-image .im { display: block; width: 100%; height: 520px; background: center/cover; }
-  .t-image figure.w-mid { max-width: 760px; display: inline-block; width: 100%; }
-  .t-image.a-center figure.w-mid { margin: 0 auto; }
+  .t-image .im { display: block; width: 100%; background-size: cover; position: relative; }
+  .t-image figure.w-wide { max-width: 1000px; display: inline-block; width: 100%; }
+  .t-image figure.w-mid { max-width: 720px; display: inline-block; width: 100%; }
+  .t-image figure.w-small { max-width: 440px; display: inline-block; width: 100%; }
+  .t-image.a-center figure { margin: 0 auto; }
   .t-image figure.r-yes .im { border-radius: 24px; }
   .t-image figcaption { margin-top: 12px; color: #6b675c; font-size: 14px; }
   .t-image figure.w-full figcaption { padding: 0 96px; }
   [data-dev='mo'] .t-btns .row2 { flex-direction: column; align-items: stretch; text-align: center; }
-  [data-dev='mo'] .t-image .im { height: 260px; }
+  [data-dev='mo'] .t-image figure { max-width: none; }
   [data-dev='mo'] .t-image figure.w-full figcaption { padding: 0 24px; }
   [data-dev='mo'] .t-header { padding: 16px 20px; }
   [data-dev='mo'] .t-header nav, [data-dev='mo'] .t-header .rv { display: none; }
@@ -541,6 +547,8 @@ const H = { pc: 800, mo: 780 }
 const GAP = 120
 const SNAP = 24 // 가장자리 이만큼 안쪽이면 붙는다
 const EDGE = 16 // 붙었을 때 가장자리와의 거리
+const RATIOS = [['16/9', '와이드 16:9'], ['4/3', '보통 4:3'], ['1/1', '정사각 1:1'], ['3/4', '세로 3:4']]
+const RATIO_NAME = Object.fromEntries(RATIOS)
 const LABEL = { eyebrow: '작은 제목', title: '제목', text: '설명', btn: '버튼 글자', btn2: '두 번째 버튼', sign: '서명', cap: '사진 설명' }
 const SLOT = ['', '왼쪽 위', '가운데 위', '오른쪽 위', '왼쪽 아래', '가운데 아래', '오른쪽 아래', '이미지 아래', '숨기기']
 const BLOCKED_SLOT = { 5: '가운데 아래 장식선과 겹쳐요' }
@@ -590,7 +598,7 @@ const NEW = {
   map: () => ({ t: 'map', align: 'left', pad: 'm', f: { title: 'Visit us' } }),
   btns: () => ({ t: 'btns', align: 'center', pad: 's', look: 'fill', link: 'page', f: { btn: '예약하기', btn2: '메뉴 보기' } }),
   divider: () => ({ t: 'divider', align: 'center', pad: 's', line: 'thin', len: 'short', f: {} }),
-  image: () => ({ t: 'image', align: 'center', pad: 'm', img: 'candlelit-table', width: 'full', round: 'no', f: { cap: '오늘 저녁, 촛불 아래에서' } }),
+  image: () => ({ t: 'image', align: 'center', pad: 'm', img: 'candlelit-table', width: 'full', ratio: '16/9', focus: 'center', round: 'no', f: { cap: '오늘 저녁, 촛불 아래에서' } }),
 }
 
 let doc = {
@@ -800,7 +808,7 @@ function blockInner(b, dev) {
     case 'divider':
       return [`t-divider inner ${ac}`, `<hr class="${b.line} ${b.len}">`, bg]
     case 'image':
-      return [`t-image ${b.width === 'full' ? '' : 'inner '}${ac}`, `<figure class="w-${b.width} r-${b.round}"><div class="im" style="background-image:url(${IMG}${b.img}.webp)"></div>${fieldsOf(b).cap ? F(b, 'cap', 'figcaption') : ''}</figure>`, bg]
+      return [`t-image ${b.width === 'full' ? '' : 'inner '}${ac}`, `<figure class="w-${b.width} r-${b.round}"><div class="im" style="background-image:url(${IMG}${b.img}.webp);aspect-ratio:${b.ratio || '16/9'};background-position:center ${b.focus || 'center'}">${dev === 'pc' && ui.sel && ui.sel.k === 'block' && ui.sel.id === b.id ? `<span class="rh" data-rh="${b.id}" data-r="${RATIO_NAME[b.ratio || '16/9']} · 끌어서 높이"></span>` : ''}</div>${fieldsOf(b).cap ? F(b, 'cap', 'figcaption') : ''}</figure>`, bg]
     case 'sub': {
       const slot = doc.crumb[dev]
       const marks = dev === 'pc' ? [1, 2, 3, 4, 5, 6, 7].map((n) => `<div class="mk m${n}${BLOCKED_SLOT[n] ? ' dis' : ''}" data-mk="${n}">${n} ${SLOT[n]}</div>`).join('') : ''
@@ -1082,9 +1090,11 @@ function blockPanel(b) {
       <div class="row"><label>두께</label>${seg('line', [['thin', '얇게'], ['thick', '굵게']])}</div>
       <div class="row"><label>길이</label>${seg('len', [['short', '짧게'], ['full', '가로 전체']])}</div></div>`
     if (b.t === 'image') h += `<div class="sec"><div class="sech">사진 모양</div>
-      <div class="row"><label>폭</label>${seg('width', [['full', '화면 가득'], ['mid', '가운데']])}</div>
+      <div class="row"><label>비율</label>${seg('ratio', RATIOS.map(([v, n]) => [v, n.split(' ')[0]]))}</div>
+      <div class="row"><label>폭</label>${seg('width', [['full', '가득'], ['wide', '넓게'], ['mid', '가운데'], ['small', '작게']])}</div>
+      <div class="row"><label>보일 부분</label>${seg('focus', [['top', '위'], ['center', '가운데'], ['bottom', '아래']])}</div>
       <div class="row"><label>모서리</label>${seg('round', [['no', '각지게'], ['yes', '둥글게']])}</div>
-      <div class="note">사진은 왼쪽 <b>미디어</b>에서 눌러 바꿔도 돼요. 휴대폰에서는 높이가 알아서 줄어요.</div></div>`
+      <div class="note">캔버스에서 사진 아래 손잡이를 끌면 가까운 비율에 붙어요. 휴대폰에서는 화면 폭에 맞춰 같은 비율로 줄어서 찌그러지지 않아요. 사진은 왼쪽 <b>미디어</b>에서 바꿔요.</div></div>`
     const sws = ['', '#f7f1e6', '#efe7d8', '#ffffff', '#2f3b2a', '#1f261c', '#c08a4a']
     h += `<div class="sec"><div class="sech">배경</div><div class="swatches">${sws.map((c) => `<button class="sw${(st.bg || '') === c ? ' on' : ''}" data-st="bg" data-v="${c}" title="${c || '디자인 기본'}" style="background:${c || 'linear-gradient(135deg,#fff 45%,#f24822 45% 55%,#fff 55%)'}"></button>`).join('')}</div></div>`
   }
@@ -1245,6 +1255,20 @@ function addBlock(type, at) {
     list.splice(i, 0, b)
     ui.sel = { k: 'block', id: b.id }
   }, `${TYPE_NAME[type]} 블록을 넣었어요`)
+  reveal(ui.sel.id)
+}
+/** 블록이 보이게 두 화면을 내리고 잠깐 깜빡인다 */
+function reveal(id) {
+  requestAnimationFrame(() => {
+    $$('.frame').forEach((fr) => {
+      const vp = $('.vp', fr), el = $(`.blk[data-b="${id}"]`, fr)
+      if (!vp || !el) return
+      const top = el.offsetTop, bot = top + el.offsetHeight
+      if (top < vp.scrollTop || bot > vp.scrollTop + vp.clientHeight) vp.scrollTop = Math.max(0, top - 80)
+      el.classList.add('flash')
+      setTimeout(() => el.classList.remove('flash'), 900)
+    })
+  })
 }
 function addCommon(c, at) {
   change(() => {
@@ -1317,6 +1341,35 @@ function placeRect(k, dev, r) {
 const canvas = $('#canvas')
 let drag = null
 let suppressClick = false
+let rdrag = null
+canvas.addEventListener('pointerdown', (e) => {
+  const h = e.target.closest('[data-rh]')
+  if (!h) return
+  e.stopPropagation(); e.preventDefault()
+  const im = h.parentElement
+  rdrag = { id: h.dataset.rh, y: e.clientY, w: im.offsetWidth, h0: im.offsetHeight, before: snapshot(), r: findBlock(h.dataset.rh).ratio || '16/9' }
+  h.setPointerCapture(e.pointerId)
+}, true)
+canvas.addEventListener('pointermove', (e) => {
+  if (!rdrag) return
+  e.stopPropagation()
+  const hh = Math.max(80, rdrag.h0 + (e.clientY - rdrag.y) / ui.zoom)
+  const want = rdrag.w / hh
+  const best = RATIOS.map(([v]) => v).reduce((a, v) => { const [x, y] = v.split('/').map(Number); const [ax, ay] = a.split('/').map(Number); return Math.abs(x / y - want) < Math.abs(ax / ay - want) ? v : a })
+  rdrag.r = best
+  $$(`.blk[data-b="${rdrag.id}"] .im`).forEach((im) => (im.style.aspectRatio = best))
+  const rh = $(`[data-rh="${rdrag.id}"]`); if (rh) rh.dataset.r = RATIO_NAME[best]
+}, true)
+canvas.addEventListener('pointerup', (e) => {
+  if (!rdrag) return
+  e.stopPropagation()
+  const d = rdrag; rdrag = null
+  suppressClick = true; setTimeout(() => (suppressClick = false), 0)
+  const b = findBlock(d.id)
+  if (b.ratio === d.r) return render()
+  b.ratio = d.r
+  commit(d.before, `${RATIO_NAME[d.r]} 비율로 바꿨어요`)
+}, true)
 canvas.addEventListener('pointerdown', (e) => {
   if (e.button === 1 || ui.space || ui.tool === 'hand') {
     drag = { kind: 'pan', x: e.clientX, y: e.clientY, px: ui.px, py: ui.py }
