@@ -140,7 +140,7 @@
   .msg.ai .who .spark { width: 22px; height: 22px; border-radius: 6px; }
   .msg.ai .who small { font-weight: 400; color: var(--tx2); }
   .aicomp { position: sticky; bottom: 0; background: var(--bg); padding: 8px 0 12px; border-top: 1px solid var(--line); }
-  .aicomp .chips { flex-wrap: nowrap; overflow-x: auto; padding: 0 12px 8px; scrollbar-width: none; }
+  .aicomp .chips { flex-wrap: wrap; gap: 6px; padding: 0 12px 8px; }
   .aicomp .chips button { flex: none; white-space: nowrap; }
   .aicomp .ai-box { margin: 0 12px; border: 1px solid var(--line2); border-radius: 12px; box-shadow: 0 1px 3px #0000000f; background: #fff; }
   .aicomp .ai-box:focus-within { border-color: var(--purple); box-shadow: 0 0 0 3px #7b61ff1f; }
@@ -507,6 +507,123 @@
   .t-map .mp { min-height: 320px; background: radial-gradient(circle at 46% 52%, #c08a4a 0 7px, #fff 8px 11px, transparent 12px), repeating-linear-gradient(90deg, #0000 0 58px, #2f3b2a14 58px 60px), repeating-linear-gradient(0deg, #0000 0 58px, #2f3b2a14 58px 60px), linear-gradient(115deg, #0000 40%, #ffffffb3 40% 44%, #0000 44%), #e6dfcf; }
   .t-map dl { margin: 0; } .t-map dt { font-weight: 600; margin-top: 16px; color: #2f3b2a; } .t-map dd { margin: 2px 0 0; color: #4d4a40; }
 
+  /* 디자인 변형 (v-a · v-b · v-c) */
+  .t-hero.v-b { min-height: 420px; text-align: left !important; }
+  .t-hero.v-c { background: #efe7d8 !important; color: #2f3b2a; min-height: 460px; }
+  .t-hero.v-c h1 { text-shadow: none; color: #2f3b2a; }
+  .t-hero.v-c .eb { color: #a37a3f; }
+  .t-hero.v-c .cta-btn { background: #2f3b2a; color: #f7f1e6; }
+  .t-intro.v-b .ph { order: 2; }
+  .t-intro.v-c .wrap { grid-template-columns: 1fr; max-width: 760px; margin: 0 auto; text-align: center; }
+  .t-intro.v-c .ph { display: none; }
+  .t-cards.v-b .cards { grid-template-columns: 1fr; gap: 16px; }
+  .t-cards.v-b .card { display: grid; grid-template-columns: 220px 1fr; column-gap: 28px; align-content: center; }
+  .t-cards.v-b .card .ci { grid-row: span 2; margin: 0; }
+  .t-cards.v-c { background: #2f3b2a !important; color: #f7f1e6; }
+  .t-cards.v-c h2 { color: #f7f1e6; } .t-cards.v-c .hd p, .t-cards.v-c .card span { color: #f7f1e6aa; }
+  .t-list.v-b { column-count: 2; column-gap: 72px; }
+  .t-list.v-b h2 { column-span: all; } .t-list.v-b .rowp { break-inside: avoid; }
+  .t-map.v-b .wrap { grid-template-columns: 1fr; } .t-map.v-b .mp { min-height: 260px; }
+  .t-text.v-b .wrap { margin: 0 auto; text-align: center; max-width: 640px; }
+  .t-header[data-hv='b'] { background: #f7f1e6; color: #2f3b2a; border-bottom: 1px solid #2f3b2a22; }
+  .t-header[data-hv='b'] .rv { border-color: #2f3b2a88; }
+  .t-footer[data-fv='b'] { background: #efe7d8; color: #6b6656; flex-direction: column; align-items: center; text-align: center; gap: 16px; }
+  .t-footer[data-fv='b'] .lg { color: #2f3b2a; }
+  .t-greeting .wrap { display: grid; grid-template-columns: 2fr 3fr; gap: 64px; align-items: center; }
+  .t-greeting .ph { aspect-ratio: 4 / 5; background: center/cover; }
+  .t-greeting h2, .t-history h2, .t-gallery h2, .t-review h2, .t-form h2 { font: italic 46px/1.15 Georgia, serif; margin: 0 0 24px; color: #2f3b2a; }
+  .t-greeting p { font-size: 17px; color: #4d4a40; margin: 0; }
+  .t-greeting .sign { font: italic 22px Georgia, serif; color: #a37a3f; margin-top: 24px; }
+  .t-greeting.v-b .wrap { grid-template-columns: 1fr; justify-items: center; text-align: center; max-width: 720px; margin: 0 auto; gap: 28px; }
+  .t-greeting.v-b .ph { width: 168px; aspect-ratio: 1; border-radius: 50%; }
+  .t-greeting.v-c .wrap { grid-template-columns: 1fr; text-align: center; max-width: 800px; margin: 0 auto; }
+  .t-greeting.v-c .tx::before { content: '\201C'; display: block; font: 120px/.6 Georgia, serif; color: #c08a4a; margin-top: 30px; margin-bottom: 8px; }
+  .t-history { background: #efe7d8; }
+  .t-history ol { list-style: none; margin: 0; padding: 0 0 0 24px; border-left: 2px solid #c08a4a55; text-align: left; }
+  .t-history li { position: relative; padding: 0 0 28px 24px; display: flex; gap: 32px; align-items: baseline; }
+  .t-history li::before { content: ''; position: absolute; left: -31px; top: 9px; width: 12px; height: 12px; border-radius: 50%; background: #c08a4a; }
+  .t-history li b { font: italic 28px/1 Georgia, serif; color: #2f3b2a; width: 90px; flex: none; }
+  .t-history.v-b ol { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; border-left: 0; border-top: 2px solid #c08a4a55; padding: 32px 0 0; }
+  .t-history.v-b li { flex-direction: column; gap: 10px; padding: 0; }
+  .t-history.v-b li::before { left: 0; top: -39px; }
+  .t-gallery .gal { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .t-gallery .gal i { aspect-ratio: 1; background: center/cover; }
+  .t-gallery.v-b .gal { grid-template-columns: 2fr 1fr 1fr; }
+  .t-gallery.v-b .gal i:first-child { grid-row: span 2; aspect-ratio: auto; }
+  .t-review .rv { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; text-align: left; }
+  .t-review figure { margin: 0; background: #fff; padding: 28px; }
+  .t-review .st { color: #c08a4a; letter-spacing: 2px; }
+  .t-review blockquote { margin: 12px 0 16px; font-size: 16px; color: #4d4a40; }
+  .t-review figcaption { color: #8b8372; font-size: 14px; }
+  .t-review.v-b .rv { grid-template-columns: 1fr; max-width: 760px; margin: 0 auto; text-align: center; }
+  .t-review.v-b figure { background: none; padding: 0; }
+  .t-review.v-b blockquote { font: italic 30px/1.4 Georgia, serif; color: #2f3b2a; }
+  .t-form .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; text-align: left; }
+  .t-form p { color: #4d4a40; font-size: 17px; }
+  .t-form .fm { display: grid; gap: 6px; }
+  .t-form .fm label { font-size: 13px; font-weight: 600; color: #2f3b2a; margin-top: 8px; }
+  .t-form .fm i { height: 44px; background: #fff; border: 1px solid #2f3b2a33; }
+  .t-form .fm i.tall { height: 110px; }
+  .t-form .fm .bb { display: inline-block; margin-top: 16px; padding: 14px 40px; border-radius: 99px; background: #2f3b2a; color: #f7f1e6; font-weight: 600; }
+  .t-form.v-b .wrap { grid-template-columns: 1fr; max-width: 560px; margin: 0 auto; gap: 16px; text-align: center; }
+  .t-form.v-b .fm { text-align: center; } .t-form.v-b .fm label { text-align: left; }
+  [data-dev='mo'] .t-greeting .wrap, [data-dev='mo'] .t-form .wrap { grid-template-columns: 1fr; gap: 24px; }
+  [data-dev='mo'] .t-greeting h2, [data-dev='mo'] .t-history h2, [data-dev='mo'] .t-gallery h2, [data-dev='mo'] .t-review h2, [data-dev='mo'] .t-form h2 { font-size: 32px; }
+  [data-dev='mo'] .t-history.v-b ol { grid-template-columns: 1fr 1fr; }
+  [data-dev='mo'] .t-gallery .gal { grid-template-columns: 1fr 1fr; }
+  [data-dev='mo'] .t-gallery.v-b .gal i:first-child { grid-column: span 2; grid-row: auto; aspect-ratio: 16 / 9; }
+  [data-dev='mo'] .t-review .rv { grid-template-columns: 1fr; }
+  [data-dev='mo'] .t-cards.v-b .card { grid-template-columns: 110px 1fr; }
+  [data-dev='mo'] .t-list.v-b { column-count: 1; }
+
+  /* 디자인 라이브러리 모달 */
+  .libm { width: min(1180px, calc(100vw - 64px)); height: min(840px, calc(100vh - 48px)); background: #fff; border-radius: 14px; box-shadow: 0 24px 80px #0005; display: flex; flex-direction: column; overflow: hidden; font-size: 12px; }
+  .libm .sp { flex: 1; }
+  .libm .dim { color: var(--tx2); }
+  .lm-h { display: flex; align-items: center; gap: 12px; height: 56px; padding: 0 12px 0 20px; border-bottom: 1px solid var(--line); flex: none; }
+  .lm-h b { font-size: 14px; }
+  .lm-h .search { width: 240px; margin: 0; }
+  .lm-b { flex: 1; display: flex; min-height: 0; }
+  .lm-nav { width: 188px; border-right: 1px solid var(--line); overflow-y: auto; padding: 6px 8px 12px; flex: none; }
+  .lm-nav .g { color: var(--tx3); font-weight: 600; padding: 12px 10px 4px; font-size: 11px; }
+  .lm-nav button { display: flex; align-items: center; gap: 6px; width: 100%; height: 32px; border: 0; background: none; border-radius: 7px; padding: 0 10px; text-align: left; font-weight: 550; }
+  .lm-nav button:hover { background: #f3f4f7; }
+  .lm-nav button.on { background: var(--blue-bg); color: var(--blue-tx); }
+  .lm-nav .dot { width: 6px; height: 6px; border-radius: 50%; background: #14ae5c; }
+  .lm-nav small { margin-left: auto; color: var(--tx3); font-weight: 400; }
+  .lm-main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+  .lm-top { display: flex; align-items: center; gap: 8px; padding: 16px 20px 12px; flex-wrap: wrap; }
+  .lm-top h3 { margin: 0 4px 0 0; font-size: 15px; }
+  .badge { background: #e8f3ff; color: #0b72d9; border-radius: 6px; padding: 3px 8px; font-weight: 600; }
+  .badge.purple { background: var(--purple-bg); color: #6a2bd9; }
+  .mood { height: 28px; border: 1px solid var(--line2); background: #fff; border-radius: 99px; padding: 0 12px; }
+  .mood.on { background: #1e1e1e; color: #fff; border-color: #1e1e1e; }
+  .lm-grid { flex: 1; overflow-y: auto; padding: 4px 20px 24px; display: grid; grid-template-columns: repeat(auto-fill, minmax(352px, 1fr)); gap: 20px; align-content: start; }
+  .lcard { cursor: pointer; user-select: none; }
+  .lth { display: flex; gap: 8px; padding: 10px; background: #f3f4f7; border-radius: 10px; box-shadow: inset 0 0 0 1px #0000000d; }
+  .lcard:hover .lth { box-shadow: inset 0 0 0 2px #0d99ff66; }
+  .lcard.on .lth { box-shadow: inset 0 0 0 2px var(--blue); background: #eaf5ff; }
+  .th-pc, .th-mo { height: 156px; overflow: hidden; background: #f7f1e6; border-radius: 4px; box-shadow: 0 1px 3px #0002; position: relative; flex: none; pointer-events: none; }
+  .th-pc { width: 252px; } .th-mo { width: 70px; }
+  .th-pc .tsc { transform: scale(.21); transform-origin: 0 0; } .th-mo .tsc { transform: scale(.1795); transform-origin: 0 0; }
+  .tsc .page { min-height: 0; }
+  .ln { display: flex; align-items: center; gap: 8px; padding: 9px 4px 0; }
+  .ln b { font-size: 13px; } .ln small { color: var(--tx2); }
+  .ln .cur { color: #14ae5c; font-weight: 600; }
+  .ln .star { margin-left: auto; border: 0; background: none; color: var(--purple); font-size: 16px; padding: 0 4px; }
+  .lm-empty { grid-column: 1 / -1; padding: 40px; text-align: center; color: var(--tx2); }
+  .lm-f { display: flex; align-items: center; gap: 10px; min-height: 60px; padding: 0 20px; border-top: 1px solid var(--line); flex: none; }
+  .lm-f label { font-weight: 600; }
+  .lm-f select { height: 32px; border-radius: 7px; border: 0; background: #f3f4f7; padding: 0 10px; }
+  .lm-f .btn { height: 34px; border-radius: 8px; padding: 0 16px; font-weight: 600; }
+  .lm-f .btn:disabled { opacity: .4; pointer-events: none; }
+  .pvbar { position: fixed; top: 64px; left: 50%; transform: translateX(-50%); z-index: 120; display: flex; align-items: center; gap: 10px; background: #1e1e1e; color: #fff; padding: 8px 8px 8px 16px; border-radius: 10px; box-shadow: 0 8px 24px #0004; font-size: 12px; white-space: nowrap; }
+  .pvbar .btn { height: 30px; border-radius: 7px; }
+  .pvbar .btn.ghost { background: transparent; color: #fff; border-color: #ffffff44; }
+  .lcats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin: 0 6px 14px; }
+  .lcats button { height: 30px; border: 0; background: #f8f9fb; border-radius: 6px; font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 4px; }
+  .lcats button:hover { background: #e8f3ff; color: #0b72d9; }
+
   /* 모바일 프레임 */
   .t-btns .row2 { display: flex; gap: 12px; flex-wrap: wrap; }
   .t-btns.a-center .row2 { justify-content: center; } .t-btns.a-right .row2 { justify-content: flex-end; }
@@ -691,8 +808,8 @@ function fxState(b, k) {
   return { b: parseInt(cs.fontWeight, 10) >= 600, i: cs.fontStyle === 'italic' }
 }
 const FIELD_ICON = (k) => (k === 'img' ? EI.image : k.startsWith('btn') ? LI.btn : k === 'title' ? LI.H : LI.T)
-const ICON = { hero: '▣', intro: '◫', cards: '▦', notice: '☰', text: '¶', list: '≣', map: '⌖', sub: '▭', cta: '◇', header: '#', footer: '#', btns: '⬭', divider: '—', image: '▨' }
-const TYPE_NAME = { hero: '메인 비주얼', intro: '소개', cards: '메뉴 카드', notice: '소식 목록', text: '글', list: '메뉴판', map: '지도 · 오시는 길', sub: '서브 상단 이미지', cta: '예약 안내 띠', btns: '버튼', divider: '구분선', image: '이미지' }
+const ICON = { hero: '▣', intro: '◫', cards: '▦', notice: '☰', text: '¶', list: '≣', map: '⌖', sub: '▭', cta: '◇', header: '#', footer: '#', btns: '⬭', divider: '—', image: '▨', greeting: '❝', history: '⋮', gallery: '▦', review: '★', form: '✉' }
+const TYPE_NAME = { hero: '메인 비주얼', intro: '소개', cards: '메뉴 카드', notice: '소식 목록', text: '글', list: '메뉴판', map: '지도 · 오시는 길', sub: '서브 상단 이미지', cta: '예약 안내 띠', btns: '버튼', divider: '구분선', image: '이미지', greeting: '인사말', history: '연혁', gallery: '사진 모음', review: '후기', form: '문의 폼' }
 
 const uid = () => 'b' + Math.random().toString(36).slice(2, 8)
 const sub = (img, title, text) => ({ id: uid(), t: 'sub', name: '서브 상단 이미지', img, f: { title, text } })
@@ -706,11 +823,29 @@ const NEW = {
   text: () => ({ t: 'text', align: 'left', pad: 'm', f: { title: '제목', text: '내용을 적어 주세요.' } }),
   map: () => ({ t: 'map', align: 'left', pad: 'm', f: { title: 'Visit us' } }),
   btns: () => ({ t: 'btns', align: 'center', pad: 's', look: 'fill', link: 'page', size: 'm', bw: 'auto', f: { btn: '예약하기', btn2: '메뉴 보기' } }),
+  list: () => ({ t: 'list', align: 'left', pad: 'm', v: 'a', f: { title: 'Menu' } }),
+  greeting: () => ({ t: 'greeting', align: 'left', pad: 'm', v: 'a', img: 'pasta-making', f: { eyebrow: 'GREETING', title: '안녕하세요, 올리브 키친입니다', text: '매일 아침 그날 쓸 생면을 빚으며 하루를 시작합니다. 오래 기억나는 한 접시를 내고 싶습니다.', sign: '셰프 김올리브' } }),
+  history: () => ({ t: 'history', align: 'left', pad: 'm', v: 'a', f: { title: 'History' } }),
+  gallery: () => ({ t: 'gallery', align: 'left', pad: 'm', v: 'a', f: { title: 'Gallery' } }),
+  review: () => ({ t: 'review', align: 'center', pad: 'm', v: 'a', f: { title: 'Reviews' } }),
+  form: () => ({ t: 'form', align: 'left', pad: 'm', v: 'a', f: { title: 'Contact', text: '궁금한 점을 남겨 주세요. 하루 안에 답해 드려요.', btn: '보내기' } }),
+  sub: () => ({ t: 'sub', img: 'dining-room', f: { title: 'Our Story', text: 'SINCE 2023' } }),
   divider: () => ({ t: 'divider', align: 'center', pad: 's', line: 'thin', len: 'short', f: {} }),
   image: () => ({ t: 'image', align: 'center', pad: 'm', img: 'candlelit-table', width: 'full', ratio: '16/9', focus: 'center', round: 'no', f: { cap: '오늘 저녁, 촛불 아래에서' } }),
 }
 
 let doc = {
+  history: [
+    { y: '2023', t: '성수동 골목에 열 자리 가게로 문을 열었어요' },
+    { y: '2024', t: '주말 생면 클래스를 시작했어요' },
+    { y: '2025', t: '매거진 «성수 맛집 10» 에 소개됐어요' },
+    { y: '2026', t: '겨울 트러플 코스를 선보였어요' },
+  ],
+  reviews: [
+    { who: '김*연 · 네이버 예약', text: '생면이 정말 쫄깃해요. 라구 파파르델레는 꼭 드세요.' },
+    { who: '박*준 · 카카오맵', text: '기념일에 갔는데 자리도 분위기도 따뜻했어요.' },
+    { who: '이*아 · 네이버 예약', text: '와인 추천이 음식이랑 너무 잘 맞았어요. 또 갈게요.' },
+  ],
   boards: {
     공지사항: [
       { title: '연말 코스 예약을 받습니다', date: '2026.12.20', img: 'candlelit-table', open: '공개' },
@@ -789,7 +924,7 @@ const curPage = () => doc.pages.find((p) => p.k === ui.page)
 const blocks = () => doc.blocks[ui.page]
 const findBlock = (id) => blocks().find((b) => b.id === id)
 const fieldsOf = (b) => (b.common ? doc.common[b.common].f : b.f)
-const HAS_IMG = ['hero', 'intro', 'sub', 'image']
+const HAS_IMG = ['hero', 'intro', 'sub', 'image', 'greeting']
 const postsOf = (b) => (doc.boards[b.link] || []).slice(0, +(b.cnt || 3))
 const isPostKey = (k) => /^p\d+$/.test(k || '')
 const MENU_KEY = { img: '사진', name: '메뉴명', desc: '설명', price: '가격' }
@@ -933,6 +1068,20 @@ function blockInner(b, dev) {
     }
     case 'notice':
       return [`t-notice inner ${ac}`, `${F(b, 'title', 'h2')}<ul class="lk-${b.look || 'list'}">${postsOf(b).map((p, i) => { const [y, m, d] = p.date.split('.'); return `<li data-f="p${i}">${b.look === 'card' ? `<div class="pim" style="background-image:url(${IMG}${p.img}.webp)"></div>` : ''}${b.look === 'date' ? `<time class="big"><b>${d}</b>${y}.${m}</time>` : `<time>${p.date}</time>`}<span>${esc(p.title)}</span></li>` }).join('')}</ul>`, bg]
+    case 'greeting': {
+      const ph = `<div class="ph" data-f="img" style="background-image:url(${IMG}${b.img}.webp)"></div>`
+      return [`t-greeting inner ${ac}`, `<div class="wrap">${b.v === 'c' ? '' : ph}<div class="tx">${F(b, 'eyebrow', 'span', 'kicker')}${F(b, 'title', 'h2')}${F(b, 'text', 'p')}${F(b, 'sign', 'div', 'sign')}</div></div>`, bg]
+    }
+    case 'history':
+      return [`t-history inner ${ac}`, `${F(b, 'title', 'h2')}<ol>${doc.history.map((x) => `<li><b>${esc(x.y)}</b><span>${esc(x.t)}</span></li>`).join('')}</ol>`, bg]
+    case 'gallery':
+      return [`t-gallery inner ${ac}`, `${F(b, 'title', 'h2')}<div class="gal">${PHOTOS.slice(0, b.v === 'b' ? 5 : 6).map((p) => `<i style="background-image:url(${IMG}${p}.webp)"></i>`).join('')}</div>`, bg]
+    case 'review': {
+      const rs = b.v === 'b' ? doc.reviews.slice(0, 1) : doc.reviews.slice(0, 3)
+      return [`t-review inner ${ac}`, `${F(b, 'title', 'h2')}<div class="rv">${rs.map((r) => `<figure><div class="st">★★★★★</div><blockquote>${esc(r.text)}</blockquote><figcaption>${esc(r.who)}</figcaption></figure>`).join('')}</div>`, bg]
+    }
+    case 'form':
+      return [`t-form inner ${ac}`, `<div class="wrap"><div>${F(b, 'title', 'h2')}${F(b, 'text', 'p')}</div><div class="fm"><label>이름</label><i></i><label>연락처</label><i></i><label>문의 내용</label><i class="tall"></i><div>${F(b, 'btn', 'span', 'bb')}</div></div></div>`, bg]
     case 'cta':
       return [`t-cta inner ${ac}`, `<div class="wrap"><div>${F(b, 'title', 'h3')}${F(b, 'text', 'p')}</div>${F(b, 'btn', 'span', 'cta-btn')}</div>`, bg]
     case 'text':
@@ -960,12 +1109,12 @@ function blockInner(b, dev) {
   }
   return ['', '', '']
 }
-function headerHTML() {
+function headerHTML(hv = doc.site.hv || 'a') {
   const nav = doc.pages.filter((p) => p.k !== 'home' && p.menu).map((p) => `<span>${esc(p.name.toUpperCase())}</span>`).join('')
-  return `<header class="blk t-header locked" data-b="_header" data-name="공통 헤더 🔒"><span class="lg" data-f="logo">${esc(doc.site.logo)}</span><nav>${nav}</nav><span class="rv">예약하기 ↗</span><span class="bg">☰</span></header>`
+  return `<header class="blk t-header locked" data-hv="${hv}" data-b="_header" data-name="공통 헤더 🔒"><span class="lg" data-f="logo">${esc(doc.site.logo)}</span><nav>${nav}</nav><span class="rv">예약하기 ↗</span><span class="bg">☰</span></header>`
 }
-function footerHTML() {
-  return `<footer class="blk t-footer locked" data-b="_footer" data-name="공통 푸터 🔒"><div class="lg">${esc(doc.site.logo)}</div><div>${esc(doc.site.name)} · ${esc(doc.site.addr)}<br>전화 ${esc(doc.site.phone)} · 사업자등록번호 000-00-00000</div></footer>`
+function footerHTML(fv = doc.site.fv || 'a') {
+  return `<footer class="blk t-footer locked" data-fv="${fv}" data-b="_footer" data-name="공통 푸터 🔒"><div class="lg">${esc(doc.site.logo)}</div><div>${esc(doc.site.name)} · ${esc(doc.site.addr)}<br>전화 ${esc(doc.site.phone)} · 사업자등록번호 000-00-00000</div></footer>`
 }
 function selCls(id) {
   const s = ui.sel
@@ -978,7 +1127,7 @@ function pageHTML(dev, edit) {
   list.forEach((b, i) => {
     const [cls, inner, bg] = blockInner(b, dev)
     const name = b.common ? `◇ ${doc.common[b.common].name}` : b.name
-    h += ins(blocks().indexOf(b)) + `<section class="blk ${cls}${b.common ? ' common' : ''}${selCls(b.id)}" data-b="${b.id}" data-name="${esc(name)}"${bg}>${inner}</section>`
+    h += ins(blocks().indexOf(b)) + `<section class="blk ${cls} v-${b.v || 'a'}${b.common ? ' common' : ''}${selCls(b.id)}" data-b="${b.id}" data-name="${esc(name)}"${bg}>${inner}</section>`
   })
   h += ins(blocks().length) + footerHTML().replace('class="blk t-footer locked"', `class="blk t-footer locked${selCls('_footer')}"`)
   return `<div class="page">${h}</div>`
@@ -1083,6 +1232,186 @@ const DESIGNS = [
   { t: 'map', name: '오시는 길', sub: '지도', img: 'rattan-chairs', label: 'Visit us' },
 ]
 const PHOTOS = ['pasta-making', 'dining-room', 'evening-hall', 'candlelit-table', 'linen-table', 'table-detail', 'wine-poured', 'rattan-chairs', 'dish-pappardelle', 'dish-burrata', 'dish-fish', 'autumn-ingredients']
+const LIB = [
+  ['상단', ['header', 'hero', 'sub']],
+  ['소개', ['greeting', 'intro', 'history']],
+  ['내용', ['cards', 'list', 'gallery', 'review', 'text', 'image']],
+  ['연결', ['notice', 'map', 'form']],
+  ['하단', ['cta', 'footer']],
+]
+const LIB_NAME = { ...TYPE_NAME, header: '헤더', footer: '푸터', sub: '서브 상단' }
+const VARIANTS = {
+  header: [['a', '짙은 띠', '미니멀'], ['b', '밝은 띠', '미니멀']],
+  hero: [['a', '사진 가득', '사진 중심'], ['b', '낮게 · 왼쪽 정렬', '미니멀'], ['c', '글만 · 크림 배경', '따뜻한']],
+  sub: [['a', '사진 띠', '사진 중심']],
+  greeting: [['a', '사진 + 글', '따뜻한'], ['b', '동그란 사진 · 가운데', '미니멀'], ['c', '큰 따옴표', '고급']],
+  intro: [['a', '사진 왼쪽', '사진 중심'], ['b', '사진 오른쪽', '사진 중심'], ['c', '글만 · 가운데', '미니멀']],
+  history: [['a', '세로 타임라인', '미니멀'], ['b', '가로 연도', '고급']],
+  cards: [['a', '세 칸 카드', '사진 중심'], ['b', '한 줄 목록', '미니멀'], ['c', '짙은 배경', '고급']],
+  list: [['a', '한 단 메뉴판', '미니멀'], ['b', '두 단 메뉴판', '고급']],
+  gallery: [['a', '바둑판', '사진 중심'], ['b', '큰 사진 + 네 장', '사진 중심']],
+  review: [['a', '후기 카드 셋', '따뜻한'], ['b', '큰 인용 하나', '고급']],
+  text: [['a', '왼쪽 글', '미니멀'], ['b', '가운데 글', '미니멀']],
+  image: [['a', '가로 가득', '사진 중심', { width: 'full', round: 'no' }], ['b', '가운데 · 둥글게', '따뜻한', { width: 'mid', round: 'yes' }]],
+  notice: [['a', '목록', '미니멀', { look: 'list' }], ['b', '카드', '사진 중심', { look: 'card' }], ['c', '날짜 크게', '고급', { look: 'date' }]],
+  map: [['a', '지도 + 안내', '미니멀'], ['b', '지도 위 · 안내 아래', '미니멀']],
+  form: [['a', '글 + 입력칸 두 단', '미니멀'], ['b', '가운데 한 단', '따뜻한']],
+  cta: [['a', '예약 안내 띠', '따뜻한']],
+  footer: [['a', '짙은 하단', '미니멀'], ['b', '밝은 하단 · 가운데', '따뜻한']],
+}
+const LINKED = { cards: '콘텐츠 › 메뉴', list: '콘텐츠 › 메뉴', notice: '게시판', history: '콘텐츠 › 연혁', review: '후기 게시판', map: '사이트 설정 › 주소', form: '문의함', cta: '공통 블록' }
+const ALL_VARIANTS = () => LIB.flatMap(([, ts]) => ts).flatMap((t) => VARIANTS[t].map((d) => [t, ...d]))
+function libSample(t, v) {
+  const d = VARIANTS[t].find((x) => x[0] === v)
+  if (t === 'cta') return { id: 'pv-cta', t: 'cta', name: doc.common.c1.name, common: 'c1' }
+  const cur = blocks().find((x) => x.t === t) || doc.pages.flatMap((p) => p.blocks || []).find((x) => x.t === t)
+  const base = cur ? JSON.parse(JSON.stringify(cur)) : { name: TYPE_NAME[t], ...NEW[t]() }
+  return { ...base, id: `pv-${t}-${v}`, v, ...(d[3] || {}) }
+}
+function thumbHTML(t, v, dev) {
+  const W = dev === 'pc' ? 1200 : 390
+  const H = Math.round(156 / (dev === 'pc' ? 0.21 : 0.1795))
+  let h
+  if (t === 'header') {
+    const hero = blocks().find((x) => x.t === 'hero')
+    h = headerHTML(v) + (hero ? (() => { const [c, i, bg] = blockInner(hero, dev); return `<section class="blk ${c} v-${hero.v || 'a'}"${bg}>${i}</section>` })() : '')
+  } else if (t === 'footer') {
+    h = `<div style="height:${H}px;display:flex;flex-direction:column;justify-content:flex-end">${footerHTML(v)}</div>`
+  } else {
+    const b = libSample(t, v)
+    const [cls, inner, bg] = blockInner(b, dev)
+    h = `<section class="blk ${cls} v-${v}"${bg}>${inner}</section>`
+  }
+  return `<div class="th-${dev}"><div class="tsc" data-dev="${dev}" style="width:${W}px"><div class="page">${h}</div></div></div>`
+}
+function openLib(o = {}) {
+  const s = ui.sel
+  const sb = s && s.k === 'block' ? findBlock(s.id) : null
+  const list = blocks()
+  const idx = sb ? list.indexOf(sb) : -1
+  const cat = o.cat || (sb && VARIANTS[sb.t] ? sb.t : s && s.id === '_header' ? 'header' : s && s.id === '_footer' ? 'footer' : 'hero')
+  ui.lib = { cat, mood: '', q: '', pick: null, add: false, at: o.at ?? (idx >= 0 ? idx + 1 : list.length), rep: o.replace !== undefined ? o.replace : sb ? sb.id : null }
+  renderLib()
+}
+function libIsReplace(t) {
+  if (t === 'header' || t === 'footer') return true
+  const rb = ui.lib.rep && findBlock(ui.lib.rep)
+  return !!(rb && rb.t === t && !ui.lib.add)
+}
+function libCurV(t) {
+  if (t === 'header') return doc.site.hv || 'a'
+  if (t === 'footer') return doc.site.fv || 'a'
+  const rb = ui.lib.rep && findBlock(ui.lib.rep)
+  return rb && rb.t === t ? rb.v || (t === 'notice' ? { list: 'a', card: 'b', date: 'c' }[rb.look] : 'a') : null
+}
+function renderLib() {
+  const L = ui.lib
+  const old = $('.lib-bg')
+  const keep = old ? $('.lm-grid', old).scrollTop : 0
+  const q = L.q.trim()
+  let items = q ? ALL_VARIANTS().filter(([t, , n, tag]) => (LIB_NAME[t] + n + tag).includes(q)) : L.cat === '_fav' ? ALL_VARIANTS().filter(([t, v]) => ui.fav[t + ':' + v]) : VARIANTS[L.cat].map((d) => [L.cat, ...d])
+  if (L.mood) items = items.filter((x) => x[3] === L.mood)
+  const used = (t) => t === 'header' || t === 'footer' || blocks().some((b) => b.t === t)
+  const pickT = L.pick ? L.pick.split(':')[0] : q || L.cat === '_fav' ? null : L.cat
+  const isRep = pickT && libIsReplace(pickT)
+  const rb = ui.lib.rep && findBlock(ui.lib.rep)
+  const title = q ? `‘${esc(q)}’ 검색 · ${items.length}개` : L.cat === '_fav' ? `즐겨찾기 · ${items.length}개` : `${LIB_NAME[L.cat]} · ${items.length}개`
+  const link = !q && L.cat !== '_fav' && LINKED[L.cat] ? `<span class="badge${L.cat === 'cta' ? ' purple' : ''}">${L.cat === 'cta' ? '◇ 공통 블록' : '콘텐츠 연결 · ' + LINKED[L.cat]}</span>` : ''
+  let place
+  if (pickT === 'header' || pickT === 'footer') place = `<span class="dim">${LIB_NAME[pickT]}는 사이트에 하나라서 <b>교체</b>돼요. 모든 페이지에 함께 바뀌어요.</span>`
+  else if (isRep) place = `<span class="dim">‘${esc(rb.name)}’ 블록의 모양만 바꿔요 · 글 · 사진은 그대로예요.</span><a class="lnk" data-lm="add">대신 새로 넣기</a>`
+  else {
+    const list = blocks()
+    place = `<label>넣을 자리</label><select id="lmat"><option value="0"${L.at === 0 ? ' selected' : ''}>맨 위 (헤더 아래)</option>${list.map((b, i) => `<option value="${i + 1}"${L.at === i + 1 ? ' selected' : ''}>${esc(b.common ? doc.common[b.common].name : b.name)} 아래</option>`).join('')}</select>${rb && pickT && rb.t === pickT ? '<a class="lnk" data-lm="rep">교체로 돌아가기</a>' : ''}`
+  }
+  const pk = L.pick && ALL_VARIANTS().find(([t, v]) => t + ':' + v === L.pick)
+  const html = `<div class="libm" role="dialog" aria-label="디자인 라이브러리">
+    <div class="lm-h"><b>디자인 라이브러리</b><span class="dim">올리바 디자인 · 우리 홈페이지 글 · 사진으로 보여요</span><span class="sp"></span><input class="search" id="lmq" placeholder="이름 · 종류 검색" value="${esc(L.q)}"><button class="ib" data-lm="x" title="닫기 Esc">✕</button></div>
+    <div class="lm-b">
+      <nav class="lm-nav">${LIB.map(([g, ts]) => `<div class="g">${g}</div>${ts.map((t) => `<button class="${!q && t === L.cat ? 'on' : ''}" data-lmcat="${t}">${LIB_NAME[t]}${used(t) ? '<i class="dot" title="이 페이지에서 쓰는 중"></i>' : ''}<small>${VARIANTS[t].length}</small></button>`).join('')}`).join('')}<div class="g">모음</div><button class="${!q && L.cat === '_fav' ? 'on' : ''}" data-lmcat="_fav">☆ 즐겨찾기<small>${Object.values(ui.fav).filter(Boolean).length}</small></button></nav>
+      <div class="lm-main">
+        <div class="lm-top"><h3>${title}</h3>${link}<span class="sp"></span>${['', '미니멀', '사진 중심', '따뜻한', '고급'].map((m) => `<button class="mood${L.mood === m ? ' on' : ''}" data-lmood="${m}">${m || '전체'}</button>`).join('')}</div>
+        <div class="lm-grid">${items.map(([t, v, n, tag]) => { const k = t + ':' + v; const cur = libCurV(t) === v; return `<div class="lcard${L.pick === k ? ' on' : ''}" data-lmpick="${k}"><div class="lth">${thumbHTML(t, v, 'pc')}${thumbHTML(t, v, 'mo')}</div><div class="ln"><b>${q || L.cat === '_fav' ? LIB_NAME[t] + ' · ' : ''}${n}</b><small>${tag}</small>${cur ? '<small class="cur">· 지금 쓰는 디자인</small>' : ''}<button class="star" data-lmfav="${k}" title="즐겨찾기">${ui.fav[k] ? '★' : '☆'}</button></div></div>` }).join('') || '<div class="lm-empty">맞는 디자인이 없어요.</div>'}</div>
+      </div>
+    </div>
+    <div class="lm-f">${place}<span class="sp"></span><span class="dim">${pk ? `<b>${LIB_NAME[pk[0]]} · ${pk[2]}</b> 골랐어요` : '디자인을 고르세요 · 두 번 누르면 바로 들어가요'}</span><button class="btn" data-lm="pv"${pk ? '' : ' disabled'}>미리 보기</button><button class="btn pri" data-lm="ok"${pk ? '' : ' disabled'}>${pk && libIsReplace(pk[0]) ? '교체' : '넣기'}</button></div>
+  </div>`
+  let el = old
+  if (!el) {
+    el = document.createElement('div')
+    el.className = 'modal-bg lib-bg'
+    document.body.appendChild(el)
+    el.addEventListener('click', libClick)
+    el.addEventListener('input', (e) => { if (e.target.id === 'lmq' && !e.isComposing) { ui.lib.q = e.target.value; renderLib(); const i = $('#lmq'); i.focus(); i.setSelectionRange(i.value.length, i.value.length) } })
+    el.addEventListener('compositionend', (e) => { if (e.target.id === 'lmq') { ui.lib.q = e.target.value; renderLib(); const i = $('#lmq'); i.focus(); i.setSelectionRange(i.value.length, i.value.length) } })
+    el.addEventListener('change', (e) => { if (e.target.id === 'lmat') ui.lib.at = +e.target.value })
+    el.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.stopPropagation(); closeLib() } })
+  }
+  el.innerHTML = html
+  $('.lm-grid', el).scrollTop = keep
+}
+function closeLib() { const el = $('.lib-bg'); if (el) el.remove() }
+function libClick(e) {
+  const t = e.target
+  if (t === e.currentTarget) return closeLib()
+  const L = ui.lib
+  const lm = t.closest('[data-lm]')
+  if (lm) {
+    const a = lm.dataset.lm
+    if (a === 'x') return closeLib()
+    if (a === 'add') { L.add = true; return renderLib() }
+    if (a === 'rep') { L.add = false; return renderLib() }
+    if (a === 'ok') return libDo(false)
+    if (a === 'pv') return libDo(true)
+  }
+  const fv = t.closest('[data-lmfav]')
+  if (fv) { ui.fav[fv.dataset.lmfav] = !ui.fav[fv.dataset.lmfav]; toast(ui.fav[fv.dataset.lmfav] ? '즐겨찾기에 넣었어요' : '즐겨찾기에서 뺐어요'); return renderLib() }
+  const c = t.closest('[data-lmcat]')
+  if (c) { L.cat = c.dataset.lmcat; L.q = ''; L.pick = null; L.add = false; $('.lm-grid').scrollTop = 0; return renderLib() }
+  const m = t.closest('[data-lmood]')
+  if (m) { L.mood = m.dataset.lmood; return renderLib() }
+  const pk = t.closest('[data-lmpick]')
+  if (pk) { L.pick = pk.dataset.lmpick; if (e.detail >= 2) return libDo(false); return renderLib() }
+}
+function libApply(t, v) {
+  const d = VARIANTS[t].find((x) => x[0] === v)
+  const extra = d[3] || {}
+  if (t === 'header') { doc.site.hv = v; ui.sel = { k: 'block', id: '_header' }; return `헤더를 ‘${d[1]}’로 바꿨어요 · 모든 페이지에 적용` }
+  if (t === 'footer') { doc.site.fv = v; ui.sel = { k: 'block', id: '_footer' }; return `푸터를 ‘${d[1]}’로 바꿨어요 · 모든 페이지에 적용` }
+  if (libIsReplace(t)) {
+    const rb = findBlock(ui.lib.rep)
+    Object.assign(rb, { v }, extra)
+    ui.sel = { k: 'block', id: rb.id }
+    return `${rb.name} 디자인을 ‘${d[1]}’로 바꿨어요 · 글 · 사진은 그대로`
+  }
+  const b = t === 'cta' ? { id: uid(), t: 'cta', name: doc.common.c1.name, common: 'c1' } : { id: uid(), name: TYPE_NAME[t], ...NEW[t](), v, ...extra }
+  blocks().splice(Math.min(ui.lib.at, blocks().length), 0, b)
+  ui.sel = { k: 'block', id: b.id }
+  return `${LIB_NAME[t]} · ${d[1]} 블록을 넣었어요`
+}
+function libDo(preview) {
+  const [t, v] = ui.lib.pick.split(':')
+  const before = snapshot()
+  const msg = libApply(t, v)
+  closeLib()
+  if (!preview) { commit(before, msg); return reveal(ui.sel.id) }
+  render(); reveal(ui.sel.id)
+  $$('.pvbar').forEach((x) => x.remove())
+  const bar = document.createElement('div')
+  bar.className = 'pvbar'
+  const d = VARIANTS[t].find((x) => x[0] === v)
+  bar.innerHTML = `<span>미리 보기 · <b>${LIB_NAME[t]} · ${d[1]}</b> — 이걸로 할까요?</span><button class="btn ghost" data-pv="back">다른 것 보기</button><button class="btn ghost" data-pv="no">취소</button><button class="btn pri" data-pv="ok">${libIsReplace(t) ? '교체' : '넣기'}</button>`
+  document.body.appendChild(bar)
+  bar.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-pv]')
+    if (!b) return
+    bar.remove()
+    if (b.dataset.pv === 'ok') { commit(before, msg); return reveal(ui.sel.id) }
+    doc = JSON.parse(before); fixSel(); render()
+    if (b.dataset.pv === 'back') renderLib()
+    else toast('미리 보기를 취소했어요')
+  })
+}
 function renderLeft() {
   const p = curPage()
   const lt = ui.ltab
@@ -1090,7 +1419,9 @@ function renderLeft() {
   h += `<div class="lib"${lt ? '' : ' hidden'}><div class="libh"><h2>${LIB_TITLE[lt] || ''}</h2><button class="ib" data-act="closeLib" title="패널 닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="scroll">`
   if (lt === 'design') {
     h += `<button class="wide pri" data-act="aiStart">${LI.plus}AI 로 페이지 구성 받기</button>`
-    h += `<div class="dchips">${['전체', '즐겨찾기', '내 디자인'].map((c, i) => `<button class="${(ui.dchip || 0) === i ? 'on' : ''}" data-dchip="${i}">${c}</button>`).join('')}</div>`
+    h += `<button class="wide" data-libopen="1">${EI.grid}모든 블록 디자인 크게 보기</button>`
+    h += `<div class="h3x"><span>종류</span><small>누르면 크게 열려요</small></div><div class="lcats">${LIB.flatMap(([, ts]) => ts).map((t) => `<button data-libcat="${t}" title="${LIB_NAME[t]} · ${VARIANTS[t].length}개">${LIB_NAME[t]}</button>`).join('')}</div>`
+    h += `<div class="h3x"><span>빠르게 넣기</span></div><div class="dchips">${['최근', '즐겨찾기', '내 디자인'].map((c, i) => `<button class="${(ui.dchip || 0) === i ? 'on' : ''}" data-dchip="${i}">${c}</button>`).join('')}</div>`
     h += `<input class="search" id="dsearch" placeholder="이름 · 종류 검색" value="${esc(ui.dq || '')}">`
     h += `<div class="note" style="margin:0 6px 12px">눌러서 ${ui.sel && ui.sel.k === 'block' ? '선택한 블록 아래에' : '페이지 끝에'} 넣어요. 올리바 디자인 안에서만 골라요.</div>`
     const q = (ui.dq || '').trim()
@@ -1184,7 +1515,7 @@ function designPanel() {
   if (!s) return pagePanel()
   if (s.k === 'float') return floatPanel(s.id)
   if (s.k === 'crumb') return crumbPanel()
-  if (s.id === '_header' || s.id === '_footer') return lockedPanel(s.id)
+  if (s.id === '_header' || s.id === '_footer') return lockedPanel(s.id) + `<div class="sec foot"><div class="sech">디자인</div><button class="btn soft full" data-act="libHF">${s.id === '_header' ? '헤더' : '푸터'} 디자인 교체</button><div class="note">지금 · ${VARIANTS[s.id === '_header' ? 'header' : 'footer'].find((x) => x[0] === (doc.site[s.id === '_header' ? 'hv' : 'fv'] || 'a'))[1]}. 바꾸면 모든 페이지에 함께 적용돼요.</div></div>`
   return blockPanel(findBlock(s.id))
 }
 function pagePanel() {
@@ -1239,7 +1570,7 @@ function menuPanel(b, k) {
 function designFoot(b) {
   if (b.common) return ''
   return `<div class="sec foot"><div class="sech">${esc(b.name)}<span class="sp"></span><small>${TYPE_NAME[b.t]}</small></div>
-    <div class="row"><button class="btn soft" style="flex:1" data-ltab="design">디자인 교체</button><button class="ib" data-act="up" title="위로">${RI.up}</button><button class="ib" data-act="down" title="아래로">${RI.down}</button><button class="ib" data-act="del" title="삭제">${RI.del}</button></div>
+    <div class="row"><button class="btn soft" style="flex:1" data-act="libReplace">디자인 교체</button><button class="ib" data-act="up" title="위로">${RI.up}</button><button class="ib" data-act="down" title="아래로">${RI.down}</button><button class="ib" data-act="del" title="삭제">${RI.del}</button></div>
     <button class="btn full" data-act="saveMine">내 디자인 저장</button></div>`
 }
 function toggleFx(k, which) {
@@ -1740,7 +2071,7 @@ canvas.addEventListener('click', (e) => {
   if (e.target.closest('.toolbar,.zoombox,.hintbar,.fl,[data-crumb]')) return
   if (e.target.closest('[contenteditable="true"]')) return
   const ins = e.target.closest('[data-ins]')
-  if (ins) return addMenu(e.clientX, e.clientY, +ins.dataset.ins)
+  if (ins) return openLib({ at: +ins.dataset.ins, replace: null })
   const pm = e.target.closest('[data-flm]')
   if (pm) return select({ k: 'float', id: 'popup' }, 'mo')
   const frame = e.target.closest('.frame')
@@ -1849,6 +2180,9 @@ $('#left').addEventListener('click', (e) => {
   }
   const dc = t.closest('[data-dchip]')
   if (dc) { ui.dchip = +dc.dataset.dchip; return renderLeft() }
+  const lc = t.closest('[data-libcat]')
+  if (lc) return openLib({ cat: lc.dataset.libcat })
+  if (t.closest('[data-libopen]')) return openLib({})
   const fv = t.closest('[data-fav]')
   if (fv) { e.stopPropagation(); ui.fav[fv.dataset.fav] = !ui.fav[fv.dataset.fav]; toast(ui.fav[fv.dataset.fav] ? '즐겨찾기에 넣었어요' : '즐겨찾기에서 뺐어요'); return renderLeft() }
   const ph = t.closest('[data-photo]')
@@ -2019,6 +2353,8 @@ $('#right').addEventListener('click', (e) => {
       return change(() => { const c = doc.common[b.common]; b.f = { ...c.f }; b.align = c.align; b.pad = c.pad; b.name = c.name + ' (이 페이지만)'; delete b.common }, '이 페이지에서만 따로 쓰도록 바꿨어요')
     }
     if (a === 'selBlock') return select({ k: 'block', id: ui.sel.id, f: null })
+    if (a === 'libReplace') { const b = findBlock(ui.sel.id); return openLib({ cat: VARIANTS[b.t] ? b.t : 'hero', replace: b.id }) }
+    if (a === 'libHF') return openLib({ cat: ui.sel.id === '_header' ? 'header' : 'footer' })
     if (a === 'saveMine') return toast('디자인 라이브러리 › 내 디자인에 저장했어요 (목업)')
     if (a === 'editPost') return toast('관리자 › 게시판 글 편집 화면이 새 탭으로 열려요 (목업)')
     if (a === 'swapMenuImg') { const m = doc.menu[+act.dataset.i]; return change(() => { m.img = PHOTOS[(PHOTOS.indexOf(m.img) + 1) % PHOTOS.length] }) }
@@ -2118,7 +2454,7 @@ $('#toolbar').addEventListener('click', (e) => {
     if (!ui.frames[ui.dev]) ui.dev = other
     render(); fit(); return
   }
-  if (t.dataset.act === 'addMenu') { const r = t.getBoundingClientRect(); return addMenu(r.left, r.top - 330, null) }
+  if (t.dataset.act === 'addMenu') return openLib({ replace: null })
   if (t.dataset.act === 'aiTab') { ui.ltab = 'ai'; return renderLeft() }
 })
 $('.zoombox').addEventListener('click', (e) => {
@@ -2145,7 +2481,7 @@ addEventListener('keydown', (e) => {
   if (e.shiftKey && e.key === '!') return fit()
   if (e.key === 'v' || e.key === 'V') { ui.tool = 'select'; canvas.classList.remove('pan'); return renderToolbar() }
   if (e.key === 'h' || e.key === 'H') { ui.tool = 'hand'; canvas.classList.add('pan'); return renderToolbar() }
-  if (e.key === 'b' || e.key === 'B') { const r = $('#toolbar').getBoundingClientRect(); return addMenu(r.left + 80, r.top - 330, null) }
+  if (e.key === 'b' || e.key === 'B') return openLib({ replace: null })
   if (e.key === 'Escape') { closePop(); $$('.modal-bg,.preview').forEach((m) => m.remove()); return ui.sel && select(null) }
   const s = ui.sel
   if (!s) return
