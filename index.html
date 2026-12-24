@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <meta name="robots" content="noindex,nofollow">
 <title>디자인 스튜디오 — 올리브 키친</title>
-<meta name="claude:search" content="피그마처럼 생긴 홈페이지 디자인 편집 화면 목업입니다. 왼쪽 페이지·레이어, 가운데 PC·휴대폰 캔버스, 오른쪽 속성 패널로 되어 있고 블록을 쌓아 고치며 퀵메뉴·팝업·버튼은 끌어서 옮깁니다. 레스토랑 예시 사이트로 보여 줍니다.">
+<meta name="claude:search" content="피그마처럼 생긴 홈페이지 디자인 편집 화면 목업입니다. 위쪽 헤더, 왼쪽 페이지·레이어, 가운데 PC·휴대폰 캔버스, 오른쪽 속성 패널로 되어 있고 블록을 쌓아 고치며 퀵메뉴·팝업·버튼은 끌어서 옮깁니다. 레스토랑 예시 사이트로 보여 줍니다.">
 <!--
   T-375 · 디자인 스튜디오 목업 (기획: docs/CMS_Studio_Plan_v1.0.md)
   - 피그마식 3단: 왼쪽 레이어 · 가운데 캔버스(PC · 모바일 프레임) · 오른쪽 디자인 패널, 아래 떠 있는 도구 막대
@@ -28,7 +28,29 @@
   body { font: var(--ui); color: var(--tx); background: var(--canvas); overflow: hidden; -webkit-font-smoothing: antialiased; }
   button, input, select, textarea { font: inherit; color: inherit; }
   button { cursor: default; }
-  .app { display: grid; grid-template-columns: 248px 1fr 264px; height: 100vh; }
+  .app { display: grid; grid-template-columns: 248px 1fr 264px; height: calc(100vh - 52px); }
+
+  /* ── 상단 헤더 ─────────────────────────── */
+  #top { height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 14px; background: #fff; border-bottom: 1px solid var(--line); position: relative; z-index: 20; font-size: 12px; }
+  #top .row { padding: 0; gap: 5px; min-height: 0; }
+  #top button { border: 0; background: none; height: 32px; border-radius: 7px; padding: 0 9px; display: inline-flex; align-items: center; gap: 7px; font-weight: 550; white-space: nowrap; color: var(--tx); }
+  #top button:hover { background: #f2f3f7; }
+  #top button:disabled { opacity: .32; background: none; }
+  #top svg { width: 17px; height: 17px; flex: none; }
+  #top .logo { width: 28px; height: 28px; border-radius: 7px; background: #1e1e21; margin-right: 2px; }
+  #top .logo svg { width: 19px; height: 19px; }
+  #top .brand { font-size: 15px; letter-spacing: -.5px; }
+  #top .sep { height: 21px; border-left: 1px solid var(--line); margin: 0 5px; }
+  #top .site { border: 1px solid var(--line); }
+  #top .tools { position: absolute; left: 50%; transform: translateX(-50%); display: flex; gap: 2px; padding: 3px; border-radius: 9px; background: #f0f0f1; }
+  #top .tools button { padding: 0 10px; color: #616673; }
+  #top .tools button.on { background: #fff; color: #1c1c1f; box-shadow: 0 1px 4px #1413261c; }
+  #top .save { display: inline-flex; align-items: center; gap: 6px; color: var(--tx2); margin-right: 4px; }
+  #top .save i { font-style: normal; color: var(--blue-tx); }
+  #top .outline { border: 1px solid var(--line); }
+  #top .primary { background: var(--blue); color: #fff; padding: 0 14px; }
+  #top .primary:hover { background: #0b8ae6; }
+  @media (max-width: 1180px) { #top .brand, #top .save span { display: none; } }
 
   /* ── 패널 공통 ─────────────────────────── */
   .panel { background: var(--bg); display: flex; flex-direction: column; min-height: 0; position: relative; z-index: 10; }
@@ -399,6 +421,7 @@
 </style>
 </head>
 <body>
+<header id="top"></header>
 <div class="app">
   <aside class="panel left" id="left"></aside>
   <main class="canvas" id="canvas">
@@ -751,8 +774,7 @@ function zoomAt(f, cx, cy) {
 /* ───────────────────────── 왼쪽 패널 ───────────────────────── */
 function renderLeft() {
   const p = curPage()
-  let h = `<div class="lhead"><div class="logo">S</div><div class="file"><b>${esc(doc.site.name)}</b><span id="saveState"></span></div><button class="ib" data-act="undo" title="되돌리기 ⌘Z">↶</button><button class="ib" data-act="redo" title="다시 실행 ⇧⌘Z">↷</button></div>
-  <div class="tabs"><button class="tab${ui.ltab === 'layers' ? ' on' : ''}" data-ltab="layers">레이어</button><button class="tab${ui.ltab === 'add' ? ' on' : ''}" data-ltab="add">추가</button></div>`
+  let h = `  <div class="tabs"><button class="tab${ui.ltab === 'layers' ? ' on' : ''}" data-ltab="layers">레이어</button><button class="tab${ui.ltab === 'add' ? ' on' : ''}" data-ltab="add">추가</button></div>`
   h += `<div class="scroll">`
   if (ui.ltab === 'layers') {
     // 페이지
@@ -809,8 +831,7 @@ function layerRow({ id, icon, name, locked, purple, hidden, drag, block }) {
 
 /* ───────────────────────── 오른쪽 패널 ───────────────────────── */
 function renderRight() {
-  let h = `<div class="rhead"><div class="avatar">김</div><span class="sp"></span><button class="ib" data-act="preview" title="미리보기">▶</button><button class="btn pri" data-act="publish">공개</button></div>
-  <div class="rtabs"><button class="tab${ui.rtab === 'design' ? ' on' : ''}" data-rtab="design">디자인</button><button class="tab${ui.rtab === 'ai' ? ' on' : ''}" data-rtab="ai" style="${ui.rtab === 'ai' ? 'color:#9747ff' : ''}">✦ AI</button><span class="sp"></span><button class="zoomtxt" data-z="fit" id="zoomTxt">${Math.round(ui.zoom * 100)}%</button></div><div class="scroll">`
+  let h = `  <div class="rtabs"><button class="tab${ui.rtab === 'design' ? ' on' : ''}" data-rtab="design">디자인</button><button class="tab${ui.rtab === 'ai' ? ' on' : ''}" data-rtab="ai" style="${ui.rtab === 'ai' ? 'color:#9747ff' : ''}">✦ AI</button><span class="sp"></span><button class="zoomtxt" data-z="fit" id="zoomTxt">${Math.round(ui.zoom * 100)}%</button></div><div class="scroll">`
   h += ui.rtab === 'ai' ? aiPanel() : designPanel()
   h += `</div>`
   $('#right').innerHTML = h
@@ -972,6 +993,21 @@ const SVG = {
   ai: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8zM19 14l.9 2.1L22 17l-2.1.9L19 20l-.9-2.1L16 17l2.1-.9z"/></svg>',
   pc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg>',
   mo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg>',
+  both: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M12 4v16"/></svg>',
+  logo: '<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2l10 5-10 5L2 7zm-8.2 9.1L12 15.2l8.2-4.1L22 12l-10 5-10-5zm0 5L12 20.2l8.2-4.1L22 17l-10 5-10-5z"/></svg>',
+  undo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 010 11H11"/></svg>',
+  redo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 000 11H13"/></svg>',
+  cloud: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 18a4.5 4.5 0 01-.6-9A6 6 0 0118 9.5 4.3 4.3 0 0117.5 18z"/></svg>',
+  eye: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+  globe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg>',
+}
+function renderTop() {
+  const v = ui.frames.pc && ui.frames.mo ? 'both' : ui.frames.pc ? 'pc' : 'mo'
+  const tb = (k, tip) => `<button class="${v === k ? 'on' : ''}" data-view="${k}" title="${tip}">${SVG[k]}</button>`
+  $('#top').innerHTML = `<div class="row"><div class="logo">${SVG.logo}</div><b class="brand">Studio</b><div class="sep"></div><button class="site" data-act="site" title="사이트 바꾸기">${esc(doc.site.name)} ▾</button><div class="sep"></div><button data-act="undo" title="실행 취소 ⌘Z"${undoStack.length ? '' : ' disabled'}>${SVG.undo}</button><button data-act="redo" title="다시 실행 ⇧⌘Z"${redoStack.length ? '' : ' disabled'}>${SVG.redo}</button></div>
+  <div class="tools">${tb('pc', 'PC')}${tb('mo', '모바일')}${tb('both', 'PC · 모바일 나란히')}</div>
+  <div class="row"><span class="save">${SVG.cloud}<span id="saveState"></span></span><button class="outline" data-act="preview">${SVG.eye}미리보기</button><button class="primary" data-act="publish">${SVG.globe}공개</button></div>`
+  paintSave()
 }
 function renderToolbar() {
   $('#toolbar').innerHTML = `
@@ -979,13 +1015,11 @@ function renderToolbar() {
     <button class="tb${ui.tool === 'hand' ? ' on' : ''}" data-tool="hand" data-tip="화면 이동 H">${SVG.hand}</button>
     <span class="tsep"></span>
     <button class="tb" data-act="addMenu" data-tip="블록 추가 B">${SVG.add}<span>블록</span></button>
-    <button class="tb ai" data-act="aiTab" data-tip="AI 로 고치기">${SVG.ai}<span>AI</span></button>
-    <span class="tsep"></span>
-    <button class="tb${ui.frames.pc ? ' on' : ''}" data-frame="pc" data-tip="PC 화면 보기">${SVG.pc}</button>
-    <button class="tb${ui.frames.mo ? ' on' : ''}" data-frame="mo" data-tip="모바일 화면 보기">${SVG.mo}</button>`
+    <button class="tb ai" data-act="aiTab" data-tip="AI 로 고치기">${SVG.ai}<span>AI</span></button>`
 }
 
 function render() {
+  renderTop()
   renderLeft()
   renderCanvas()
   renderRight()
@@ -1498,6 +1532,24 @@ function runAI() {
   renderRight()
   toast(`‘${String(cur).slice(0, 16)}’ 대신 쓸 문구 3개를 만들었어요 (예시)`)
 }
+
+/* 상단 헤더 */
+$('#top').addEventListener('click', (e) => {
+  const t = e.target.closest('button')
+  if (!t) return
+  if (t.dataset.view) {
+    const k = t.dataset.view
+    ui.frames = { pc: k !== 'mo', mo: k !== 'pc' }
+    if (!ui.frames[ui.dev]) ui.dev = ui.frames.pc ? 'pc' : 'mo'
+    render(); fit(); return
+  }
+  const a = t.dataset.act
+  if (a === 'undo') return undo()
+  if (a === 'redo') return redo()
+  if (a === 'preview') return openPreview()
+  if (a === 'publish') return openPublish()
+  if (a === 'site') return toast('사이트가 하나라서 바꿀 곳이 없어요')
+})
 
 /* 도구 막대 · 확대 */
 $('#toolbar').addEventListener('click', (e) => {
