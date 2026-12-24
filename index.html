@@ -53,7 +53,8 @@
   #top .pvname { font-weight: 600; padding: 0 4px; }
   #top .pvtag { background: #eef1ff; color: var(--blue-tx); border-radius: 99px; padding: 3px 9px; font-weight: 600; font-size: 11px; }
   #pvstage { position: fixed; left: 0; right: 0; top: 52px; bottom: 0; z-index: 15; background: #e9e9ee; overflow: hidden; display: flex; justify-content: center; align-items: flex-start; }
-  #pvstage.mo { align-items: center; }
+  #pvstage.mo, #pvstage.ta { align-items: center; }
+  #pvstage.ta .frame { border-radius: 22px; overflow: hidden; box-shadow: 0 0 0 12px #1e1e21, 0 20px 60px #0003; }
   #pvstage .pvwrap { position: relative; flex: none; }
   #pvstage .frame { --inv: 1; left: 0; top: 0; }
   #pvstage.mo .frame { border-radius: 28px; overflow: hidden; box-shadow: 0 0 0 10px #1e1e21, 0 20px 60px #0003; }
@@ -374,6 +375,8 @@
   .canvas.panning, .canvas.panning * { cursor: grabbing !important; }
   .world { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
   .frame { position: absolute; background: #fff; box-shadow: 0 0 0 calc(1px * var(--inv)) #0000001a, 0 calc(2px * var(--inv)) calc(12px * var(--inv)) #00000014; }
+  .frame.ta .nodes { width: 1200px; height: 156.25%; transform: scale(.64); transform-origin: 0 0; }
+  .flabel small { color: var(--tx3); font-weight: 500; margin-left: 6px; }
   .frame.cur { box-shadow: 0 0 0 calc(1px * var(--inv)) #0000001a, 0 calc(2px * var(--inv)) calc(12px * var(--inv)) #00000014; }
   .flabel { position: absolute; left: 0; bottom: 100%; padding-bottom: calc(6px * var(--inv)); font: 500 calc(11px * var(--inv)) / 1.3 Inter, Pretendard, system-ui, sans-serif; color: var(--tx2); white-space: nowrap; display: flex; gap: calc(8px * var(--inv)); width: 100%; }
   .flabel b { font-weight: 500; color: var(--tx); }
@@ -829,8 +832,8 @@
 <script>
 /* ───────────────────────── 데이터 ───────────────────────── */
 const IMG = 'img/'
-const W = { pc: 1200, mo: 390 }
-const H = { pc: 800, mo: 780 }
+const W = { pc: 1200, ta: 768, mo: 390 }
+const H = { pc: 800, ta: 1024, mo: 780 }
 const GAP = 120
 const SNAP = 24 // 가장자리 이만큼 안쪽이면 붙는다
 const EDGE = 16 // 붙었을 때 가장자리와의 거리
@@ -1007,7 +1010,7 @@ const QUICK = { consult: ['✉', '상담'], reserve: ['◷', '예약'], call: ['
 const BTN = { kakao: ['k', 'K', '카카오톡'], call: ['c', '☏', '전화 걸기'], top: ['t', '↑', '맨 위로'], reserve: ['r', '예약', '예약 · 상담'] }
 
 let published = JSON.stringify(doc)
-const ui = { page: 'home', sel: null, dev: 'pc', ltab: 'layers', dchip: 0, dq: '', fav: {}, rtab: 'design', tool: 'select', zoom: 0.5, px: 0, py: 0, frames: { pc: true, mo: true }, hov: null, space: false, saving: false, aiOut: null, fold: {} }
+const ui = { page: 'home', sel: null, dev: 'pc', ltab: 'layers', dchip: 0, dq: '', fav: {}, rtab: 'design', tool: 'select', zoom: 0.5, px: 0, py: 0, frames: { pc: true, ta: false, mo: true }, hov: null, space: false, saving: false, aiOut: null, fold: {} }
 const undoStack = [], redoStack = []
 
 /* ───────────────────────── 도우미 ───────────────────────── */
@@ -1258,13 +1261,16 @@ function floatsHTML(dev, edit) {
   }
   return h
 }
-function frameHTML(dev, x, edit = true) {
+function frameHTML(view, x, edit = true) {
+  // 태블릿은 PC 설정 · 글 · 배치를 그대로 따르고 폭만 768 로 보여 준다
+  const dev = view === 'ta' ? 'pc' : view
   const p = curPage()
-  const isCur = edit && ui.dev === dev
-  return `<div class="frame${isCur ? ' cur' : ''}" data-dev="${dev}" style="left:${x}px;top:0;width:${W[dev]}px;height:${H[dev]}px">
-    ${edit ? `<div class="flabel${isCur ? ' cur' : ''}"><b>${dev === 'pc' ? 'PC' : '모바일'} — ${esc(p.name)}</b><span class="sp"></span><span>${W[dev]} × ${H[dev]}</span></div>` : ''}
-    <div class="vp${edit ? ' ed' : ''}" data-vp="${dev}">${pageHTML(dev, edit)}</div>
-    <div class="flayer${edit ? ' ed' : ''}">${floatsHTML(dev, edit)}</div>
+  const isCur = edit && ui.dev === dev && view !== 'ta'
+  const lab = view === 'pc' ? 'PC' : view === 'ta' ? '태블릿' : '모바일'
+  return `<div class="frame${isCur ? ' cur' : ''}${view === 'ta' ? ' ta' : ''}" data-dev="${dev}" data-view="${view}" style="left:${x}px;top:0;width:${W[view]}px;height:${H[view]}px">
+    ${edit ? `<div class="flabel${isCur ? ' cur' : ''}"><b>${lab} — ${esc(p.name)}</b>${view === 'ta' ? '<small>PC 설정을 따라요</small>' : ''}<span class="sp"></span><span>${W[view]} × ${H[view]}</span></div>` : ''}
+    <div class="vp${edit ? ' ed' : ''}" data-vp="${view}">${pageHTML(dev, edit && view !== 'ta')}</div>
+    <div class="flayer${edit ? ' ed' : ''}">${floatsHTML(dev, edit && view !== 'ta')}</div>
   </div>`
 }
 
@@ -1272,7 +1278,7 @@ function frameHTML(dev, x, edit = true) {
 function frameXs() {
   const xs = {}
   let x = 0
-  for (const d of ['pc', 'mo']) if (ui.frames[d]) { xs[d] = x; x += W[d] + GAP }
+  for (const d of ['pc', 'ta', 'mo']) if (ui.frames[d]) { xs[d] = x; x += W[d] + GAP }
   return { xs, width: x - GAP }
 }
 function renderCanvas() {
@@ -1301,7 +1307,7 @@ function applyView() {
 function fit() {
   const c = $('#canvas').getBoundingClientRect()
   const { width } = frameXs()
-  const h = Math.max(...['pc', 'mo'].filter((d) => ui.frames[d]).map((d) => H[d]))
+  const h = Math.max(...['pc', 'ta', 'mo'].filter((d) => ui.frames[d]).map((d) => H[d]))
   ui.zoom = Math.min((c.width - 96) / width, (c.height - 140) / h, 1)
   ui.px = (c.width - width * ui.zoom) / 2
   ui.py = Math.max(48, (c.height - h * ui.zoom) / 2 - 16)
@@ -1971,6 +1977,7 @@ const SVG = {
   ai: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8zM19 14l.9 2.1L22 17l-2.1.9L19 20l-.9-2.1L16 17l2.1-.9z"/></svg>',
   pc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg>',
   mo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg>',
+  ta: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4.5" y="3" width="15" height="18" rx="2"/><path d="M11 18h2"/></svg>',
   both: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M12 4v16"/></svg>',
   logo: '<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2l10 5-10 5L2 7zm-8.2 9.1L12 15.2l8.2-4.1L22 12l-10 5-10-5zm0 5L12 20.2l8.2-4.1L22 17l-10 5-10-5z"/></svg>',
   undo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 010 11H11"/></svg>',
@@ -1982,14 +1989,14 @@ const SVG = {
 function renderTop() {
   if (ui.pv) {
     $('#top').innerHTML = `<div class="row"><div class="logo">${SVG.logo}</div><b class="brand">Studio</b><div class="sep"></div><span class="pvname">${esc(doc.site.name)} · ${esc(curPage().name)}</span><span class="pvtag">미리보기</span></div>
-    <div class="tools">${[['pc', 'PC'], ['mo', '모바일']].map(([k, n]) => `<button class="${ui.pv === k ? 'on' : ''}" data-pvd="${k}" title="${n}">${SVG[k]}</button>`).join('')}</div>
+    <div class="tools">${[['pc', 'PC'], ['ta', '태블릿'], ['mo', '모바일']].map(([k, n]) => `<button class="${ui.pv === k ? 'on' : ''}" data-pvd="${k}" title="${n}">${SVG[k]}</button>`).join('')}</div>
     <div class="row"><span class="save">공개 전 화면이에요 · Esc</span><button class="primary" data-act="pvExit">편집으로 돌아가기</button></div>`
     return
   }
-  const v = ui.frames.pc && ui.frames.mo ? 'both' : ui.frames.pc ? 'pc' : 'mo'
+  const v = ui.frames.ta ? 'ta' : ui.frames.pc && ui.frames.mo ? 'both' : ui.frames.pc ? 'pc' : 'mo'
   const tb = (k, tip) => `<button class="${v === k ? 'on' : ''}" data-view="${k}" title="${tip}">${SVG[k]}</button>`
   $('#top').innerHTML = `<div class="row"><div class="logo">${SVG.logo}</div><b class="brand">Studio</b><div class="sep"></div><button class="site" data-act="site" title="사이트 바꾸기">${esc(doc.site.name)} ▾</button><div class="sep"></div><button data-act="undo" title="실행 취소 ⌘Z"${undoStack.length ? '' : ' disabled'}>${SVG.undo}</button><button data-act="redo" title="다시 실행 ⇧⌘Z"${redoStack.length ? '' : ' disabled'}>${SVG.redo}</button></div>
-  <div class="tools">${tb('pc', 'PC')}${tb('mo', '모바일')}${tb('both', 'PC · 모바일 나란히')}</div>
+  <div class="tools">${tb('pc', 'PC')}${tb('ta', '태블릿 (아이패드)')}${tb('mo', '모바일')}${tb('both', 'PC · 모바일 나란히')}</div>
   <div class="row"><span class="save">${SVG.cloud}<span id="saveState"></span></span><button class="outline" data-act="preview">${SVG.eye}미리보기</button><button class="primary" data-act="publish">${SVG.globe}공개</button></div>`
   paintSave()
 }
@@ -2198,7 +2205,7 @@ canvas.addEventListener('pointerdown', (e) => {
   if (e.target.closest('[contenteditable="true"]')) return
   const frame = e.target.closest('.frame')
   const blkEl = e.target.closest('.blk')
-  if (frame && blkEl && !blkEl.classList.contains('locked') && frame.closest('.vp.ed, .frame') && $('.vp.ed', frame)) {
+  if (frame && blkEl && !blkEl.classList.contains('locked') && !frame.classList.contains('ta') && $('.vp.ed', frame)) {
     const b = findBlock(blkEl.dataset.b)
     const dev = frame.dataset.dev
     const ndh = e.target.closest('[data-ndh]'), nd = e.target.closest('[data-nd]')
@@ -2696,7 +2703,7 @@ $('#right').addEventListener('input', (e) => {
   if (t.dataset.pg) {
     const p = curPage()
     p[t.dataset.pg] = t.value
-    if (t.dataset.pg === 'name') { $$('.flabel b').forEach((x, i) => (x.textContent = `${i === 0 && ui.frames.pc ? 'PC' : '모바일'} — ${t.value}`)) }
+    if (t.dataset.pg === 'name') { $$('.frame').forEach((fr) => { const b = $('.flabel b', fr); if (b) b.textContent = `${{ pc: 'PC', ta: '태블릿', mo: '모바일' }[fr.dataset.view]} — ${t.value}` }) }
   }
   if (t.dataset.site) doc.site[t.dataset.site] = t.value
 })
@@ -2838,8 +2845,9 @@ $('#top').addEventListener('click', (e) => {
   if (t.dataset.act === 'pvExit') return closePreview()
   if (t.dataset.view) {
     const k = t.dataset.view
-    ui.frames = { pc: k !== 'mo', mo: k !== 'pc' }
-    if (!ui.frames[ui.dev]) ui.dev = ui.frames.pc ? 'pc' : 'mo'
+    ui.frames = { pc: k === 'pc' || k === 'both', ta: k === 'ta', mo: k === 'mo' || k === 'both' }
+    ui.dev = k === 'mo' ? 'mo' : k === 'both' ? ui.dev : 'pc'
+    if (k === 'ta') toast('태블릿은 PC 설정을 따라요 · 여기서 고치면 PC 에도 반영돼요')
     render(); fit(); return
   }
   const a = t.dataset.act
@@ -2859,6 +2867,7 @@ $('#toolbar').addEventListener('click', (e) => {
     const d = t.dataset.frame
     const other = d === 'pc' ? 'mo' : 'pc'
     if (ui.frames[d] && !ui.frames[other]) return toast('화면 하나는 켜 두어야 해요')
+    ui.frames.ta = false
     ui.frames[d] = !ui.frames[d]
     if (!ui.frames[ui.dev]) ui.dev = other
     render(); fit(); return
@@ -2925,7 +2934,7 @@ addEventListener('resize', () => (ui.pv ? paintPv() : fit()))
 
 /* 미리보기 · 공개 */
 function openPreview() {
-  ui.pv = ui.dev
+  ui.pv = ui.frames.ta ? 'ta' : ui.dev
   closePop(); $$('.modal-bg').forEach((m) => m.remove())
   document.body.classList.add('pvmode')
   let st = $('#pvstage')
@@ -2942,7 +2951,7 @@ function paintPv() {
   const st = $('#pvstage'); if (!st) return
   const dev = ui.pv, sw = st.clientWidth, sh = st.clientHeight
   const sc = dev === 'pc' ? Math.min(1.6, sw / W.pc) : 1
-  const fh = dev === 'pc' ? Math.ceil(sh / sc) : Math.min(844, sh - 48)
+  const fh = dev === 'pc' ? Math.ceil(sh / sc) : dev === 'ta' ? Math.min(1024, sh - 48) : Math.min(844, sh - 48)
   st.className = dev
   st.innerHTML = `<div class="pvwrap" style="width:${W[dev] * sc}px;height:${fh * sc}px"><div style="transform:scale(${sc});transform-origin:0 0;width:${W[dev]}px;height:${fh}px">${frameHTML(dev, 0, false)}</div></div>`
   const fr = $('.frame', st); fr.style.height = fh + 'px'
