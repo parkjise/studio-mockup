@@ -612,6 +612,11 @@ const NEW = {
 }
 
 let doc = {
+  menu: [
+    { img: 'dish-pappardelle', name: '라구 파파르델레', desc: '6시간 끓인 한우 라구', price: '18,000원' },
+    { img: 'dish-burrata', name: '부라타 샐러드', desc: '제철 무화과 · 바질 오일', price: '16,000원' },
+    { img: 'dish-fish', name: '오늘의 생선 요리', desc: '제철 흰살 생선 · 레몬 버터', price: '29,000원' },
+  ],
   site: { name: '올리브 키친', logo: 'Olive Kitchen', phone: '02-1234-5678', addr: '서울 성동구 성수이로 7길 12' },
   pages: [
     { k: 'home', name: '홈', path: '/', menu: true, access: 'all', seoT: '올리브 키친 | 성수동 이탈리안 레스토랑', seoD: '매일 직접 빚은 생면 파스타와 제철 재료로 차린 성수동의 작은 이탈리아.' },
@@ -671,6 +676,14 @@ const blocks = () => doc.blocks[ui.page]
 const findBlock = (id) => blocks().find((b) => b.id === id)
 const fieldsOf = (b) => (b.common ? doc.common[b.common].f : b.f)
 const HAS_IMG = ['hero', 'intro', 'sub', 'image']
+const MENU_KEY = { img: '사진', name: '메뉴명', desc: '설명', price: '가격' }
+const isMenuKey = (k) => /^m\d+(\.|$)/.test(k || '')
+const menuOf = (k) => { const [m, part] = k.split('.'); return { i: +m.slice(1), part } }
+const labelOf = (k) => (isMenuKey(k) ? (() => { const { i, part } = menuOf(k); return `${doc.menu[i].name}${part ? ' › ' + MENU_KEY[part] : ''}` })() : LABEL[k] || k)
+function setField(b, k, v) {
+  if (isMenuKey(k)) { const { i, part } = menuOf(k); if (part) doc.menu[i][part] = v; return }
+  fieldsOf(b)[k] = v
+}
 const imgOf = (b) => b.img || (b.t === 'hero' ? 'pasta-making' : b.t === 'intro' ? 'evening-hall' : null)
 const styleOf = (b) => (b.common ? doc.common[b.common] : b)
 const isSub = () => blocks().some((b) => b.t === 'sub')
@@ -797,8 +810,8 @@ function blockInner(b, dev) {
     case 'intro':
       return [`t-intro inner ${ac}`, `<div class="wrap">${st.align === 'right' ? '' : `<div class="ph" data-f="img" style="background-image:url(${IMG}${imgOf(b)}.webp)"></div>`}<div>${F(b, 'eyebrow', 'span', 'kicker')}${F(b, 'title', 'h2')}${F(b, 'text', 'p')}</div>${st.align === 'right' ? `<div class="ph" data-f="img" style="background-image:url(${IMG}${imgOf(b)}.webp)"></div>` : ''}</div>`, bg]
     case 'cards': {
-      const items = [['dish-pappardelle', '라구 파파르델레', '18,000원'], ['dish-burrata', '부라타 샐러드', '16,000원'], ['dish-fish', '오늘의 생선 요리', '29,000원']]
-      return [`t-cards inner ${ac}`, `<div class="hd">${F(b, 'title', 'h2')}${F(b, 'text', 'p')}</div><div class="cards">${items.map(([i, n, p]) => `<div class="card"><div class="ci" style="background-image:url(${IMG}${i}.webp)"></div><b>${n}</b><span>${p}</span></div>`).join('')}</div>`, bg]
+      const items = doc.menu.slice(0, 3)
+      return [`t-cards inner ${ac}`, `<div class="hd">${F(b, 'title', 'h2')}${F(b, 'text', 'p')}</div><div class="cards">${items.map((m, i) => `<div class="card"><div class="ci" data-f="m${i}.img" style="background-image:url(${IMG}${m.img}.webp)"></div><b data-f="m${i}.name">${esc(m.name)}</b><span data-f="m${i}.price">${esc(m.price)}</span></div>`).join('')}</div>`, bg]
     }
     case 'notice':
       return [`t-notice inner ${ac}`, `${F(b, 'title', 'h2')}<ul><li><time>2026.12.20</time>연말 코스 예약을 받습니다</li><li><time>2026.12.08</time>12월 휴무 안내</li><li><time>2026.11.27</time>겨울 트러플 메뉴가 나왔어요</li></ul>`, bg]
@@ -807,8 +820,7 @@ function blockInner(b, dev) {
     case 'text':
       return [`t-text inner ${ac}`, `<div class="wrap">${F(b, 'title', 'h2')}${F(b, 'text', 'p')}${fieldsOf(b).sign != null ? F(b, 'sign', 'div', 'sign') : ''}</div>`, bg]
     case 'list': {
-      const rows = [['라구 파파르델레', '6시간 끓인 한우 라구', '18,000'], ['카초 에 페페', '페코리노 · 후추', '15,000'], ['트러플 탈리올리니', '겨울 한정 · 블랙 트러플', '32,000'], ['오늘의 생선 요리', '제철 흰살 생선 · 레몬 버터', '29,000']]
-      return [`t-list inner ${ac}`, `${F(b, 'title', 'h2')}${rows.map(([n, d, p]) => `<div class="rowp"><div><b>${n}</b><span>${d}</span></div><i></i><b>${p}</b></div>`).join('')}`, bg]
+      return [`t-list inner ${ac}`, `${F(b, 'title', 'h2')}${doc.menu.map((m, i) => `<div class="rowp"><div><b data-f="m${i}.name">${esc(m.name)}</b><span data-f="m${i}.desc">${esc(m.desc)}</span></div><i></i><b data-f="m${i}.price">${esc(m.price)}</b></div>`).join('')}`, bg]
     }
     case 'map':
       return [`t-map inner ${ac}`, `<div class="wrap"><div class="mp"></div><div>${F(b, 'title', 'h2')}<dl><dt>주소</dt><dd>${esc(doc.site.addr)}</dd><dt>대중교통</dt><dd>성수역 3번 출구에서 걸어서 5분</dd><dt>영업시간</dt><dd>매일 11:30 – 22:00 · 월요일 휴무</dd><dt>전화</dt><dd>${esc(doc.site.phone)}</dd></dl></div></div>`, bg]
@@ -907,6 +919,7 @@ function paintFieldSel() {
   $$('.fsel').forEach((e) => e.classList.remove('fsel'))
   const s = ui.sel
   if (s && s.k === 'block' && s.f) $$(`[data-b="${s.id}"] [data-f="${s.f}"]`).forEach((e) => e.classList.add('fsel'))
+  if (s && s.k === 'block' && s.f && /^m\d+$/.test(s.f)) $$(`[data-b="${s.id}"] [data-f="${s.f}.img"]`).forEach((e) => e.parentElement.classList.add('fsel'))
 }
 function applyView() {
   const w = $('#world')
@@ -999,8 +1012,8 @@ function renderLeft() {
   } else if (lt === 'media') {
     const sb = ui.sel && ui.sel.k === 'block' ? findBlock(ui.sel.id) : null
     h += `<button class="wide" data-act="upload"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>사진 가져오기</button>`
-    h += `<div class="note" style="margin:0 6px 4px">${sb && HAS_IMG.includes(sb.t) ? '사진을 누르면 선택한 블록 사진이 바뀌어요.' : '사진이 있는 블록(메인 비주얼 · 소개 · 이미지 · 서브 상단)을 고른 뒤 사진을 누르세요.'}</div>`
-    h += `<div class="h3">올리바 라이브러리</div><div class="mgrid">${PHOTOS.map((im) => `<button class="${sb && imgOf(sb) === im ? 'on' : ''}" data-photo="${im}" title="${im}" style="background-image:url(${IMG}${im}.webp)"></button>`).join('')}</div>`
+    h += `<div class="note" style="margin:0 6px 4px">${sb && (HAS_IMG.includes(sb.t) || isMenuKey(ui.sel.f)) ? '사진을 누르면 선택한 블록 사진이 바뀌어요.' : '사진이 있는 블록(메인 비주얼 · 소개 · 이미지 · 서브 상단)이나 메뉴 사진을 고른 뒤 사진을 누르세요.'}</div>`
+    h += `<div class="h3">올리바 라이브러리</div><div class="mgrid">${PHOTOS.map((im) => `<button class="${sb && (isMenuKey(ui.sel.f) ? doc.menu[menuOf(ui.sel.f).i].img : imgOf(sb)) === im ? 'on' : ''}" data-photo="${im}" title="${im}" style="background-image:url(${IMG}${im}.webp)"></button>`).join('')}</div>`
   } else if (lt === 'pages') {
     // 페이지
     h += `<div class="grp"><span class="sp">${doc.pages.length}개 페이지</span><button class="ib" data-act="addPage" title="페이지 추가">${LI.plus}</button></div><div class="tree">`
@@ -1025,6 +1038,12 @@ function layerRow({ id, icon, name, locked, purple, hidden, drag, block }) {
   const open = block && !ui.fold[id]
   let h = `<div class="li top${on && !ui.sel.f ? ' on' : ''}${hidden ? ' off' : ''}${purple ? ' purple' : ''}" data-layer="${id}" ${drag ? 'draggable="true"' : ''}><span class="chev" title="${open ? '접기' : '펼치기'}">${block ? (open ? LI.down : LI.right) : ''}</span><span class="ic${purple ? ' purple' : ''}">${LI.hash}</span><span class="nm">${esc(name)}</span>${locked ? `<span class="ic fixed" title="디자인 고정 영역">${LI.lock}</span>` : `<button class="ib act${hidden ? ' keep' : ''}" data-act="hide" data-id="${id}" title="${hidden ? '보이기' : '숨기기'}">${hidden ? LI.eyeOff : LI.eye}</button>`}</div>`
   if (open) {
+    if (block.t === 'cards' || block.t === 'list') doc.menu.slice(0, block.t === 'cards' ? 3 : 99).forEach((m, i) => {
+      const k = 'm' + i
+      const mon = on && ui.sel.f && ui.sel.f.split('.')[0] === k
+      h += `<div class="li child${mon ? ' on' : ''}" data-layer="${id}" data-lf="${k}"><span class="ic">${EI.grid}</span><span class="nm">${esc(m.name)}</span><span class="meta">메뉴</span></div>`
+      if (mon) for (const part of block.t === 'cards' ? ['img', 'name', 'price'] : ['name', 'desc', 'price']) h += `<div class="li child${ui.sel.f === k + '.' + part ? ' on' : ''}" data-layer="${id}" data-lf="${k}.${part}" style="padding-left:42px"><span class="ic">${part === 'img' ? EI.image : part === 'name' ? LI.H : LI.T}</span><span class="nm">${part === 'img' ? '사진 · ' + esc(m.img) : esc(m[part])}</span></div>`
+    })
     if (HAS_IMG.includes(block.t)) h += `<div class="li child${on && ui.sel.f === 'img' ? ' on' : ''}" data-layer="${id}" data-lf="img"><span class="ic">${EI.image}</span><span class="nm">사진 · ${esc(imgOf(block))}</span></div>`
     for (const k of Object.keys(fieldsOf(block))) {
       const fon = on && ui.sel.f === k
@@ -1073,7 +1092,19 @@ function lockedPanel(id) {
     ${id === '_header' ? `<div class="row"><label>로고 글자</label><div class="field" style="flex:1"><input data-site="logo" value="${esc(doc.site.logo)}"></div></div><div class="note">메뉴 항목은 왼쪽 <b>페이지</b>에서 순서를 바꾸거나 눈 아이콘으로 숨겨요.</div>` : `<div class="row"><label>상호</label><div class="field" style="flex:1"><input data-site="name" value="${esc(doc.site.name)}"></div></div><div class="row"><label>전화</label><div class="field" style="flex:1"><input data-site="phone" value="${esc(doc.site.phone)}"></div></div><div class="row"><label>주소</label><div class="field" style="flex:1"><input data-site="addr" value="${esc(doc.site.addr)}"></div></div>`}
   </div>`
 }
+function menuPanel(b, k) {
+  const { i, part } = menuOf(k)
+  const m = doc.menu[i]
+  return `<div class="target"><span class="ic">${EI.grid}</span><span class="nm">${esc(b.name)} › ${esc(m.name)}</span><button class="ib" data-act="selBlock" title="블록 전체 고르기">↖</button></div>
+  <div class="note blue">이 칸은 <b>콘텐츠 › 메뉴</b>와 연결돼 있어요. 여기서 고치면 메뉴판 · 다른 페이지의 같은 메뉴도 함께 바뀌어요. <span class="lnk">메뉴 콘텐츠로 가기 ↗</span></div>
+  <div class="sec"><div class="sech">메뉴 ${i + 1}</div>
+    <div class="row"${part === 'img' ? ' style="background:var(--blue-bg);border-radius:6px;margin:0 8px;padding:0 8px"' : ''}><label>사진</label><div class="field" style="flex:1"><span>🖼</span><input value="${m.img}.webp" readonly></div><button class="ib" data-act="swapMenuImg" data-i="${i}" title="사진 바꾸기">↻</button></div>
+    ${['name', 'desc', 'price'].map((p) => `<div class="row"${part === p ? ' style="background:var(--blue-bg);border-radius:6px;margin:0 8px;padding:0 8px"' : ''}><label>${MENU_KEY[p]}</label><div class="field" style="flex:1"><input data-mf="${i}.${p}" value="${esc(m[p])}"></div></div>`).join('')}
+    <div class="note">설명은 카드에는 안 보이고 메뉴판 블록에 보여요. 사진은 왼쪽 <b>미디어</b>에서 눌러 바꿔도 돼요.</div>
+  </div>`
+}
 function blockPanel(b) {
+  if (ui.sel && isMenuKey(ui.sel.f)) return menuPanel(b, ui.sel.f)
   const st = styleOf(b)
   const f = fieldsOf(b)
   const isC = !!b.common
@@ -1195,7 +1226,7 @@ function posCell(k, dev, p) {
 function aiPanel() {
   const s = ui.sel
   let target = `페이지 · ${curPage().name}`
-  if (s && s.k === 'block' && findBlock(s.id)) target = (findBlock(s.id).common ? doc.common[findBlock(s.id).common].name : findBlock(s.id).name) + (s.f ? ` › ${LABEL[s.f]}` : '')
+  if (s && s.k === 'block' && findBlock(s.id)) target = (findBlock(s.id).common ? doc.common[findBlock(s.id).common].name : findBlock(s.id).name) + (s.f ? ` › ${labelOf(s.f)}` : '')
   if (s && s.k === 'float') target = doc.floats[s.id].name
   let h = `<div class="sec"><div class="sech">무엇을 바꿀까요?</div>
     <div class="chips"><span class="chip">대상 · ${esc(target)}</span></div>
@@ -1560,7 +1591,7 @@ canvas.addEventListener('dblclick', (e) => {
   const fEl = hit && hit.closest('[data-f]')
   const b = hit && hit.closest('.blk')
   if (!fEl || !b) return
-  if (fEl.dataset.f === 'img') { ui.ltab = 'media'; renderLeft(); return toast('왼쪽 미디어에서 사진을 눌러 바꿔요') }
+  if (fEl.dataset.f === 'img' || fEl.dataset.f.endsWith('.img')) { ui.ltab = 'media'; renderLeft(); return toast('왼쪽 미디어에서 사진을 눌러 바꿔요') }
   if (b.classList.contains('locked')) {
     if (fEl.dataset.f !== 'logo') return toast('공통 헤더 · 푸터는 디자인 고정 영역이에요')
   }
@@ -1575,7 +1606,7 @@ canvas.addEventListener('dblclick', (e) => {
     if (b.dataset.b === '_header') doc.site.logo = v || doc.site.logo
     else {
       const blk = findBlock(b.dataset.b)
-      if (blk) fieldsOf(blk)[fEl.dataset.f] = v
+      if (blk) setField(blk, fEl.dataset.f, v)
     }
     if (before !== snapshot()) commit(before)
     else render()
@@ -1655,6 +1686,7 @@ $('#left').addEventListener('click', (e) => {
   const ph = t.closest('[data-photo]')
   if (ph) {
     const sb = ui.sel && ui.sel.k === 'block' ? findBlock(ui.sel.id) : null
+    if (sb && isMenuKey(ui.sel.f)) { const m = doc.menu[menuOf(ui.sel.f).i]; return change(() => { m.img = ph.dataset.photo }, `${m.name} 사진을 바꿨어요`) }
     if (!sb || !HAS_IMG.includes(sb.t)) return toast('사진이 있는 블록을 먼저 고르세요')
     return change(() => { sb.img = ph.dataset.photo }, '사진을 바꿨어요')
   }
@@ -1764,6 +1796,11 @@ $('#right').addEventListener('input', (e) => {
     $$(`.blk[data-b="${b.id}"] [data-f="${t.dataset.bf}"]`).forEach((x) => (x.textContent = t.value))
     if (b.common) $$(`.blk.common [data-f="${t.dataset.bf}"]`).forEach((x) => (x.textContent = t.value))
   }
+  if (t.dataset.mf) {
+    const [i, p] = t.dataset.mf.split('.')
+    doc.menu[+i][p] = t.value
+    $$(`[data-f="m${i}.${p}"]`).forEach((x) => (x.textContent = t.value))
+  }
   if (t.dataset.pg) {
     const p = curPage()
     p[t.dataset.pg] = t.value
@@ -1773,7 +1810,7 @@ $('#right').addEventListener('input', (e) => {
 })
 $('#right').addEventListener('change', (e) => {
   const t = e.target
-  if (t.dataset.bf || t.dataset.pg || t.dataset.site) { if (preEdit && preEdit !== snapshot()) commit(preEdit); preEdit = null; return }
+  if (t.dataset.bf || t.dataset.mf || t.dataset.pg || t.dataset.site) { if (preEdit && preEdit !== snapshot()) commit(preEdit); preEdit = null; return }
   if (t.dataset.ps) {
     const k = ui.sel.id, dev = ui.dev
     const p = { ...posOf(k, dev) }
@@ -1812,6 +1849,8 @@ $('#right').addEventListener('click', (e) => {
       const b = findBlock(ui.sel.id)
       return change(() => { const c = doc.common[b.common]; b.f = { ...c.f }; b.align = c.align; b.pad = c.pad; b.name = c.name + ' (이 페이지만)'; delete b.common }, '이 페이지에서만 따로 쓰도록 바꿨어요')
     }
+    if (a === 'selBlock') return select({ k: 'block', id: ui.sel.id, f: null })
+    if (a === 'swapMenuImg') { const m = doc.menu[+act.dataset.i]; return change(() => { m.img = PHOTOS[(PHOTOS.indexOf(m.img) + 1) % PHOTOS.length] }) }
     if (a === 'swapImg') { const b = findBlock(ui.sel.id); const imgs = PHOTOS; return change(() => { b.img = imgs[(imgs.indexOf(imgOf(b)) + 1) % imgs.length] }) }
     if (a === 'ai') return runAI()
   }
@@ -1850,7 +1889,7 @@ function aiClick(t) {
     if (!b) return true
     const key = s && s.f ? s.f : 'title'
     ui.aiOut = null
-    change(() => { fieldsOf(b)[key] = v }, 'AI 제안을 적용했어요 · ⌘Z 로 되돌리기')
+    change(() => { setField(b, key, v) }, 'AI 제안을 적용했어요 · ⌘Z 로 되돌리기')
     return true
   }
   return false
@@ -1860,8 +1899,9 @@ function runAI() {
   const b = s && s.k === 'block' ? findBlock(s.id) : null
   const q = ($('#aiText').value || '').trim()
   if (s && s.k === 'float') return toast('떠 있는 요소는 AI 가 아직 못 바꿔요')
-  if (s && s.f === 'img') return toast('사진은 AI 가 바꾸지 않아요 · 미디어에서 골라요')
-  const cur = b ? fieldsOf(b)[s.f || 'title'] : '성수동 이탈리안'
+  if (s && s.f && (s.f === 'img' || s.f.endsWith('.img'))) return toast('사진은 AI 가 바꾸지 않아요 · 미디어에서 골라요')
+  if (s && s.f && /^m\d+$/.test(s.f)) return toast('메뉴명이나 설명 칸을 골라 주세요')
+  const cur = b ? (isMenuKey(s.f) ? doc.menu[menuOf(s.f).i][menuOf(s.f).part] : fieldsOf(b)[s.f || 'title']) : '성수동 이탈리안'
   const pool = q.includes('영어') ? ['Pasta, made by hand.', 'A little Italy in Seongsu', 'Fresh pasta, every morning'] : q.includes('짧') ? ['손으로 빚은 파스타', '성수의 작은 이탈리아', '오늘의 생면'] : ['매일 아침 빚는 따뜻한 한 접시', '성수 골목에서 만나는 이탈리아의 저녁', '천천히 만들어 오래 기억나는 파스타']
   ui.aiOut = pool
   renderLeft()
