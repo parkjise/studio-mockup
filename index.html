@@ -244,6 +244,37 @@
   .target .ic { color: var(--tx2); }
   .target .ic.purple { color: var(--purple); }
   .target .nm { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  /* 참고 목업 오른쪽 패널 모양 */
+  .panel.right { font-size: 12px; }
+  .panel.right .rtabs { height: 44px; padding: 6px 12px; box-sizing: border-box; }
+  .panel.right .rtabs .tab { display: inline-flex; align-items: center; gap: 5px; height: 30px; padding: 0 9px; border-radius: 7px; font-weight: 600; }
+  .panel.right .rtabs .tab.on { background: #f0f1f4; color: var(--tx); }
+  .panel.right .rtabs .tab svg { width: 16px; height: 16px; }
+  .panel.right .target { height: 54px; padding: 0 12px 0 16px; font-weight: 700; }
+  .panel.right .target .ib, .panel.right .foot .ib { width: 28px; height: 28px; border-radius: 6px; color: #3b3d45; }
+  .panel.right .target .ib svg, .panel.right .foot .ib svg { width: 17px; height: 17px; }
+  .panel.right .sec { padding: 12px 0 14px; }
+  .panel.right .sech { height: 24px; margin-bottom: 6px; font-weight: 700; font-size: 12px; padding-right: 16px; }
+  .panel.right .sech small { font-size: 12px; color: #727278; margin: 0; }
+  .panel.right .row { min-height: 36px; }
+  .panel.right .row > label { color: #4a4c55; width: 60px; white-space: nowrap; letter-spacing: -.02em; }
+  .panel.right .target .ic svg { width: 16px; height: 16px; display: block; }
+  .panel.right .field { height: 30px; background: #f5f6f8; border: 0; border-radius: 7px; padding: 0 9px; }
+  .panel.right .field:focus-within { box-shadow: 0 0 0 1.5px var(--blue); background: #fff; }
+  .panel.right .field.ro { background: #f8f9fa; color: #727278; }
+  .panel.right .field input { height: 30px; }
+  .panel.right textarea.ta { background: #f2f2f3; border: 0; border-radius: 7px; padding: 8px 9px; min-height: 64px; line-height: 18px; }
+  .panel.right textarea.ta:focus { box-shadow: 0 0 0 1.5px var(--blue); background: #fff; }
+  .panel.right .seg { background: #f3f4f7; border-radius: 9px; padding: 3px; gap: 2px; }
+  .panel.right .seg button { height: 27px; border-radius: 7px; font-weight: 550; color: #616673; }
+  .panel.right .seg button.on { background: #fff; color: var(--tx); box-shadow: 0 1px 3px #0000001f; }
+  .panel.right .swatches { gap: 9px; padding: 6px 16px; }
+  .panel.right .sw { width: 22px; height: 22px; border-radius: 50%; border: 1px solid #0000002a; }
+  .panel.right .note { border-radius: 7px; padding: 9px 11px; line-height: 18px; }
+  .panel.right .btn { height: 34px; border-radius: 7px; border-color: #e6e6e8; font-weight: 600; }
+  .panel.right .btn.soft { background: #e8f3ff; border-color: #e8f3ff; color: #0b72d9; }
+  .panel.right .btn.soft:hover { background: #d6eaff; }
+  .panel.right .btn.full { margin: 8px 16px 2px; }
   .pos9 { display: grid; grid-template-columns: repeat(3, 18px); gap: 2px; padding: 4px; background: var(--input); border-radius: 5px; flex: none; }
   .pos9 button { width: 18px; height: 18px; border: 0; background: none; border-radius: 3px; padding: 0; display: grid; place-items: center; }
   .pos9 button::after { content: ''; width: 4px; height: 4px; border-radius: 50%; background: var(--tx3); }
@@ -406,6 +437,15 @@
   .t-notice ul { list-style: none; margin: 0; padding: 0; text-align: left; border-top: 1px solid #2f3b2a33; }
   .t-notice li { display: flex; gap: 32px; padding: 20px 4px; border-bottom: 1px solid #2f3b2a22; }
   .t-notice li time { color: #a37a3f; font-variant-numeric: tabular-nums; width: 96px; flex: none; }
+  .t-notice ul.lk-card { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; border: 0; }
+  .t-notice .lk-card li { flex-direction: column; gap: 8px; padding: 0 0 8px; border: 0; }
+  .t-notice .lk-card .pim { aspect-ratio: 4 / 3; background: center/cover; margin-bottom: 6px; }
+  .t-notice .lk-card li span { font-size: 17px; font-weight: 600; }
+  .t-notice .lk-date li { align-items: center; }
+  .t-notice time.big { display: grid; justify-items: center; width: 72px; font-size: 12px; line-height: 1.3; }
+  .t-notice time.big b { font: italic 40px/1 Georgia, serif; color: #2f3b2a; }
+  [data-dev='mo'] .t-notice ul.lk-card { grid-template-columns: 1fr; }
+  [data-dev='mo'] .t-notice .lk-date li { flex-direction: row; }
   .t-cta { background: #2f3b2a; color: #f7f1e6; }
   .t-cta .wrap { display: flex; align-items: center; gap: 32px; }
   .t-cta.a-center .wrap { flex-direction: column; gap: 16px; }
@@ -591,6 +631,13 @@ const EI = {
   chat: '<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 11-4.6 18.9L2 22l1.1-5.4A10 10 0 0112 2zm0 2a8 8 0 00-6.9 12l.3.6-.6 2.8 2.8-.6.6.3A8 8 0 1012 4zm-4 7h2v2H8zm3 0h2v2h-2zm3 0h2v2h-2z"/></svg>',
   popup: '<svg viewBox="0 0 24 24"><path d="M3 3h18a1 1 0 011 1v16a1 1 0 01-1 1H3a1 1 0 01-1-1V4a1 1 0 011-1zm1 2v14h16V5zm3 3h10v6H7zm8.3-1.7l1.4-1.4 1.4 1.4-1.4 1.4z"/></svg>',
 }
+const RI = {
+  eq: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.17 18a3 3 0 0 1 5.66 0H22v2H11.83a3 3 0 0 1-5.66 0H2v-2h4.17Zm6-7a3 3 0 0 1 5.66 0H22v2h-4.17a3 3 0 0 1-5.66 0H2v-2h10.17Zm-6-7a3 3 0 0 1 5.66 0H22v2H11.83a3 3 0 0 1-5.66 0H2V4h4.17ZM9 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm6 7a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm-6 7a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"/></svg>',
+  up: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 7.83V20h-2V7.83l-5.36 5.36-1.42-1.42L12 4l7.78 7.78-1.42 1.42L13 7.83Z"/></svg>',
+  down: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 16.17V4h-2v12.17l-5.36-5.36-1.42 1.42L12 20l7.78-7.78-1.42-1.42L13 16.17Z"/></svg>',
+  copy: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 6V3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-3v3c0 .55-.45 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h3Zm-2 2v12h10V8H5Zm4-4v2h8v10h2V4H9Z"/></svg>',
+  del: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17 6h5v2h-2v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V8H2V6h5V3a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v3Zm1 2H6v12h12V8Zm-9 3h2v6H9v-6Zm4 0h2v6h-2v-6ZM9 4v2h6V4H9Z"/></svg>',
+}
 const FIELD_ICON = (k) => (k === 'img' ? EI.image : k.startsWith('btn') ? LI.btn : k === 'title' ? LI.H : LI.T)
 const ICON = { hero: '▣', intro: '◫', cards: '▦', notice: '☰', text: '¶', list: '≣', map: '⌖', sub: '▭', cta: '◇', header: '#', footer: '#', btns: '⬭', divider: '—', image: '▨' }
 const TYPE_NAME = { hero: '메인 비주얼', intro: '소개', cards: '메뉴 카드', notice: '소식 목록', text: '글', list: '메뉴판', map: '지도 · 오시는 길', sub: '서브 상단 이미지', cta: '예약 안내 띠', btns: '버튼', divider: '구분선', image: '이미지' }
@@ -603,7 +650,7 @@ const NEW = {
   hero: () => ({ t: 'hero', align: 'center', pad: 'l', f: { eyebrow: 'TRATTORIA · SEONGSU', title: '새 제목을 입력하세요', text: '한 줄 소개를 적어 주세요', btn: '자세히 보기' } }),
   intro: () => ({ t: 'intro', align: 'left', pad: 'm', f: { eyebrow: 'OUR STORY', title: '우리 가게 이야기', text: '가게를 소개하는 글을 적어 주세요.' } }),
   cards: () => ({ t: 'cards', align: 'left', pad: 'm', f: { title: 'Signature', text: '대표 메뉴를 소개해요' } }),
-  notice: () => ({ t: 'notice', align: 'left', pad: 'm', link: '공지사항', f: { title: 'News' } }),
+  notice: () => ({ t: 'notice', align: 'left', pad: 'm', link: '공지사항', cnt: '3', look: 'list', f: { title: 'News' } }),
   text: () => ({ t: 'text', align: 'left', pad: 'm', f: { title: '제목', text: '내용을 적어 주세요.' } }),
   map: () => ({ t: 'map', align: 'left', pad: 'm', f: { title: 'Visit us' } }),
   btns: () => ({ t: 'btns', align: 'center', pad: 's', look: 'fill', link: 'page', size: 'm', bw: 'auto', f: { btn: '예약하기', btn2: '메뉴 보기' } }),
@@ -612,6 +659,21 @@ const NEW = {
 }
 
 let doc = {
+  boards: {
+    공지사항: [
+      { title: '연말 코스 예약을 받습니다', date: '2026.12.20', img: 'candlelit-table', open: '공개' },
+      { title: '12월 휴무 안내', date: '2026.12.08', img: 'dining-room', open: '공개' },
+      { title: '겨울 트러플 메뉴가 나왔어요', date: '2026.11.27', img: 'dish-pappardelle', open: '공개' },
+      { title: '주차 안내가 바뀌었어요', date: '2026.11.15', img: 'evening-hall', open: '공개' },
+      { title: '단체 예약 문의 방법', date: '2026.11.02', img: 'linen-table', open: '공개' },
+      { title: '가을 와인 페어링 후기', date: '2026.10.21', img: 'wine-poured', open: '공개' },
+    ],
+    뉴스: [
+      { title: '매거진 «성수 맛집 10» 에 소개됐어요', date: '2026.12.12', img: 'pasta-making', open: '공개' },
+      { title: '생면 클래스 2기 모집', date: '2026.11.30', img: 'table-detail', open: '공개' },
+      { title: '오픈 3주년 감사 이벤트', date: '2026.10.05', img: 'rattan-chairs', open: '공개' },
+    ],
+  },
   menu: [
     { img: 'dish-pappardelle', name: '라구 파파르델레', desc: '6시간 끓인 한우 라구', price: '18,000원' },
     { img: 'dish-burrata', name: '부라타 샐러드', desc: '제철 무화과 · 바질 오일', price: '16,000원' },
@@ -632,7 +694,7 @@ let doc = {
       { id: 'h1', t: 'hero', name: '메인 비주얼', align: 'center', pad: 'l', f: { eyebrow: 'TRATTORIA · SEONGSU', title: 'Pasta, per favore.', text: '매일 직접 빚은 생면과 제철 재료로 차린 이탈리아의 식탁', btn: '메뉴 둘러보기' } },
       { id: 'h2', t: 'intro', name: '소개', align: 'left', pad: 'm', f: { eyebrow: 'OUR STORY', title: '성수동 골목의 작은 이탈리아', text: '토스카나에서 배운 손반죽 그대로, 매일 아침 그날 쓸 생면만 만듭니다. 화려하지 않아도 오래 기억나는 한 접시를 내고 싶습니다.' } },
       { id: 'h3', t: 'cards', name: '메뉴 카드', align: 'left', pad: 'm', f: { title: 'Seasonal Menu', text: '계절을 담은 시그니처 메뉴' } },
-      { id: 'h4', t: 'notice', name: '소식 목록', align: 'left', pad: 'm', link: '공지사항', f: { title: 'News' } },
+      { id: 'h4', t: 'notice', name: '소식 목록', align: 'left', pad: 'm', link: '공지사항', cnt: '3', look: 'list', f: { title: 'News' } },
       { id: 'h5', ...cta() },
     ],
     story: [
@@ -676,6 +738,8 @@ const blocks = () => doc.blocks[ui.page]
 const findBlock = (id) => blocks().find((b) => b.id === id)
 const fieldsOf = (b) => (b.common ? doc.common[b.common].f : b.f)
 const HAS_IMG = ['hero', 'intro', 'sub', 'image']
+const postsOf = (b) => (doc.boards[b.link] || []).slice(0, +(b.cnt || 3))
+const isPostKey = (k) => /^p\d+$/.test(k || '')
 const MENU_KEY = { img: '사진', name: '메뉴명', desc: '설명', price: '가격' }
 const isMenuKey = (k) => /^m\d+(\.|$)/.test(k || '')
 const menuOf = (k) => { const [m, part] = k.split('.'); return { i: +m.slice(1), part } }
@@ -814,7 +878,7 @@ function blockInner(b, dev) {
       return [`t-cards inner ${ac}`, `<div class="hd">${F(b, 'title', 'h2')}${F(b, 'text', 'p')}</div><div class="cards">${items.map((m, i) => `<div class="card"><div class="ci" data-f="m${i}.img" style="background-image:url(${IMG}${m.img}.webp)"></div><b data-f="m${i}.name">${esc(m.name)}</b><span data-f="m${i}.price">${esc(m.price)}</span></div>`).join('')}</div>`, bg]
     }
     case 'notice':
-      return [`t-notice inner ${ac}`, `${F(b, 'title', 'h2')}<ul><li><time>2026.12.20</time>연말 코스 예약을 받습니다</li><li><time>2026.12.08</time>12월 휴무 안내</li><li><time>2026.11.27</time>겨울 트러플 메뉴가 나왔어요</li></ul>`, bg]
+      return [`t-notice inner ${ac}`, `${F(b, 'title', 'h2')}<ul class="lk-${b.look || 'list'}">${postsOf(b).map((p, i) => { const [y, m, d] = p.date.split('.'); return `<li data-f="p${i}">${b.look === 'card' ? `<div class="pim" style="background-image:url(${IMG}${p.img}.webp)"></div>` : ''}${b.look === 'date' ? `<time class="big"><b>${d}</b>${y}.${m}</time>` : `<time>${p.date}</time>`}<span>${esc(p.title)}</span></li>` }).join('')}</ul>`, bg]
     case 'cta':
       return [`t-cta inner ${ac}`, `<div class="wrap"><div>${F(b, 'title', 'h3')}${F(b, 'text', 'p')}</div>${F(b, 'btn', 'span', 'cta-btn')}</div>`, bg]
     case 'text':
@@ -1044,6 +1108,7 @@ function layerRow({ id, icon, name, locked, purple, hidden, drag, block }) {
       h += `<div class="li child${mon ? ' on' : ''}" data-layer="${id}" data-lf="${k}"><span class="ic">${EI.grid}</span><span class="nm">${esc(m.name)}</span><span class="meta">메뉴</span></div>`
       if (mon) for (const part of block.t === 'cards' ? ['img', 'name', 'price'] : ['name', 'desc', 'price']) h += `<div class="li child${ui.sel.f === k + '.' + part ? ' on' : ''}" data-layer="${id}" data-lf="${k}.${part}" style="padding-left:42px"><span class="ic">${part === 'img' ? EI.image : part === 'name' ? LI.H : LI.T}</span><span class="nm">${part === 'img' ? '사진 · ' + esc(m.img) : esc(m[part])}</span></div>`
     })
+    if (block.t === 'notice') postsOf(block).forEach((p, i) => { h += `<div class="li child${on && ui.sel.f === 'p' + i ? ' on' : ''}" data-layer="${id}" data-lf="p${i}"><span class="ic">${EI.list}</span><span class="nm">${esc(p.title)}</span><span class="meta">${esc(block.link)}</span></div>` })
     if (HAS_IMG.includes(block.t)) h += `<div class="li child${on && ui.sel.f === 'img' ? ' on' : ''}" data-layer="${id}" data-lf="img"><span class="ic">${EI.image}</span><span class="nm">사진 · ${esc(imgOf(block))}</span></div>`
     for (const k of Object.keys(fieldsOf(block))) {
       const fon = on && ui.sel.f === k
@@ -1055,7 +1120,7 @@ function layerRow({ id, icon, name, locked, purple, hidden, drag, block }) {
 
 /* ───────────────────────── 오른쪽 패널 ───────────────────────── */
 function renderRight() {
-  let h = `  <div class="rtabs"><button class="tab on">디자인</button><span class="sp"></span><button class="zoomtxt" data-z="fit" id="zoomTxt">${Math.round(ui.zoom * 100)}%</button></div><div class="scroll">`
+  let h = `  <div class="rtabs"><button class="tab on">${RI.eq}디자인</button><span class="sp"></span><button class="zoomtxt" data-z="fit" id="zoomTxt">${Math.round(ui.zoom * 100)}%</button></div><div class="scroll">`
   h += designPanel()
   h += `</div>`
   $('#right').innerHTML = h
@@ -1092,10 +1157,24 @@ function lockedPanel(id) {
     ${id === '_header' ? `<div class="row"><label>로고 글자</label><div class="field" style="flex:1"><input data-site="logo" value="${esc(doc.site.logo)}"></div></div><div class="note">메뉴 항목은 왼쪽 <b>페이지</b>에서 순서를 바꾸거나 눈 아이콘으로 숨겨요.</div>` : `<div class="row"><label>상호</label><div class="field" style="flex:1"><input data-site="name" value="${esc(doc.site.name)}"></div></div><div class="row"><label>전화</label><div class="field" style="flex:1"><input data-site="phone" value="${esc(doc.site.phone)}"></div></div><div class="row"><label>주소</label><div class="field" style="flex:1"><input data-site="addr" value="${esc(doc.site.addr)}"></div></div>`}
   </div>`
 }
+function postPanel(b, k) {
+  const i = +k.slice(1)
+  const p = postsOf(b)[i]
+  return `<div class="target"><span class="ic">${EI.list}</span><span class="nm">${esc(b.name)} › ${esc(p.title)}</span><button class="ib" data-act="selBlock" title="블록 전체 고르기">${RI.up}</button></div>
+  <div class="sec"><div class="sech">게시판 글</div>
+    <div class="note blue">이 글은 <b>${esc(b.link)}</b> 게시판에서 고쳐요. 본문 · 첨부 · 공개 설정이 모두 게시판에 있어요.</div>
+    <div class="row"><label>제목</label><div class="field ro" style="flex:1"><input value="${esc(p.title)}" readonly></div></div>
+    <div class="row"><label>작성일</label><div class="field ro" style="flex:1"><input value="${p.date}" readonly></div></div>
+    <div class="row"><label>공개</label><div class="field ro" style="flex:1"><input value="${p.open}" readonly></div></div>
+    <button class="btn pri full" data-act="editPost">이 글 고치기 ↗</button>
+    <div class="note">관리자 화면의 이 글 편집 화면이 새 탭으로 열려요. 저장하고 돌아오면 캔버스에 바로 보여요.</div>
+  </div>
+  <div class="sec"><div class="sech">보여 주는 방식</div><div class="note">게시판 · 개수 · 모양은 블록에서 정해요. <span class="lnk" data-act="selBlock">소식 목록 블록 고르기</span></div></div>`
+}
 function menuPanel(b, k) {
   const { i, part } = menuOf(k)
   const m = doc.menu[i]
-  return `<div class="target"><span class="ic">${EI.grid}</span><span class="nm">${esc(b.name)} › ${esc(m.name)}</span><button class="ib" data-act="selBlock" title="블록 전체 고르기">↖</button></div>
+  return `<div class="target"><span class="ic">${EI.grid}</span><span class="nm">${esc(b.name)} › ${esc(m.name)}</span><button class="ib" data-act="selBlock" title="블록 전체 고르기">${RI.up}</button></div>
   <div class="note blue">이 칸은 <b>콘텐츠 › 메뉴</b>와 연결돼 있어요. 여기서 고치면 메뉴판 · 다른 페이지의 같은 메뉴도 함께 바뀌어요. <span class="lnk">메뉴 콘텐츠로 가기 ↗</span></div>
   <div class="sec"><div class="sech">메뉴 ${i + 1}</div>
     <div class="row"${part === 'img' ? ' style="background:var(--blue-bg);border-radius:6px;margin:0 8px;padding:0 8px"' : ''}><label>사진</label><div class="field" style="flex:1"><span>🖼</span><input value="${m.img}.webp" readonly></div><button class="ib" data-act="swapMenuImg" data-i="${i}" title="사진 바꾸기">↻</button></div>
@@ -1103,14 +1182,21 @@ function menuPanel(b, k) {
     <div class="note">설명은 카드에는 안 보이고 메뉴판 블록에 보여요. 사진은 왼쪽 <b>미디어</b>에서 눌러 바꿔도 돼요.</div>
   </div>`
 }
+function designFoot(b) {
+  if (b.common) return ''
+  return `<div class="sec foot"><div class="sech">${esc(b.name)}<span class="sp"></span><small>${TYPE_NAME[b.t]}</small></div>
+    <div class="row"><button class="btn soft" style="flex:1" data-ltab="design">디자인 교체</button><button class="ib" data-act="up" title="위로">${RI.up}</button><button class="ib" data-act="down" title="아래로">${RI.down}</button><button class="ib" data-act="del" title="삭제">${RI.del}</button></div>
+    <button class="btn full" data-act="saveMine">내 디자인 저장</button></div>`
+}
 function blockPanel(b) {
   if (ui.sel && isMenuKey(ui.sel.f)) return menuPanel(b, ui.sel.f)
+  if (ui.sel && isPostKey(ui.sel.f)) return postPanel(b, ui.sel.f)
   const st = styleOf(b)
   const f = fieldsOf(b)
   const isC = !!b.common
   const pages = isC ? usesCommon(b.common) : []
   let h = `<div class="target"><span class="ic${isC ? ' purple' : ''}">${ICON[b.t]}</span><span class="nm">${esc(isC ? doc.common[b.common].name : b.name)}</span>
-    <button class="ib" data-act="up" title="위로 ⌥↑">↑</button><button class="ib" data-act="down" title="아래로 ⌥↓">↓</button><button class="ib" data-act="dup" title="복제 ⌘D">⧉</button><button class="ib" data-act="del" title="삭제 ⌫">🗑</button></div>`
+    <button class="ib" data-act="up" title="위로 ⌥↑">${RI.up}</button><button class="ib" data-act="down" title="아래로 ⌥↓">${RI.down}</button><button class="ib" data-act="dup" title="복제 ⌘D">${RI.copy}</button><button class="ib" data-act="del" title="삭제 ⌫">${RI.del}</button></div>`
   if (isC) h += `<div class="note purple">◇ <b>공통 블록</b> · 고치면 ${pages.map((p) => p.name).join(' · ')} ${pages.length}개 페이지가 함께 바뀌어요. <span class="lnk" data-act="detach">이 페이지만 따로 쓰기</span></div>`
   h += `<div class="sec"><div class="sech">내용<span class="sp"></span><small>${Object.keys(f).length ? '캔버스에서 두 번 눌러도 고쳐요' : ''}</small></div>`
   if (!Object.keys(f).length) h += `<div class="note">구분선은 글이 없어요. 아래에서 모양만 골라요.</div>`
@@ -1126,6 +1212,12 @@ function blockPanel(b) {
       <div class="row"><label>위아래 여백</label><div class="seg">${[['s', '좁게'], ['m', '보통'], ['l', '넓게']].map(([v, n]) => `<button class="${st.pad === v ? 'on' : ''}" data-st="pad" data-v="${v}">${n}</button>`).join('')}</div></div>
       <div class="note">휴대폰에서는 여백이 알아서 줄고, 여러 칸은 한 줄로 내려가요.</div></div>`
     const seg = (key, opts) => `<div class="seg">${opts.map(([v, n]) => `<button class="${b[key] === v ? 'on' : ''}" data-bo="${key}" data-v="${v}">${n}</button>`).join('')}</div>`
+    if (b.t === 'notice') h += `<div class="sec"><div class="sech">데이터 연결</div>
+      <div class="note blue">☰ <b>${esc(b.link)}</b> 게시판의 최근 글 ${b.cnt || 3}개를 보여 줘요. 글은 게시판에서 쓰고 고쳐요. <span class="lnk" data-act="editPost">게시판 관리로 가기 ↗</span></div>
+      <div class="row"><label>게시판</label>${seg('link', Object.keys(doc.boards).map((k) => [k, k]))}</div>
+      <div class="row"><label>개수</label>${seg('cnt', [['3', '3개'], ['5', '5개'], ['6', '6개']])}</div>
+      <div class="row"><label>모양</label>${seg('look', [['list', '목록'], ['card', '카드'], ['date', '날짜 크게']])}</div>
+      <div class="note">캔버스에서 글을 누르면 그 글을 고치는 곳으로 가는 버튼이 나와요.</div></div>`
     if (b.t === 'btns') h += `<div class="sec"><div class="sech">버튼</div>
       <div class="row"><label>크기</label>${seg('size', BSIZES)}</div>
       <div class="row"><label>폭</label>${seg('bw', [['auto', '글자만큼'], ['wide', '넓게'], ['full', '가득']])}</div>
@@ -1145,10 +1237,9 @@ function blockPanel(b) {
     const sws = ['', '#f7f1e6', '#efe7d8', '#ffffff', '#2f3b2a', '#1f261c', '#c08a4a']
     h += `<div class="sec"><div class="sech">배경</div><div class="swatches">${sws.map((c) => `<button class="sw${(st.bg || '') === c ? ' on' : ''}" data-st="bg" data-v="${c}" title="${c || '디자인 기본'}" style="background:${c || 'linear-gradient(135deg,#fff 45%,#f24822 45% 55%,#fff 55%)'}"></button>`).join('')}</div></div>`
   }
-  if (b.t === 'notice') h += `<div class="sec"><div class="sech">데이터 연결</div><div class="note blue">☰ <b>${esc(b.link)}</b> 게시판의 최근 글 3개를 보여 줘요. 글은 게시판에서 써요. <span class="lnk">게시판 관리로 가기 ↗</span></div><div class="row"><label>개수</label><div class="seg"><button>3개</button><button class="on">3개</button><button>5개</button></div></div></div>`.replace('<button>3개</button><button class="on">3개</button>', '<button class="on">3개</button><button>4개</button>')
-  if (b.t === 'cards' || b.t === 'list') h += `<div class="sec"><div class="sech">데이터 연결</div><div class="note blue">메뉴와 가격은 <b>콘텐츠 › 메뉴</b>에서 관리해요. 여기서는 보여 주는 모양만 바꿔요. <span class="lnk">메뉴 콘텐츠로 가기 ↗</span></div></div>`
+  if (b.t === 'cards' || b.t === 'list') h += `<div class="sec"><div class="sech">데이터 연결</div><div class="note blue">메뉴와 가격은 <b>콘텐츠 › 메뉴</b>에서 관리해요. 캔버스에서 메뉴를 누르면 바로 고칠 수 있고, 메뉴 추가 · 순서는 콘텐츠에서 해요. <span class="lnk">메뉴 콘텐츠로 가기 ↗</span></div></div>`
   if (b.t === 'sub') h += `<div class="sec"><div class="sech">브레드크럼</div><div class="note">홈 › ${esc(curPage().name)} 표시 위치 · 지금 <b>${SLOT[doc.crumb.pc]}</b> <span class="lnk" data-act="selCrumb">위치 바꾸기</span></div></div>`
-  return h
+  return h + designFoot(b)
 }
 function crumbPanel() {
   const pc = doc.crumb.pc, mo = doc.crumb.mo
@@ -1591,6 +1682,7 @@ canvas.addEventListener('dblclick', (e) => {
   const fEl = hit && hit.closest('[data-f]')
   const b = hit && hit.closest('.blk')
   if (!fEl || !b) return
+  if (isPostKey(fEl.dataset.f)) return toast('글은 관리자 게시판에서 고쳐요 · 오른쪽 [이 글 고치기]')
   if (fEl.dataset.f === 'img' || fEl.dataset.f.endsWith('.img')) { ui.ltab = 'media'; renderLeft(); return toast('왼쪽 미디어에서 사진을 눌러 바꿔요') }
   if (b.classList.contains('locked')) {
     if (fEl.dataset.f !== 'logo') return toast('공통 헤더 · 푸터는 디자인 고정 영역이에요')
@@ -1850,6 +1942,8 @@ $('#right').addEventListener('click', (e) => {
       return change(() => { const c = doc.common[b.common]; b.f = { ...c.f }; b.align = c.align; b.pad = c.pad; b.name = c.name + ' (이 페이지만)'; delete b.common }, '이 페이지에서만 따로 쓰도록 바꿨어요')
     }
     if (a === 'selBlock') return select({ k: 'block', id: ui.sel.id, f: null })
+    if (a === 'saveMine') return toast('디자인 라이브러리 › 내 디자인에 저장했어요 (목업)')
+    if (a === 'editPost') return toast('관리자 › 게시판 글 편집 화면이 새 탭으로 열려요 (목업)')
     if (a === 'swapMenuImg') { const m = doc.menu[+act.dataset.i]; return change(() => { m.img = PHOTOS[(PHOTOS.indexOf(m.img) + 1) % PHOTOS.length] }) }
     if (a === 'swapImg') { const b = findBlock(ui.sel.id); const imgs = PHOTOS; return change(() => { b.img = imgs[(imgs.indexOf(imgOf(b)) + 1) % imgs.length] }) }
     if (a === 'ai') return runAI()
@@ -1901,6 +1995,7 @@ function runAI() {
   if (s && s.k === 'float') return toast('떠 있는 요소는 AI 가 아직 못 바꿔요')
   if (s && s.f && (s.f === 'img' || s.f.endsWith('.img'))) return toast('사진은 AI 가 바꾸지 않아요 · 미디어에서 골라요')
   if (s && s.f && /^m\d+$/.test(s.f)) return toast('메뉴명이나 설명 칸을 골라 주세요')
+  if (s && isPostKey(s.f)) return toast('게시판 글은 AI 가 여기서 바꾸지 않아요 · 게시판에서 고쳐요')
   const cur = b ? (isMenuKey(s.f) ? doc.menu[menuOf(s.f).i][menuOf(s.f).part] : fieldsOf(b)[s.f || 'title']) : '성수동 이탈리안'
   const pool = q.includes('영어') ? ['Pasta, made by hand.', 'A little Italy in Seongsu', 'Fresh pasta, every morning'] : q.includes('짧') ? ['손으로 빚은 파스타', '성수의 작은 이탈리아', '오늘의 생면'] : ['매일 아침 빚는 따뜻한 한 접시', '성수 골목에서 만나는 이탈리아의 저녁', '천천히 만들어 오래 기억나는 파스타']
   ui.aiOut = pool
