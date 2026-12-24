@@ -1446,15 +1446,15 @@ function renderLeft() {
     h += `<div class="dchips">${['전체', '즐겨찾기', '내 디자인'].map((c, i) => `<button class="${dc === i ? 'on' : ''}" data-dchip="${i}">${c}</button>`).join('')}</div>`
     h += `<input class="search" id="dsearch" placeholder="이름 · 종류 검색" value="${esc(ui.dq || '')}">`
     h += `<div class="dsel"><select id="dcat" aria-label="분류"><option value="all"${cat === 'all' ? ' selected' : ''}>전체 분류</option>${LIB.map(([g, ts]) => `<optgroup label="${g}">${ts.map((t) => `<option value="${t}"${cat === t ? ' selected' : ''}>${LIB_NAME[t]} (${VARIANTS[t].length})</option>`).join('')}</optgroup>`).join('')}</select></div>`
+    h += `<button class="wide" data-libopen="1" style="margin:-2px 6px 12px">${EI.grid}크게 보기 (PC · 휴대폰 함께)</button>`
     const repT = sb && VARIANTS[sb.t] ? sb.t : null
-    h += repT && (cat === 'all' || cat === repT) ? `<div class="dtip">선택한 <b>${esc(sb.name)}</b> 블록과 같은 종류를 누르면 <b>교체</b>돼요 · 글 · 사진은 그대로 <button data-act="dsel0">선택 풀기</button></div>` : `<p class="dmuted">눌러서 ${sb ? '선택한 블록 아래에' : '페이지 끝에'} 넣어요 · 헤더 · 푸터는 교체</p>`
+    h += repT && (cat === 'all' || cat === repT) ? `<div class="dtip">선택한 <b>${esc(sb.name)}</b> 블록과 같은 종류를 누르면 <b>교체</b>돼요 · 글 · 사진은 그대로 <button data-act="dsel0">선택 풀기</button></div>` : ''
     const q = (ui.dq || '').trim()
     let list = ALL_VARIANTS().filter(([t]) => cat === 'all' || t === cat).filter(([t, , n, tag]) => !q || (LIB_NAME[t] + n + tag).includes(q))
     if (dc === 1) list = list.filter(([t, v]) => ui.fav[t + ':' + v])
     if (dc === 2) list = []
-    h += `<div class="dlist">${list.map(([t, v, n, tag]) => { const k = t + ':' + v; const rp = t === 'header' || t === 'footer' || repT === t; return `<div class="dlc" data-dpick="${k}" data-tipx="${rp ? '눌러서 교체' : '눌러서 넣기'}">${thumbHTML(t, v, 'pc')}<div class="ln"><span><b>${n}</b><small>${LIB_NAME[t]} · ${tag}${rp ? ' · <em>교체</em>' : ''}</small></span><button class="star" data-dfav="${k}" title="즐겨찾기">${ui.fav[k] ? '★' : '☆'}</button></div></div>` }).join('')}</div>`
+    h += `<div class="dlist">${list.map(([t, v, n, tag]) => { const k = t + ':' + v; const rp = t === 'header' || t === 'footer' || repT === t; return `<div class="dlc" data-dpick="${k}" data-tipx="${t === 'header' || t === 'footer' ? `눌러서 ${LIB_NAME[t]} 교체 · 모든 페이지에 적용` : rp ? '눌러서 교체 · 글 · 사진은 그대로' : sb ? `눌러서 ‘${esc(sb.name)}’ 아래에 넣어요` : '눌러서 페이지 끝에 넣어요'}">${thumbHTML(t, v, 'pc')}<div class="ln"><span><b>${n}</b><small>${LIB_NAME[t]} · ${tag}${rp ? ' · <em>교체</em>' : ''}</small></span><button class="star" data-dfav="${k}" title="즐겨찾기">${ui.fav[k] ? '★' : '☆'}</button></div></div>` }).join('')}</div>`
     if (!list.length) h += `<div class="note" style="margin:0 6px">${dc === 2 ? '고친 블록을 오른쪽 <b>내 디자인 저장</b>으로 모아 두는 곳이에요. 2단계(2027-03)에서 열려요.' : dc === 1 ? '☆ 를 눌러 즐겨찾기에 넣어 보세요.' : '맞는 디자인이 없어요. 분류를 바꿔 보세요.'}</div>`
-    h += `<button class="wide" data-libopen="1" style="margin-top:6px">${EI.grid}크게 보기 (PC · 휴대폰 함께)</button>`
   } else if (lt === 'elem') {
     const EL = [['hero', EI.heading, '큰 제목'], ['text', EI.text, '글'], ['btns', EI.cursor, '버튼'], ['image', EI.image, '이미지'], ['divider', EI.sep, '구분선']]
     h += `<div class="h3x"><span>기본 요소</span><small>위아래로 쌓여요</small></div><div class="egrid">${EL.map(([t, ic, n]) => `<button data-add="${t}">${ic}${n}</button>`).join('')}</div>`
