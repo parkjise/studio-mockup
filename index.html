@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <meta name="robots" content="noindex,nofollow">
 <title>디자인 스튜디오 — 올리브 키친</title>
-<meta name="claude:search" content="피그마처럼 생긴 홈페이지 디자인 편집 화면 목업입니다. 위쪽 헤더, 왼쪽 페이지·레이어 목록, 가운데 PC·휴대폰 캔버스, 오른쪽 속성 패널로 되어 있고 블록을 쌓아 고치며 퀵메뉴·팝업·버튼은 끌어서 옮깁니다. 레스토랑 예시 사이트로 보여 줍니다.">
+<meta name="claude:search" content="피그마처럼 생긴 홈페이지 디자인 편집 화면 목업입니다. 왼쪽 세로 메뉴(디자인·요소·레이어·미디어·페이지·AI·관리)와 옆 패널, 가운데 PC·휴대폰 캔버스, 오른쪽 속성 패널로 되어 있고 블록을 쌓아 고치며 퀵메뉴·팝업·버튼은 끌어서 옮깁니다. 레스토랑 예시 사이트로 보여 줍니다.">
 <!--
   T-375 · 디자인 스튜디오 목업 (기획: docs/CMS_Studio_Plan_v1.0.md)
   - 피그마식 3단: 왼쪽 레이어 · 가운데 캔버스(PC · 모바일 프레임) · 오른쪽 디자인 패널, 아래 떠 있는 도구 막대
@@ -28,7 +28,7 @@
   body { font: var(--ui); color: var(--tx); background: var(--canvas); overflow: hidden; -webkit-font-smoothing: antialiased; }
   button, input, select, textarea { font: inherit; color: inherit; }
   button { cursor: default; }
-  .app { display: grid; grid-template-columns: 248px 1fr 264px; height: calc(100vh - 52px); }
+  .app { display: grid; grid-template-columns: auto 1fr 264px; height: calc(100vh - 52px); }
 
   /* ── 상단 헤더 ─────────────────────────── */
   #top { height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 14px; background: #fff; border-bottom: 1px solid var(--line); position: relative; z-index: 20; font-size: 12px; }
@@ -116,7 +116,55 @@
   .file b { display: block; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .file span { color: var(--tx2); }
   .file span i { font-style: normal; }
-  .panel.left { font-size: 12px; }
+  .panel.left { font-size: 12px; flex-direction: row; }
+  .rail { width: 64px; flex: none; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 0; border-right: 1px solid var(--line); background: #fff; }
+  .rail button { width: 52px; border: 0; background: none; border-radius: 9px; padding: 8px 0 6px; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 550; color: #5c5f6a; }
+  .rail button:hover { background: #f2f3f7; }
+  .rail button.on { background: var(--blue-bg); color: var(--blue-tx); }
+  .rail button.ai { color: var(--purple); }
+  .rail button.ai.on { background: var(--purple-bg); }
+  .rail svg { width: 21px; height: 21px; }
+  .rail .sp { flex: 1; }
+  .rail .help { width: 36px; height: 36px; padding: 0; justify-content: center; }
+  .lib { width: 260px; display: flex; flex-direction: column; min-height: 0; }
+  .lib[hidden] { display: none; }
+  .libh { display: flex; align-items: center; gap: 6px; padding: 16px 12px 8px 16px; }
+  .libh h2 { margin: 0; flex: 1; font-size: 16px; letter-spacing: -.35px; }
+  .libh .ib svg { width: 16px; height: 16px; }
+  .panel.left .lib .scroll { padding: 4px 10px 0; }
+  .wide { display: flex; align-items: center; justify-content: center; gap: 6px; width: calc(100% - 12px); margin: 4px 6px 8px; height: 36px; border-radius: 8px; border: 1px solid var(--line); background: #fff; font-weight: 600; }
+  .wide:hover { background: #f2f3f7; }
+  .wide.pri { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .wide.pri:hover { background: #0b8ae6; }
+  .wide svg { width: 15px; height: 15px; }
+  .dchips { display: flex; gap: 2px; margin: 4px 6px 10px; }
+  .dchips button { flex: 1; height: 32px; border: 0; background: none; border-radius: 7px; font-weight: 550; white-space: nowrap; padding: 0; }
+  .dchips button.on { background: var(--blue-bg); color: var(--blue-tx); }
+  .search { display: block; width: calc(100% - 12px); margin: 0 6px 10px; height: 34px; border: 0; border-radius: 6px; background: #f2f2f3; padding: 0 10px; font-size: 12px; outline-offset: 0; }
+  .dcard { display: block; width: calc(100% - 12px); margin: 0 6px 14px; border: 0; background: none; padding: 0; text-align: left; }
+  .dcard .th { height: 108px; border-radius: 6px; background: #2f3b2a center/cover; box-shadow: 0 0 0 1px #0000001a; display: grid; place-items: center; color: #fff; font: italic 600 20px Georgia, serif; text-shadow: 0 1px 6px #0006; }
+  .dcard:hover .th { box-shadow: 0 0 0 2px var(--blue); }
+  .dcard .tn { display: flex; align-items: center; gap: 6px; padding: 8px 2px 0; }
+  .dcard .tn b { flex: 1; font-size: 12px; }
+  .dcard .tn small { display: block; color: var(--tx2); font-weight: 400; font-size: 11px; }
+  .dcard .star { color: var(--purple); font-size: 15px; }
+  .dcard.purple .th { box-shadow: 0 0 0 1px #e2d0ff; }
+  .egrid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin: 0 6px 12px; }
+  .egrid button { height: 70px; border: 1px solid var(--line); background: #fff; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 11px; color: var(--tx); }
+  .egrid button:hover { border-color: var(--blue); color: var(--blue-tx); }
+  .egrid button.off { opacity: .45; }
+  .egrid svg { width: 18px; height: 18px; }
+  .egrid .ic2 { font-size: 16px; line-height: 18px; color: var(--blue); }
+  .mgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 0 6px 12px; }
+  .mgrid button { aspect-ratio: 1; border: 0; border-radius: 6px; background: center/cover; padding: 0; box-shadow: 0 0 0 1px #0000001a; }
+  .mgrid button:hover, .mgrid button.on { box-shadow: 0 0 0 2px var(--blue); }
+  .h3 { margin: 14px 6px 8px; font-weight: 700; }
+  .h3 small { font-weight: 400; color: var(--tx2); margin-left: 4px; }
+  .alink { display: flex; align-items: center; gap: 10px; width: calc(100% - 12px); margin: 0 6px 6px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; text-align: left; }
+  .alink:hover { border-color: var(--blue); }
+  .alink b { display: block; font-size: 12px; }
+  .alink small { color: var(--tx2); font-size: 11px; }
+  .alink .go { margin-left: auto; color: var(--tx3); }
   .tab { height: 28px; padding: 0 8px; border: 0; background: none; border-radius: 5px; font-weight: 600; color: var(--tx2); }
   .tab:hover { color: var(--tx); }
   .tab.on { color: var(--tx); background: var(--hover); }
@@ -544,7 +592,7 @@ const QUICK = { consult: ['✉', '상담'], reserve: ['◷', '예약'], call: ['
 const BTN = { kakao: ['k', 'K', '카카오톡'], call: ['c', '☏', '전화 걸기'], top: ['t', '↑', '맨 위로'], reserve: ['r', '예약', '예약 · 상담'] }
 
 let published = JSON.stringify(doc)
-const ui = { page: 'home', sel: null, dev: 'pc', ltab: 'layers', rtab: 'design', tool: 'select', zoom: 0.5, px: 0, py: 0, frames: { pc: true, mo: true }, hov: null, space: false, saving: false, aiOut: null, fold: {} }
+const ui = { page: 'home', sel: null, dev: 'pc', ltab: 'layers', dchip: 0, dq: '', fav: {}, rtab: 'design', tool: 'select', zoom: 0.5, px: 0, py: 0, frames: { pc: true, mo: true }, hov: null, space: false, saving: false, aiOut: null, fold: {} }
 const undoStack = [], redoStack = []
 
 /* ───────────────────────── 도우미 ───────────────────────── */
@@ -807,19 +855,50 @@ function zoomAt(f, cx, cy) {
 }
 
 /* ───────────────────────── 왼쪽 패널 ───────────────────────── */
+const RAIL = [
+  ['design', '디자인', '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l10 5-10 5L2 7zm-8.2 9.1L12 15.2l8.2-4.1L22 12l-10 5-10-5zm0 5L12 20.2l8.2-4.1L22 17l-10 5-10-5z"/></svg>'],
+  ['elem', '요소', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M12 8v8M8 12h8"/></svg>'],
+  ['layers', '레이어', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3l9 4.5-9 4.5-9-4.5z"/><path d="M3 12l9 4.5 9-4.5M3 16.5L12 21l9-4.5"/></svg>'],
+  ['media', '미디어', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>'],
+  ['pages', '페이지', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7M9 7h3"/></svg>'],
+  ['ai', 'AI', '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 3l1.8 5.2L17 10l-5.2 1.8L10 17l-1.8-5.2L3 10l5.2-1.8zM18 14l.9 2.1L21 17l-2.1.9L18 20l-.9-2.1L15 17l2.1-.9zM18 2l.7 1.6 1.6.7-1.6.7L18 6.6l-.7-1.6-1.6-.7 1.6-.7z"/></svg>'],
+  ['admin', '관리', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>'],
+]
+const LIB_TITLE = { design: '디자인 라이브러리', elem: '요소 추가', layers: '레이어', media: '미디어', pages: '페이지', admin: '관리' }
+const DESIGNS = [
+  { t: 'hero', name: '파스타 키친', sub: '메인 비주얼', img: 'pasta-making', label: 'Pasta, per favore.' },
+  { t: 'intro', name: '가게 이야기', sub: '소개', img: 'evening-hall', label: 'Our story' },
+  { t: 'cards', name: '시즌 메뉴', sub: '메뉴 카드', img: 'dish-burrata', label: 'Seasonal Menu' },
+  { t: 'notice', name: '소식', sub: '소식 목록 · 게시판과 연결', img: 'linen-table', label: 'News' },
+  { t: 'map', name: '오시는 길', sub: '지도', img: 'rattan-chairs', label: 'Visit us' },
+]
+const PHOTOS = ['pasta-making', 'dining-room', 'evening-hall', 'candlelit-table', 'linen-table', 'table-detail', 'wine-poured', 'rattan-chairs', 'dish-pappardelle', 'dish-burrata', 'dish-fish', 'autumn-ingredients']
 function renderLeft() {
   const p = curPage()
-  let h = `  <div class="tabs"><button class="tab${ui.ltab === 'layers' ? ' on' : ''}" data-ltab="layers">레이어</button><button class="tab${ui.ltab === 'add' ? ' on' : ''}" data-ltab="add">추가</button></div>`
-  h += `<div class="scroll">`
-  if (ui.ltab === 'layers') {
-    // 페이지
-    h += `<div class="grp"><span class="sp">페이지</span><button class="ib" data-act="addPage" title="페이지 추가">${LI.plus}</button></div><div class="tree">`
-    doc.pages.forEach((pg) => {
-      h += `<div class="li${pg.k === ui.page ? ' on' : ''}${pg.menu ? '' : ' off'}" data-page="${pg.k}" ${pg.k === 'home' ? '' : 'draggable="true"'}><span class="ic">${pg.k === 'home' ? '⌂' : '▤'}</span><span class="nm" data-rename="${pg.k}">${esc(pg.name)}</span><span class="meta">${esc(pg.path)}</span>${pg.k === 'home' ? '' : `<button class="ib act${pg.menu ? '' : ' keep'}" data-act="pageMenu" data-k="${pg.k}" title="${pg.menu ? '메뉴에서 숨기기' : '메뉴에 보이기'}">${pg.menu ? LI.eye : LI.eyeOff}</button>`}</div>`
-    })
-    h += `</div>`
+  const lt = ui.ltab
+  let h = `<nav class="rail">${RAIL.map(([k, n, svg]) => `<button class="${k === 'ai' ? 'ai ' : ''}${(k === 'ai' ? ui.rtab === 'ai' : lt === k) ? 'on' : ''}" data-ltab="${k}" title="${n}">${svg}<span>${n}</span></button>`).join('')}<span class="sp"></span><button class="help" data-act="help" title="도움말"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 015 .5c0 1.7-2.5 2-2.5 3.5M12 17h0"/></svg></button></nav>`
+  h += `<div class="lib"${lt ? '' : ' hidden'}><div class="libh"><h2>${LIB_TITLE[lt] || ''}</h2><button class="ib" data-act="closeLib" title="패널 닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="scroll">`
+  if (lt === 'design') {
+    h += `<button class="wide pri" data-act="aiStart">${LI.plus}AI 로 페이지 구성 받기</button>`
+    h += `<div class="dchips">${['전체', '즐겨찾기', '내 디자인'].map((c, i) => `<button class="${(ui.dchip || 0) === i ? 'on' : ''}" data-dchip="${i}">${c}</button>`).join('')}</div>`
+    h += `<input class="search" id="dsearch" placeholder="이름 · 종류 검색" value="${esc(ui.dq || '')}">`
+    h += `<div class="note" style="margin:0 6px 12px">눌러서 ${ui.sel && ui.sel.k === 'block' ? '선택한 블록 아래에' : '페이지 끝에'} 넣어요. 올리바 디자인 안에서만 골라요.</div>`
+    const q = (ui.dq || '').trim()
+    const list = (ui.dchip || 0) === 2 ? [] : DESIGNS.filter((d) => !q || (d.name + d.sub).includes(q)).filter((d) => (ui.dchip || 0) !== 1 || (ui.fav || {})[d.t])
+    for (const d of list) h += `<button class="dcard" data-add="${d.t}"><div class="th" style="background-image:linear-gradient(#0003,#0005),url(${IMG}${d.img}.webp)">${esc(d.label)}</div><div class="tn"><b>${esc(d.name)}<small>올리바 · ${esc(d.sub)}</small></b><span class="star" data-fav="${d.t}" title="즐겨찾기">${(ui.fav || {})[d.t] ? '★' : '☆'}</span></div></button>`
+    if ((ui.dchip || 0) !== 1 && !q) h += `<button class="dcard purple" data-addc="c1"><div class="th" style="background:#2f3b2a;font:600 14px system-ui;color:#f7f1e6">◇ 예약 안내</div><div class="tn"><b>${esc(doc.common.c1.name)}<small>공통 블록 · ${usesCommon('c1').length}개 페이지에서 사용</small></b></div></button>`
+    if (!list.length && (ui.dchip || 0) === 2) h += `<div class="note" style="margin:0 6px">고친 블록을 오른쪽 <b>내 디자인 저장</b>으로 모아 두는 곳이에요. 2단계(2027-03)에서 열려요.</div>`
+    else if (!list.length) h += `<div class="note" style="margin:0 6px">맞는 디자인이 없어요.</div>`
+  } else if (lt === 'elem') {
+    h += `<div class="h3">기본 블록<small>위아래로 쌓여요</small></div><div class="egrid">`
+    const EL = [['text', LI.T, '글'], ['hero', LI.H, '큰 제목'], ['notice', '<span class="ic2">☰</span>', '소식 목록'], ['map', '<span class="ic2">⌖</span>', '지도'], ['cards', '<span class="ic2">▦</span>', '카드'], ['intro', '<span class="ic2">◫</span>', '사진 + 글']]
+    h += EL.map(([t, ic, n]) => `<button data-add="${t}">${ic}${n}</button>`).join('') + `</div>`
+    h += `<div class="h3">떠 있는 요소<small>끌어서 옮겨요</small></div><div class="egrid">`
+    for (const [k, f] of Object.entries(doc.floats)) h += `<button class="${f.on ? '' : 'off'}" data-addf="${k}"><span class="ic2">${f.icon}</span>${esc(f.name.split(' · ')[0])}</button>`
+    h += `</div><div class="note" style="margin:0 6px">본문 블록은 쌓기만 해서 휴대폰에서도 깨지지 않아요. 퀵메뉴 · 팝업 · 떠 있는 버튼만 자유롭게 옮겨요.</div>`
+  } else if (lt === 'layers') {
     // 레이어
-    h += `<div class="grp"><span class="sp">레이어</span><button class="ib" data-act="foldAll" title="전체 접기 또는 펼치기">${LI.fold}</button></div><div class="tree">`
+    h += `<div class="grp"><span class="sp">${esc(p.name)} 페이지</span><button class="ib" data-act="foldAll" title="전체 접기 또는 펼치기">${LI.fold}</button></div><div class="tree">`
     h += layerRow({ id: '_header', icon: LI.hash, name: '공통 헤더', locked: true })
     blocks().forEach((b) => {
       const isC = !!b.common
@@ -837,18 +916,25 @@ function renderLeft() {
       h += `<div class="li${on ? ' on' : ''}${f.on && !hiddenHere ? '' : ' off'}" data-float="${k}"><span class="ic blue">${f.icon}</span><span class="nm">${esc(f.name)}</span>${hiddenHere && f.on ? '<span class="meta">이 페이지 숨김</span>' : ''}<button class="ib act${f.on ? '' : ' keep'}" data-act="floatOn" data-k="${k}" title="${f.on ? '끄기' : '켜기'}">${f.on ? LI.eye : LI.eyeOff}</button></div>`
     }
     h += `</div><div style="height:24px"></div>`
-  } else {
-    h += `<div class="grp"><span class="sp">블록</span><small style="font-weight:400">${ui.sel && ui.sel.k === 'block' ? '선택한 블록 아래에' : '페이지 끝에'}</small></div><div class="tiles">`
-    const th = { hero: 'pasta-making', intro: 'evening-hall', cards: 'dish-burrata', notice: '', text: '', map: '' }
-    for (const t of Object.keys(NEW)) h += `<button class="tile" data-add="${t}"><div class="th" style="${th[t] ? `background-image:linear-gradient(#0002,#0002),url(${IMG}${th[t]}.webp);color:#fff` : ''}">${TYPE_NAME[t]}</div><div class="tn">${TYPE_NAME[t]}${t === 'notice' ? '<small>게시판과 연결</small>' : ''}</div></button>`
-    h += `</div><div class="grp"><span class="sp">공통 블록</span></div><div class="tiles">`
-    const used = usesCommon('c1').length
-    h += `<button class="tile purple" data-addc="c1"><div class="th" style="background:#2f3b2a;color:#f7f1e6">◇ 예약 안내</div><div class="tn">${esc(doc.common.c1.name)}<small>${used}개 페이지에서 사용</small></div></button></div>`
-    h += `<div class="grp"><span class="sp">떠 있는 요소</span></div><div class="tiles">`
-    for (const [k, f] of Object.entries(doc.floats)) h += `<button class="tile${f.on ? ' off' : ''}" data-addf="${k}"><div class="th" style="background:#e5f4ff;color:#007be5;font:600 18px system-ui">${f.icon}</div><div class="tn">${esc(f.name.split(' · ')[0])}<small>${f.on ? '켜져 있음' : '눌러서 켜기'}</small></div></button>`
-    h += `</div><div class="note" style="margin-top:8px">블록은 위아래로 쌓여요. 휴대폰에서는 디자인이 알아서 한 줄로 정리해요. 떠 있는 요소만 끌어서 자유롭게 옮길 수 있어요.</div>`
+  } else if (lt === 'media') {
+    const sb = ui.sel && ui.sel.k === 'block' ? findBlock(ui.sel.id) : null
+    h += `<button class="wide" data-act="upload"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>사진 가져오기</button>`
+    h += `<div class="note" style="margin:0 6px 4px">${sb && sb.t === 'sub' ? '사진을 누르면 선택한 블록 사진이 바뀌어요.' : '사진이 있는 블록(서브 상단 이미지)을 고른 뒤 사진을 누르세요.'}</div>`
+    h += `<div class="h3">올리바 라이브러리</div><div class="mgrid">${PHOTOS.map((im) => `<button class="${sb && sb.img === im ? 'on' : ''}" data-photo="${im}" title="${im}" style="background-image:url(${IMG}${im}.webp)"></button>`).join('')}</div>`
+  } else if (lt === 'pages') {
+    // 페이지
+    h += `<div class="grp"><span class="sp">${doc.pages.length}개 페이지</span><button class="ib" data-act="addPage" title="페이지 추가">${LI.plus}</button></div><div class="tree">`
+    doc.pages.forEach((pg) => {
+      h += `<div class="li${pg.k === ui.page ? ' on' : ''}${pg.menu ? '' : ' off'}" data-page="${pg.k}" ${pg.k === 'home' ? '' : 'draggable="true"'}><span class="ic">${pg.k === 'home' ? '⌂' : '▤'}</span><span class="nm" data-rename="${pg.k}">${esc(pg.name)}</span><span class="meta">${esc(pg.path)}</span>${pg.k === 'home' ? '' : `<button class="ib act${pg.menu ? '' : ' keep'}" data-act="pageMenu" data-k="${pg.k}" title="${pg.menu ? '메뉴에서 숨기기' : '메뉴에 보이기'}">${pg.menu ? LI.eye : LI.eyeOff}</button>`}</div>`
+    })
+    h += `</div>`
+    h += `<div class="note" style="margin:8px 6px">이름을 두 번 눌러 바꾸고, 끌어서 메뉴 순서를 바꿔요. 눈 아이콘은 메뉴에서 숨기기예요.</div>`
+  } else if (lt === 'admin') {
+    h += `<div class="note" style="margin:0 6px 10px">글 · 게시판 · 문의 같은 목록은 관리자 화면에서 다뤄요. 누르면 새 탭으로 열려요.</div>`
+    const AD = [['콘텐츠', '메뉴 · 소개 · 직원 같은 글'], ['게시판', '공지 · 후기 · 자유 게시판'], ['문의', '받은 문의 확인 · 답변'], ['사이트 설정', '도메인 · 연락처 · SNS'], ['검색 노출', '구글 서치 콘솔 · 검색 설정']]
+    h += AD.map(([n, d]) => `<button class="alink" data-admin="${n}"><span><b>${n}</b><small>${d}</small></span><span class="go">↗</span></button>`).join('')
   }
-  h += `</div>`
+  h += `</div></div>`
   $('#left').innerHTML = h
   paintSave()
 }
@@ -871,6 +957,8 @@ function renderRight() {
   h += ui.rtab === 'ai' ? aiPanel() : designPanel()
   h += `</div>`
   $('#right').innerHTML = h
+  const ra = document.querySelector('.rail [data-ltab="ai"]')
+  if (ra) ra.classList.toggle('on', ui.rtab === 'ai')
 }
 function designPanel() {
   const s = ui.sel
@@ -1364,8 +1452,10 @@ $('#left').addEventListener('click', (e) => {
   if (act) {
     e.stopPropagation()
     const a = act.dataset.act
-    if (a === 'undo') return undo()
-    if (a === 'redo') return redo()
+    if (a === 'closeLib') { ui.ltab = ''; return renderLeft() }
+    if (a === 'help') return toast('V 선택 · H 화면 이동 · ⌘Z 되돌리기 · 글자는 두 번 눌러 고치기')
+    if (a === 'upload') return toast('내 컴퓨터 사진을 올리는 자리예요 (목업)')
+    if (a === 'aiStart') { ui.rtab = 'ai'; renderRight(); return renderLeft() }
     if (a === 'addPage') return change(() => {
       const n = doc.pages.length
       const k = 'p' + uid()
@@ -1379,7 +1469,24 @@ $('#left').addEventListener('click', (e) => {
     if (a === 'floatOn') { const f = doc.floats[act.dataset.k]; return change(() => { f.on = !f.on }, f.on ? `${f.name} 껐어요` : `${f.name} 켰어요`) }
   }
   const lt = t.closest('[data-ltab]')
-  if (lt) { ui.ltab = lt.dataset.ltab; return renderLeft() }
+  if (lt) {
+    const k = lt.dataset.ltab
+    if (k === 'ai') { ui.rtab = ui.rtab === 'ai' ? 'design' : 'ai'; renderRight(); return renderLeft() }
+    ui.ltab = ui.ltab === k ? '' : k
+    return renderLeft()
+  }
+  const dc = t.closest('[data-dchip]')
+  if (dc) { ui.dchip = +dc.dataset.dchip; return renderLeft() }
+  const fv = t.closest('[data-fav]')
+  if (fv) { e.stopPropagation(); ui.fav[fv.dataset.fav] = !ui.fav[fv.dataset.fav]; toast(ui.fav[fv.dataset.fav] ? '즐겨찾기에 넣었어요' : '즐겨찾기에서 뺐어요'); return renderLeft() }
+  const ph = t.closest('[data-photo]')
+  if (ph) {
+    const sb = ui.sel && ui.sel.k === 'block' ? findBlock(ui.sel.id) : null
+    if (!sb || sb.t !== 'sub') return toast('사진이 있는 블록을 먼저 고르세요')
+    return change(() => { sb.img = ph.dataset.photo }, '사진을 바꿨어요')
+  }
+  const adm = t.closest('[data-admin]')
+  if (adm) return toast(`관리자 화면의 ${adm.dataset.admin} 메뉴로 이동해요 (목업)`)
   const pg = t.closest('[data-page]')
   if (pg) { if (pg.dataset.page !== ui.page) { ui.page = pg.dataset.page; ui.sel = null; render(); $$('.vp').forEach((v) => (v.scrollTop = 0)) } else select(null); return }
   const cr = t.closest('[data-crumbrow]')
@@ -1406,6 +1513,14 @@ $('#left').addEventListener('click', (e) => {
     return select({ k: 'float', id: k })
   }
 })
+const onSearch = (e) => {
+  if (e.target.id !== 'dsearch' || e.isComposing) return
+  ui.dq = e.target.value
+  renderLeft()
+  const i = $('#dsearch'); i.focus(); i.setSelectionRange(i.value.length, i.value.length)
+}
+$('#left').addEventListener('input', onSearch)
+$('#left').addEventListener('compositionend', onSearch)
 $('#left').addEventListener('dblclick', (e) => {
   const nm = e.target.closest('[data-rename]')
   if (!nm) return
