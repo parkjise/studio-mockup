@@ -884,6 +884,9 @@ const NEW = {
   review: () => ({ t: 'review', align: 'center', pad: 'm', v: 'a', f: { title: 'Reviews' } }),
   form: () => ({ t: 'form', align: 'left', pad: 'm', v: 'a', f: { title: 'Contact', text: '궁금한 점을 남겨 주세요. 하루 안에 답해 드려요.', btn: '보내기' } }),
   sub: () => ({ t: 'sub', img: 'dining-room', f: { title: 'Our Story', text: 'SINCE 2023' } }),
+  heading: () => ({ t: 'text', name: '제목', align: 'left', pad: 's', f: { title: '제목을 입력하세요' } }),
+  para: () => ({ t: 'text', name: '텍스트', align: 'left', pad: 's', f: { text: '내용을 입력하세요.' } }),
+  btn1: () => ({ t: 'btns', name: '버튼', align: 'left', pad: 's', look: 'fill', link: 'page', size: 'm', bw: 'auto', f: { btn: '버튼' } }),
   divider: () => ({ t: 'divider', align: 'center', pad: 's', line: 'thin', len: 'short', f: {} }),
   image: () => ({ t: 'image', align: 'center', pad: 'm', img: 'candlelit-table', width: 'full', ratio: '16/9', focus: 'center', round: 'no', f: { cap: '오늘 저녁, 촛불 아래에서' } }),
 }
@@ -1141,7 +1144,7 @@ function blockInner(b, dev) {
     case 'cta':
       return [`t-cta inner ${ac}`, `<div class="wrap"><div>${F(b, 'title', 'h3')}${F(b, 'text', 'p')}</div>${F(b, 'btn', 'span', 'cta-btn')}</div>`, bg]
     case 'text':
-      return [`t-text inner ${ac}`, `<div class="wrap">${F(b, 'title', 'h2')}${F(b, 'text', 'p')}${fieldsOf(b).sign != null ? F(b, 'sign', 'div', 'sign') : ''}</div>`, bg]
+      return [`t-text inner ${ac}`, `<div class="wrap">${fieldsOf(b).title != null ? F(b, 'title', 'h2') : ''}${fieldsOf(b).text != null ? F(b, 'text', 'p') : ''}${fieldsOf(b).sign != null ? F(b, 'sign', 'div', 'sign') : ''}</div>`, bg]
     case 'list': {
       return [`t-list inner ${ac}`, `${F(b, 'title', 'h2')}${doc.menu.map((m, i) => `<div class="rowp"><div><b data-f="m${i}.name">${esc(m.name)}</b><span data-f="m${i}.desc">${esc(m.desc)}</span></div><i></i><b data-f="m${i}.price">${esc(m.price)}</b></div>`).join('')}`, bg]
     }
@@ -1493,7 +1496,7 @@ function renderLeft() {
     h += `<div class="dlist">${list.map(([t, v, n, tag]) => { const k = t + ':' + v; const rp = t === 'header' || t === 'footer' || repT === t; return `<div class="dlc" data-dpick="${k}"${rp ? ' data-rp="1"' : ''} data-tipx="${t === 'header' || t === 'footer' ? `올리면 미리 보기 · 눌러서 ${LIB_NAME[t]} 교체 · 모든 페이지에 적용` : rp ? '올리면 미리 보기 · 눌러서 교체 · 글 · 사진은 그대로' : sb ? `눌러서 ‘${esc(sb.name)}’ 아래에 넣어요` : '눌러서 페이지 끝에 넣어요'}">${thumbHTML(t, v, 'pc')}<div class="ln"><span><b>${n}</b><small>${LIB_NAME[t]} · ${tag}${rp ? ' · <em>교체</em>' : ''}</small></span><button class="star" data-dfav="${k}" title="즐겨찾기">${ui.fav[k] ? '★' : '☆'}</button></div></div>` }).join('')}</div>`
     if (!list.length) h += `<div class="note" style="margin:0 6px">${dc === 2 ? '고친 블록을 오른쪽 <b>내 디자인 저장</b>으로 모아 두는 곳이에요. 2단계(2027-03)에서 열려요.' : dc === 1 ? '☆ 를 눌러 즐겨찾기에 넣어 보세요.' : '맞는 디자인이 없어요. 검색어를 바꿔 보세요.'}</div>`
   } else if (lt === 'elem') {
-    const EL = [['hero', EI.heading, '큰 제목'], ['text', EI.text, '글'], ['btns', EI.cursor, '버튼'], ['image', EI.image, '이미지'], ['divider', EI.sep, '구분선']]
+    const EL = [['heading', EI.heading, '제목'], ['para', EI.text, '텍스트'], ['btn1', EI.cursor, '버튼'], ['image', EI.image, '이미지'], ['divider', EI.sep, '구분선']]
     h += `<div class="h3x"><span>기본 요소</span><small>위아래로 쌓여요</small></div><div class="egrid">${EL.map(([t, ic, n]) => `<button data-add="${t}">${ic}${n}</button>`).join('')}</div>`
     const FI = { quick: EI.quick, btns: EI.chat, popup: EI.popup }
     h += `<div class="h3x"><span>떠 있는 요소</span><small>끌어서 옮겨요</small></div><div class="egrid">`
@@ -1879,9 +1882,10 @@ function addBlock(type, at) {
       i = idx >= 0 ? idx + 1 : list.length
     }
     list.splice(i, 0, b)
-    ui.sel = { k: 'block', id: b.id }
+    const fk = type === 'heading' ? 'title' : type === 'para' ? 'text' : type === 'btn1' ? 'btn' : null
+    ui.sel = fk ? { k: 'block', id: b.id, f: fk } : { k: 'block', id: b.id }
     ui.rview = 'design'
-  }, `${TYPE_NAME[type]} 블록을 넣었어요`)
+  }, `${NEW[type]().name || TYPE_NAME[type]} ${type in { heading: 1, para: 1, btn1: 1 } ? '요소를' : '블록을'} 넣었어요`)
   reveal(ui.sel.id)
 }
 /** 블록이 보이게 두 화면을 내리고 잠깐 깜빡인다 */
