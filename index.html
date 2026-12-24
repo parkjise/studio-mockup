@@ -310,6 +310,8 @@
   .panel.right .seg.ico.fx { flex: none; width: 76px; }
   .panel.right .tcap { display: flex; justify-content: space-between; padding: 6px 16px 0; color: #858a97; }
   .panel.right .tcap span { flex: 1; text-align: center; }
+  .panel.right .pgrid4 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 4px 16px; }
+  .panel.right .pgrid4 .field input { width: 100%; min-width: 0; }
   .panel.right .tfont { display: flex; gap: 8px; padding: 8px 16px 0; }
   .panel.right .tfont .ff { flex: 1; position: relative; }
   .panel.right .tfont .ff select { appearance: none; -webkit-appearance: none; }
@@ -374,6 +376,30 @@
 
   /* 편집 표시 — 줌과 관계없이 같은 굵기 */
   .blk { position: relative; }
+  .frame[data-dev="pc"] .mv { translate: var(--mxp, 0px) var(--myp, 0px); }
+  .frame[data-dev="mo"] .mv { translate: var(--mxm, 0px) var(--mym, 0px); }
+  .mv { position: relative; z-index: 2; }
+  span.mv { display: inline-block; }
+  .nodes { position: absolute; inset: 0; pointer-events: none; z-index: 3; }
+  .nd { position: absolute; pointer-events: auto; }
+  .vp.ed .nd, .vp.ed .blk:not(.locked) [data-f] { cursor: move; }
+  .vp.ed .blk:not(.locked) [data-f].fsel { cursor: move; }
+  .nd h2 { margin: 0; font: 400 40px/1.2 Georgia, 'Times New Roman', serif; color: #2f3b2a; }
+  .nd p { margin: 0; font-size: 16px; line-height: 1.65; color: #4a4a3f; }
+  .nd .bb { display: block; text-align: center; padding: 14px 20px; border-radius: 99px; background: #2f3b2a; color: #f7f1e6; font-weight: 600; font-size: 15px; white-space: nowrap; }
+  .nd .ndimg { width: 100%; height: 100%; background: center/cover; border-radius: 4px; }
+  .nd.nd-line { padding: 8px 0; }
+  .nd hr { border: 0; border-top: 1.5px solid #2f3b2a66; margin: 0; }
+  .frame[data-dev="mo"] .nd h2 { font-size: 26px; }
+  .frame[data-dev="mo"] .nd p { font-size: 14px; }
+  .ndh { position: absolute; right: calc(-6px * var(--inv, 1)); top: 50%; width: calc(10px * var(--inv, 1)); height: calc(22px * var(--inv, 1)); transform: translateY(-50%); background: #fff; border: calc(1.5px * var(--inv, 1)) solid var(--blue); border-radius: 3px; cursor: ew-resize; z-index: 5; }
+  .nd-img .ndh { top: auto; bottom: calc(-6px * var(--inv, 1)); transform: none; width: calc(12px * var(--inv, 1)); height: calc(12px * var(--inv, 1)); cursor: nwse-resize; }
+  .nguide { position: absolute; background: #f24822; z-index: 6; pointer-events: none; }
+  .nguide.v { width: calc(1px * var(--inv, 1)); top: 0; bottom: 0; }
+  .nguide.h { height: calc(1px * var(--inv, 1)); left: 0; right: 0; }
+  .ndtag { position: absolute; z-index: 7; background: var(--blue); color: #fff; font: 600 11px/1 system-ui, sans-serif; padding: 4px 6px; border-radius: 4px; white-space: nowrap; pointer-events: none; transform: scale(var(--inv, 1)) translateY(-100%); transform-origin: 0 0; }
+  .t-free .freebox { width: 100%; }
+  .vp.ed .t-free .freebox:empty { background: repeating-linear-gradient(45deg, #0000 0 10px, #0000000a 10px 11px); }
   .ed .blk.hov { outline: calc(1px * var(--inv)) solid var(--blue); outline-offset: calc(-1px * var(--inv)); }
   .ed .blk.sel { outline: calc(2px * var(--inv)) solid var(--blue); outline-offset: calc(-2px * var(--inv)); z-index: 2; }
   .ed .blk.sel.common { outline-color: var(--purple); }
@@ -862,8 +888,8 @@ function fxState(b, k) {
   return { b: parseInt(cs.fontWeight, 10) >= 600, i: cs.fontStyle === 'italic', size: Math.round(parseFloat(getComputedStyle(elD).fontSize)), color: '#' + rgb }
 }
 const FIELD_ICON = (k) => (k === 'img' ? EI.image : k.startsWith('btn') ? LI.btn : k === 'title' ? LI.H : LI.T)
-const ICON = { hero: '▣', intro: '◫', cards: '▦', notice: '☰', text: '¶', list: '≣', map: '⌖', sub: '▭', cta: '◇', header: '#', footer: '#', btns: '⬭', divider: '—', image: '▨', greeting: '❝', history: '⋮', gallery: '▦', review: '★', form: '✉' }
-const TYPE_NAME = { hero: '메인 비주얼', intro: '소개', cards: '메뉴 카드', notice: '소식 목록', text: '글', list: '메뉴판', map: '지도 · 오시는 길', sub: '서브 상단 이미지', cta: '예약 안내 띠', btns: '버튼', divider: '구분선', image: '이미지', greeting: '인사말', history: '연혁', gallery: '사진 모음', review: '후기', form: '문의 폼' }
+const ICON = { free: '▢', hero: '▣', intro: '◫', cards: '▦', notice: '☰', text: '¶', list: '≣', map: '⌖', sub: '▭', cta: '◇', header: '#', footer: '#', btns: '⬭', divider: '—', image: '▨', greeting: '❝', history: '⋮', gallery: '▦', review: '★', form: '✉' }
+const TYPE_NAME = { free: '빈 섹션', hero: '메인 비주얼', intro: '소개', cards: '메뉴 카드', notice: '소식 목록', text: '글', list: '메뉴판', map: '지도 · 오시는 길', sub: '서브 상단 이미지', cta: '예약 안내 띠', btns: '버튼', divider: '구분선', image: '이미지', greeting: '인사말', history: '연혁', gallery: '사진 모음', review: '후기', form: '문의 폼' }
 
 const uid = () => 'b' + Math.random().toString(36).slice(2, 8)
 const sub = (img, title, text) => ({ id: uid(), t: 'sub', name: '서브 상단 이미지', img, f: { title, text } })
@@ -884,6 +910,7 @@ const NEW = {
   review: () => ({ t: 'review', align: 'center', pad: 'm', v: 'a', f: { title: 'Reviews' } }),
   form: () => ({ t: 'form', align: 'left', pad: 'm', v: 'a', f: { title: 'Contact', text: '궁금한 점을 남겨 주세요. 하루 안에 답해 드려요.', btn: '보내기' } }),
   sub: () => ({ t: 'sub', img: 'dining-room', f: { title: 'Our Story', text: 'SINCE 2023' } }),
+  free: () => ({ t: 'free', align: 'left', pad: 'm', hs: 'm', f: {}, nodes: [] }),
   heading: () => ({ t: 'text', name: '제목', align: 'left', pad: 's', f: { title: '제목을 입력하세요' } }),
   para: () => ({ t: 'text', name: '텍스트', align: 'left', pad: 's', f: { text: '내용을 입력하세요.' } }),
   btn1: () => ({ t: 'btns', name: '버튼', align: 'left', pad: 's', look: 'fill', link: 'page', size: 'm', bw: 'auto', f: { btn: '버튼' } }),
@@ -1102,9 +1129,11 @@ function clampRect(r, FW, FH) {
 function F(b, key, tag = 'span', cls = '') {
   const v = fieldsOf(b)[key]
   const fx = (styleOf(b).fx || {})[key] || {}
-  const c = [cls, fx.b === true ? 'fx-b' : fx.b === false ? 'fx-nb' : '', fx.i === true ? 'fx-i' : fx.i === false ? 'fx-ni' : '', fx.font ? 'ff-' + fx.font : '', fx.c ? 'fx-c' : '', fx.pc ? 'fs-pc' : '', fx.mo || fx.pc ? 'fs-mo' : ''].filter(Boolean).join(' ')
-  const sty = [fx.c ? `--fc:${fx.c}` : '', fx.pc ? `--fs-pc:${fx.pc}px` : '', fx.mo || fx.pc ? `--fs-mo:${fx.mo || Math.round(fx.pc * (fx.r || 0.72))}px` : ''].filter(Boolean).join(';')
-  return `<${tag} data-f="${key}" class="${c}"${sty ? ` style="${sty}"` : ''}>${esc(v)}</${tag}>`
+  const c = [cls, fx.b === true ? 'fx-b' : fx.b === false ? 'fx-nb' : '', fx.i === true ? 'fx-i' : fx.i === false ? 'fx-ni' : '', fx.font ? 'ff-' + fx.font : '', fx.c ? 'fx-c' : '', fx.pc ? 'fs-pc' : '', fx.mo || fx.pc ? 'fs-mo' : '', nodeOf(b, key) ? '' : '__MV__'].filter(Boolean).join(' ')
+  const [mvc, mvs] = mvAttr(b, key)
+  const sty = [mvs, fx.c ? `--fc:${fx.c}` : '', fx.pc ? `--fs-pc:${fx.pc}px` : '', fx.mo || fx.pc ? `--fs-mo:${fx.mo || Math.round(fx.pc * (fx.r || 0.72))}px` : ''].filter(Boolean).join(';')
+  const cc = c.replace('__MV__', mvc).trim()
+  return `<${tag} data-f="${key}" class="${cc}"${sty ? ` style="${sty}"` : ''}>${esc(v)}</${tag}>`
 }
 function crumbHTML(dev) {
   const slot = doc.crumb[dev]
@@ -1143,6 +1172,8 @@ function blockInner(b, dev) {
       return [`t-form inner ${ac}`, `<div class="wrap"><div>${F(b, 'title', 'h2')}${F(b, 'text', 'p')}</div><div class="fm"><label>이름</label><i></i><label>연락처</label><i></i><label>문의 내용</label><i class="tall"></i><div>${F(b, 'btn', 'span', 'bb')}</div></div></div>`, bg]
     case 'cta':
       return [`t-cta inner ${ac}`, `<div class="wrap"><div>${F(b, 'title', 'h3')}${F(b, 'text', 'p')}</div>${F(b, 'btn', 'span', 'cta-btn')}</div>`, bg]
+    case 'free':
+      return [`t-free ${ac}`, `<div class="freebox" style="height:${FREE_H[b.hs || 'm'][dev]}px"></div>`, bg]
     case 'text':
       return [`t-text inner ${ac}`, `<div class="wrap">${fieldsOf(b).title != null ? F(b, 'title', 'h2') : ''}${fieldsOf(b).text != null ? F(b, 'text', 'p') : ''}${fieldsOf(b).sign != null ? F(b, 'sign', 'div', 'sign') : ''}</div>`, bg]
     case 'list': {
@@ -1152,7 +1183,7 @@ function blockInner(b, dev) {
       return [`t-map inner ${ac}`, `<div class="wrap"><div class="mp"></div><div>${F(b, 'title', 'h2')}<dl><dt>주소</dt><dd>${esc(doc.site.addr)}</dd><dt>대중교통</dt><dd>성수역 3번 출구에서 걸어서 5분</dd><dt>영업시간</dt><dd>매일 11:30 – 22:00 · 월요일 휴무</dd><dt>전화</dt><dd>${esc(doc.site.phone)}</dd></dl></div></div>`, bg]
     case 'btns': {
       const f = fieldsOf(b)
-      const one = (k, second) => (f[k] ? `<span data-f="${k}" class="bb s-${b.size || 'm'}${b.look === 'line' || second ? ' line' : ''}">${esc(f[k])}</span>` : '')
+      const one = (k, second) => { if (!f[k]) return ''; const [mc, ms] = mvAttr(b, k); return `<span data-f="${k}" class="bb s-${b.size || 'm'}${b.look === 'line' || second ? ' line' : ''} ${mc}"${ms ? ` style="${ms}"` : ''}>${esc(f[k])}</span>` }
       const hd = dev === 'pc' && ui.sel && ui.sel.k === 'block' && ui.sel.id === b.id ? `<span class="bh" data-bh="${b.id}" data-r="${BSIZE_NAME[b.size || 'm']} · 끌어서 크기"></span>` : ''
       return [`t-btns inner ${ac}`, `<div class="row2 w-${b.bw || 'auto'}">${one('btn')}${one('btn2', true)}${hd}</div>`, bg]
     }
@@ -1186,7 +1217,9 @@ function pageHTML(dev, edit) {
   list.forEach((b, i) => {
     const [cls, inner, bg] = blockInner(b, dev)
     const name = b.common ? `◇ ${doc.common[b.common].name}` : b.name
-    h += ins(blocks().indexOf(b)) + `<section class="blk ${cls} v-${b.v || 'a'}${b.common ? ' common' : ''}${selCls(b.id)}" data-b="${b.id}" data-name="${esc(name)}"${bg}>${inner}</section>`
+    const mh = (b.nodes || []).reduce((m, n) => { const p = nodePos(b, n, dev); return Math.max(m, p.y + (p.h || NODE_DEF[n.t].h) + 24) }, 0)
+    const sty = mh ? (bg.includes('style="') ? bg.replace('style="', `style="min-height:${mh}px;`) : ` style="min-height:${mh}px"`) : bg
+    h += ins(blocks().indexOf(b)) + `<section class="blk ${cls} v-${b.v || 'a'}${b.common ? ' common' : ''}${selCls(b.id)}" data-b="${b.id}" data-name="${esc(name)}"${sty}>${inner}${nodesHTML(b, dev, edit)}</section>`
   })
   h += ins(blocks().length) + footerHTML().replace('class="blk t-footer locked"', `class="blk t-footer locked${selCls('_footer')}"`)
   return `<div class="page">${h}</div>`
@@ -1497,12 +1530,12 @@ function renderLeft() {
     if (!list.length) h += `<div class="note" style="margin:0 6px">${dc === 2 ? '고친 블록을 오른쪽 <b>내 디자인 저장</b>으로 모아 두는 곳이에요. 2단계(2027-03)에서 열려요.' : dc === 1 ? '☆ 를 눌러 즐겨찾기에 넣어 보세요.' : '맞는 디자인이 없어요. 검색어를 바꿔 보세요.'}</div>`
   } else if (lt === 'elem') {
     const EL = [['heading', EI.heading, '제목'], ['para', EI.text, '텍스트'], ['btn1', EI.cursor, '버튼'], ['image', EI.image, '이미지'], ['divider', EI.sep, '구분선']]
-    h += `<div class="h3x"><span>기본 요소</span><small>위아래로 쌓여요</small></div><div class="egrid">${EL.map(([t, ic, n]) => `<button data-add="${t}">${ic}${n}</button>`).join('')}</div>`
+    h += `<div class="h3x"><span>기본 요소</span><small>섹션 위에 얹고 끌어서 옮겨요</small></div><div class="egrid">${EL.map(([t, ic, n]) => `<button data-add="${t}">${ic}${n}</button>`).join('')}<button data-add="free">${EI.grid}빈 섹션</button></div>`
     const FI = { quick: EI.quick, btns: EI.chat, popup: EI.popup }
     h += `<div class="h3x"><span>떠 있는 요소</span><small>끌어서 옮겨요</small></div><div class="egrid">`
     for (const [k, f] of Object.entries(doc.floats)) h += `<button class="${f.on ? '' : 'off'}" data-addf="${k}">${FI[k] || EI.popup}${esc(f.name.split(' · ')[0])}${f.on ? '' : '<small>눌러서 켜기</small>'}</button>`
     h += `</div><div class="h3x"><span>사진</span><button data-ltab="media">전체 보기</button></div><div class="pgrid">${['pasta-making', 'dish-pappardelle', 'dish-burrata', 'dish-fish'].map((im) => `<button data-addimg="${im}" title="이미지 블록으로 넣기" style="background-image:url(${IMG}${im}.webp)"></button>`).join('')}</div>`
-    h += `<div class="tip">${EI.move}<span>사진 + 글 · 카드 · 소식 목록 · 지도 같은 완성 블록은 <b data-ltab="design" style="cursor:pointer;text-decoration:underline">디자인</b>에서 골라요. 요소를 누르면 ${ui.sel && ui.sel.k === 'block' ? '선택한 블록 아래에' : '페이지 끝에'} 쌓여요. 퀵메뉴 · 떠 있는 버튼 · 팝업만 캔버스에서 끌어 옮겨요.</span></div>`
+    h += `<div class="tip">${EI.move}<span>요소를 누르면 ${ui.sel && ui.sel.k === 'block' ? '선택한 섹션' : '지금 화면 가운데 섹션'} 위에 얹혀요. 끌어서 옮기고 손잡이로 크기를 바꿔요. 새 자리가 필요하면 <b>빈 섹션</b>을 넣어요. 사진 + 글 · 카드 · 지도 같은 완성 블록은 <b data-ltab="design" style="cursor:pointer;text-decoration:underline">디자인</b>에서 골라요.</span></div>`
   } else if (lt === 'layers') {
     // 레이어
     h += `<div class="grp"><span class="sp">${esc(p.name)} 페이지</span><button class="ib" data-act="foldAll" title="전체 접기 또는 펼치기">${LI.fold}</button></div><div class="tree">`
@@ -1562,8 +1595,10 @@ function layerRow({ id, icon, name, locked, purple, hidden, drag, block }) {
     if (HAS_IMG.includes(block.t)) h += `<div class="li child${on && ui.sel.f === 'img' ? ' on' : ''}" data-layer="${id}" data-lf="img"><span class="ic">${EI.image}</span><span class="nm">사진 · ${esc(imgOf(block))}</span></div>`
     for (const k of Object.keys(fieldsOf(block))) {
       const fon = on && ui.sel.f === k
-      h += `<div class="li child${fon ? ' on' : ''}" data-layer="${id}" data-lf="${k}"><span class="ic">${FIELD_ICON(k)}</span><span class="nm">${esc(fieldsOf(block)[k])}</span></div>`
+      const ln = nodeOf(block, k)
+      h += `<div class="li child${fon ? ' on' : ''}" data-layer="${id}" data-lf="${k}"><span class="ic">${ln ? (ln.t === 'title' ? LI.H : ln.t === 'btn' ? LI.btn : LI.T) : FIELD_ICON(k)}</span><span class="nm">${esc(fieldsOf(block)[k])}</span>${ln ? '<span class="meta">요소</span>' : ''}</div>`
     }
+    for (const n of block.nodes || []) if (!(n.k in fieldsOf(block))) h += `<div class="li child${on && ui.sel.f === n.k ? ' on' : ''}" data-layer="${id}" data-lf="${n.k}"><span class="ic">${n.t === 'img' ? EI.image : EI.sep}</span><span class="nm">${n.t === 'img' ? '사진 · ' + esc(n.img) : '구분선'}</span><span class="meta">요소</span></div>`
   }
   return h
 }
@@ -1641,6 +1676,110 @@ function designFoot(b) {
     <div class="row"><button class="btn soft" style="flex:1" data-act="libReplace">디자인 교체</button><button class="ib" data-act="up" title="위로">${RI.up}</button><button class="ib" data-act="down" title="아래로">${RI.down}</button><button class="ib" data-act="del" title="삭제">${RI.del}</button></div>
     <button class="btn full" data-act="saveMine">내 디자인 저장</button></div>`
 }
+/* 자유 배치: 섹션 위에 얹는 요소(nodes)와 템플릿 글의 옮김(mv) */
+const MK = 390 / 1200
+const eul = (w) => { const c = String(w).trim().slice(-1).charCodeAt(0); return w + (c >= 0xac00 && c <= 0xd7a3 && (c - 0xac00) % 28 ? '을' : '를') }
+const NODE_DEF = { title: { w: 520, h: 56, lab: '제목' }, text: { w: 420, h: 56, lab: '텍스트' }, btn: { w: 180, h: 48, lab: '버튼' }, img: { w: 360, h: 240, lab: '사진' }, line: { w: 240, h: 18, lab: '구분선' } }
+const NODE_OF = { heading: 'title', para: 'text', btn1: 'btn', image: 'img', divider: 'line' }
+const FREE_H = { s: { pc: 240, mo: 200 }, m: { pc: 360, mo: 300 }, l: { pc: 520, mo: 420 } }
+const nodeOf = (b, k) => (b && b.nodes ? b.nodes.find((n) => n.k === k) : null)
+const fieldLabel = (b, k) => LABEL[k] || (nodeOf(b, k) ? NODE_DEF[nodeOf(b, k).t].lab : k)
+function nodePos(b, n, dev) {
+  if (dev === 'pc') return n.pc
+  if (n.mo) return n.mo
+  const w = Math.min(358, Math.max(Math.round(n.pc.w * MK), Math.min(n.pc.w, 300)))
+  const x = Math.max(16, Math.min(Math.round(n.pc.x * MK), 374 - w))
+  return { x, y: Math.round(n.pc.y * 0.6), w, h: n.pc.h ? Math.round((n.pc.h * w) / n.pc.w) : undefined }
+}
+function mvOf(b, k, dev) {
+  const mv = (((styleOf(b).fx || {})[k] || {}).mv) || {}
+  if (mv[dev]) return mv[dev]
+  if (dev === 'mo' && mv.pc) return { x: Math.round(mv.pc.x * MK), y: Math.round(mv.pc.y * MK) }
+  return { x: 0, y: 0 }
+}
+function mvAttr(b, k) {
+  const mv = (((styleOf(b).fx || {})[k] || {}).mv) || {}
+  if (!mv.pc && !mv.mo) return ['', '']
+  const p = mvOf(b, k, 'pc'), m = mvOf(b, k, 'mo')
+  return ['mv', `--mxp:${p.x}px;--myp:${p.y}px;--mxm:${m.x}px;--mym:${m.y}px`]
+}
+const canMove = (b, k) => !!b && !!k && (!!nodeOf(b, k) || (fieldsOf(b)[k] != null && !isMenuKey(k) && !isPostKey(k)))
+function nodesHTML(b, dev, edit) {
+  if (!b.nodes || !b.nodes.length) return ''
+  const sel = edit && ui.sel && ui.sel.k === 'block' && ui.sel.id === b.id ? ui.sel.f : null
+  return `<div class="nodes">${b.nodes.map((n) => {
+    const p = nodePos(b, n, dev)
+    const inner = n.t === 'title' ? F(b, n.k, 'h2') : n.t === 'text' ? F(b, n.k, 'p') : n.t === 'btn' ? F(b, n.k, 'span', 'bb') : n.t === 'img' ? `<div class="ndimg" data-f="${n.k}" style="background-image:url(${IMG}${n.img}.webp)"></div>` : `<hr data-f="${n.k}">`
+    return `<div class="nd nd-${n.t}" data-nd="${n.k}" style="left:${p.x}px;top:${p.y}px;width:${p.w}px${n.t === 'img' ? `;height:${p.h}px` : ''}">${inner}${sel === n.k ? `<span class="ndh" data-ndh="${n.k}" title="끌어서 크기"></span>` : ''}</div>`
+  }).join('')}</div>`
+}
+function nodeTarget() {
+  const s = ui.sel
+  let b = s && s.k === 'block' ? findBlock(s.id) : null
+  if (!b || b.common) {
+    b = null
+    const vp = $('.frame[data-dev="pc"] .vp')
+    if (vp) {
+      const vr = vp.getBoundingClientRect(), mid = vr.top + vr.height / 2
+      const el = $$('.blk[data-b]', vp).find((x) => { const r = x.getBoundingClientRect(); return !x.classList.contains('locked') && r.top <= mid && r.bottom > mid })
+      if (el) b = findBlock(el.dataset.b)
+    }
+  }
+  if (b && b.common) b = null
+  return b
+}
+function addNode(t, img) {
+  let b = nodeTarget()
+  const D = NODE_DEF[t]
+  change(() => {
+    if (!b) { b = { id: uid(), name: TYPE_NAME.free, ...NEW.free() }; blocks().push(b) }
+    const el = $(`.frame[data-dev="pc"] .blk[data-b="${b.id}"]`), vp = $('.frame[data-dev="pc"] .vp')
+    const SW = 1200, SH = el ? el.offsetHeight : FREE_H.m.pc
+    let y = 40
+    if (el && vp) { const vr = vp.getBoundingClientRect(), r = el.getBoundingClientRect(); y = Math.round((vr.top + vr.height / 2 - r.top) / ui.zoom - D.h / 2) }
+    y = Math.max(16, Math.min(y, Math.max(16, SH - D.h - 16)))
+    const x = Math.round((SW - D.w) / 2)
+    b.nodes = b.nodes || []
+    while (b.nodes.some((n) => Math.abs(n.pc.x - x) < 4 && Math.abs(n.pc.y - y) < 4)) y = Math.min(y + 24, SH - D.h)
+    const k = 'n' + Math.random().toString(36).slice(2, 7)
+    if (t === 'title') b.f[k] = '제목을 입력하세요'
+    if (t === 'text') b.f[k] = '내용을 입력하세요.'
+    if (t === 'btn') b.f[k] = '버튼'
+    if (['hero', 'sub', 'cta'].includes(b.t) && t !== 'img' && t !== 'btn') { const o = styleOf(b); o.fx = o.fx || {}; o.fx[k] = { c: '#ffffff' } }
+    b.nodes.push({ k, t, img: t === 'img' ? img || 'candlelit-table' : undefined, pc: { x, y, w: D.w, h: t === 'img' ? D.h : undefined } })
+    ui.sel = { k: 'block', id: b.id, f: k }
+    ui.rview = 'design'
+  }, `${D.lab} 요소를 ‘${b ? b.name : TYPE_NAME.free}’ 섹션에 얹었어요 · 끌어서 옮겨요`)
+  reveal(b.id)
+}
+function delNode() {
+  const b = findBlock(ui.sel.id), k = ui.sel.f
+  change(() => { b.nodes = b.nodes.filter((n) => n.k !== k); delete b.f[k]; const o = styleOf(b); if (o.fx) delete o.fx[k]; ui.sel = { k: 'block', id: b.id } }, '요소를 지웠어요')
+}
+function setNodePos(b, k, dev, patch, msg) {
+  change(() => { const n = nodeOf(b, k); n[dev] = { ...nodePos(b, n, dev), ...patch }; ui.sel = { k: 'block', id: b.id, f: k }; ui.dev = dev }, msg)
+}
+function setMv(b, k, dev, v, msg) {
+  change(() => { const o = styleOf(b); o.fx = o.fx || {}; const fx = (o.fx[k] = { ...(o.fx[k] || {}) }); fx.mv = { ...(fx.mv || {}) }; if (v) fx.mv[dev] = v; else delete fx.mv[dev]; ui.sel = { k: 'block', id: b.id, f: k }; ui.dev = dev }, msg)
+}
+function posSec(b, k) {
+  const n = nodeOf(b, k), dev = ui.dev
+  const num = (key, lab, v, attr) => `<div class="field"><span>${lab}</span><input type="number" ${attr}="${key}" value="${Math.round(v || 0)}"></div>`
+  let h = `<div class="sec"><div class="sech">위치 및 크기<span class="sp"></span><small>${n ? NODE_DEF[n.t].lab + ' 요소' : fieldLabel(b, k)}</small></div>
+    <div class="row"><div class="seg"><button class="${dev === 'pc' ? 'on' : ''}" data-dev="pc">PC</button><button class="${dev === 'mo' ? 'on' : ''}" data-dev="mo">모바일</button></div></div>`
+  if (n) {
+    const p = nodePos(b, n, dev)
+    h += `<div class="pgrid4">${num('x', 'X', p.x, 'data-np')}${num('y', 'Y', p.y, 'data-np')}${num('w', 'W', p.w, 'data-np')}${n.t === 'img' ? num('h', 'H', p.h, 'data-np') : ''}</div>`
+    h += dev === 'mo' ? (n.mo ? `<div class="note">모바일에서 따로 옮긴 자리예요. <span class="lnk" data-act="ndMoReset">PC 배치 따르기</span></div>` : `<div class="note">PC 자리에 맞춰 자동으로 놓여요. 모바일 화면에서 끌면 따로 저장돼요.</div>`) : `<div class="note">끌어서 옮기고 ${n.t === 'img' ? '오른쪽 아래' : '오른쪽'} 손잡이로 크기를 바꿔요. 화살표 키 1px · Shift 10px. 섹션 가운데 · 다른 요소 줄에 오면 빨간 선으로 붙어요.</div>`
+    h += `<div class="row"><button class="btn full" data-act="ndDel">요소 삭제</button></div>`
+  } else {
+    const o = mvOf(b, k, dev)
+    const own = ((((styleOf(b).fx || {})[k] || {}).mv) || {})[dev]
+    h += `<div class="pgrid4">${num('x', '가로', o.x, 'data-mvp')}${num('y', '세로', o.y, 'data-mvp')}</div>`
+    h += `<div class="note">원래 자리에서 옮긴 거리(px)예요. 끌어서 옮기고, 화살표 키 1px · Shift 10px.${dev === 'mo' && !own ? ' 모바일은 PC 에서 옮긴 만큼 줄여서 따라가요.' : ''}${own ? ` <span class="lnk" data-act="mvReset">원래 자리로</span>` : ''}</div>`
+  }
+  return h + `</div>`
+}
 const FONTS = [['', '디자인 기본'], ['sans', '고딕'], ['serif', '명조'], ['display', '세리프 (영문)'], ['mono', '고정폭']]
 const TCOLORS = ['', '#ffffff', '#1f261c', '#2f3b2a', '#6b5a43', '#c08a4a', '#b5473a']
 function setFx(k, patch, msg) {
@@ -1661,12 +1800,13 @@ function blockPanel(b) {
   const pages = isC ? usesCommon(b.common) : []
   let h = `<div class="target"><span class="ic${isC ? ' purple' : ''}">${ICON[b.t]}</span><span class="nm">${esc(isC ? doc.common[b.common].name : b.name)}</span>
     <button class="ib" data-act="up" title="위로 ⌥↑">${RI.up}</button><button class="ib" data-act="down" title="아래로 ⌥↓">${RI.down}</button><button class="ib" data-act="dup" title="복제 ⌘D">${RI.copy}</button><button class="ib" data-act="del" title="삭제 ⌫">${RI.del}</button></div>`
+  if (canMove(b, ui.sel && ui.sel.f)) h += posSec(b, ui.sel.f)
   if (isC) h += `<div class="note purple">◇ <b>공통 블록</b> · 고치면 ${pages.map((p) => p.name).join(' · ')} ${pages.length}개 페이지가 함께 바뀌어요. <span class="lnk" data-act="detach">이 페이지만 따로 쓰기</span></div>`
   h += `<div class="sec"><div class="sech">내용<span class="sp"></span><small>${Object.keys(f).length ? '캔버스에서 두 번 눌러도 고쳐요' : ''}</small></div>`
-  if (!Object.keys(f).length) h += `<div class="note">구분선은 글이 없어요. 아래에서 모양만 골라요.</div>`
+  if (!Object.keys(f).length) h += b.t === 'free' ? `<div class="note">빈 섹션이에요. 왼쪽 <b>요소</b>에서 제목 · 텍스트 · 버튼 · 사진을 눌러 얹고 끌어서 옮겨요.</div><div class="row"><label>높이</label><div class="seg">${[['s', '낮게'], ['m', '보통'], ['l', '높게']].map(([v, n]) => `<button class="${(b.hs || 'm') === v ? 'on' : ''}" data-bo="hs" data-v="${v}">${n}</button>`).join('')}</div></div>` : `<div class="note">구분선은 글이 없어요. 아래에서 모양만 골라요.</div>`
   for (const k of Object.keys(f)) {
     const long = k === 'text'
-    h += long ? `<div class="row" style="min-height:24px"><label>${LABEL[k] || k}</label></div><textarea class="ta" data-bf="${k}">${esc(f[k])}</textarea>` : `<div class="row"><label>${LABEL[k] || k}</label><div class="field" style="flex:1"><input data-bf="${k}" value="${esc(f[k])}"></div></div>`
+    h += long ? `<div class="row" style="min-height:24px"><label>${fieldLabel(b, k)}</label></div><textarea class="ta" data-bf="${k}">${esc(f[k])}</textarea>` : `<div class="row"><label>${fieldLabel(b, k)}</label><div class="field" style="flex:1"><input data-bf="${k}" value="${esc(f[k])}"></div></div>`
   }
   if (HAS_IMG.includes(b.t)) h += `<div class="row"${ui.sel && ui.sel.f === 'img' ? ' style="background:var(--blue-bg);border-radius:6px;margin:0 8px;padding:0 8px"' : ''}><label>사진</label><div class="field" style="flex:1"><span>🖼</span><input value="${imgOf(b)}.webp" readonly></div><button class="ib" data-act="swapImg" title="사진 바꾸기">↻</button></div>${ui.sel && ui.sel.f === 'img' ? '<div class="note blue">사진을 골랐어요. 왼쪽 <b>미디어</b>에서 누르거나 ↻ 로 바꿔요.</div>' : ''}`
   h += `</div>`
@@ -1675,7 +1815,7 @@ function blockPanel(b) {
     if (tks.length) {
       const tk = ui.sel && tks.includes(ui.sel.f) ? ui.sel.f : tks.includes('title') ? 'title' : tks[0]
       const fs = fxState(b, tk)
-      h += `<div class="sec"><div class="sech">텍스트<span class="sp"></span><small>${LABEL[tk] || tk}</small></div>
+      h += `<div class="sec"><div class="sech">텍스트<span class="sp"></span><small>${fieldLabel(b, tk)}</small></div>
       <div class="tools2"><div class="seg ico fx">${[['b', '두껍게 ⌘B', RI.bold, fs.b], ['i', '기울임 ⌘I', RI.italic, fs.i]].map(([v, n, ic, on]) => `<button class="${on ? 'on' : ''}" data-fx="${v}" data-fk="${tk}" title="${n}" aria-label="${n}">${ic}</button>`).join('')}</div></div>
       ${(() => { const fx = (styleOf(b).fx || {})[tk] || {}; const dv = ui.dev; const own = fx[dv]; return `<div class="tfont"><div class="field ff"><select data-fxfont="${tk}" aria-label="글꼴">${FONTS.map(([v, n]) => `<option value="${v}"${(fx.font || '') === v ? ' selected' : ''}>${n}</option>`).join('')}</select><span>▾</span></div><div class="field fs" title="${dv === 'pc' ? 'PC' : '모바일'} 글자 크기"><input type="number" min="8" max="160" data-fxsize="${tk}" value="${own || ''}" placeholder="${fs.size}"><span>px</span>${own ? `<button class="fz0" data-fxsize0="${tk}" title="디자인 기본 크기로">↺</button>` : ''}</div></div>
       <div class="row tcol"><label>글자색</label><div class="field cpick"><input type="color" data-fxcolor="${tk}" value="${fx.c || fs.color}" aria-label="글자색 직접 고르기"><span>${(fx.c || fs.color).toUpperCase()}</span></div></div>
@@ -2041,6 +2181,22 @@ canvas.addEventListener('pointerdown', (e) => {
   if (e.target.closest('.toolbar,.zoombox,.hintbar')) return
   if (e.target.closest('[contenteditable="true"]')) return
   const frame = e.target.closest('.frame')
+  const blkEl = e.target.closest('.blk')
+  if (frame && blkEl && !blkEl.classList.contains('locked') && frame.closest('.vp.ed, .frame') && $('.vp.ed', frame)) {
+    const b = findBlock(blkEl.dataset.b)
+    const dev = frame.dataset.dev
+    const ndh = e.target.closest('[data-ndh]'), nd = e.target.closest('[data-nd]')
+    const fEl = e.target.closest('[data-f]')
+    const base = { b, dev, sec: blkEl, x: e.clientX, y: e.clientY, moved: false }
+    if (b && ndh) { const n = nodeOf(b, ndh.dataset.ndh); drag = { ...base, kind: 'ndh', n, el: ndh.parentElement, p0: { ...nodePos(b, n, dev) } } }
+    else if (b && nd) { const n = nodeOf(b, nd.dataset.nd); drag = { ...base, kind: 'nd', n, el: nd, p0: { ...nodePos(b, n, dev) } } }
+    else if (b && fEl && canMove(b, fEl.dataset.f)) {
+      if (getComputedStyle(fEl).display === 'inline') fEl.style.display = 'inline-block'
+      const o = mvOf(b, fEl.dataset.f, dev), br = fEl.getBoundingClientRect(), sr = blkEl.getBoundingClientRect()
+      drag = { ...base, kind: 'mv', key: fEl.dataset.f, el: fEl, o0: o, bx: (br.left - sr.left) / ui.zoom - o.x, by: (br.top - sr.top) / ui.zoom - o.y, bw: br.width / ui.zoom, bh: br.height / ui.zoom }
+    }
+    if (drag) { canvas.setPointerCapture(e.pointerId); e.preventDefault(); return }
+  }
   const fl = e.target.closest('.fl[data-fl]')
   if (fl && frame) {
     const dev = frame.dataset.dev
@@ -2078,6 +2234,7 @@ canvas.addEventListener('pointermove', (e) => {
     canvas.classList.add('dragging')
     if (drag.kind === 'crumb') { drag.hero.classList.add('crumb-drag'); drag.el.classList.add('dragging') }
   }
+  if (drag.kind === 'nd' || drag.kind === 'ndh' || drag.kind === 'mv') return moveNd(drag, dx / ui.zoom, dy / ui.zoom)
   if (drag.kind === 'float') {
     if (drag.k === 'popup' && drag.dev === 'mo') return
     const FW = W[drag.dev], FH = H[drag.dev], el = drag.el
@@ -2133,6 +2290,14 @@ canvas.addEventListener('pointerup', (e) => {
     setPos(d.k, d.dev, p, res.moved ? '겹치지 않게 가장 가까운 빈자리로 옮겼어요' : (d.dev === 'mo' ? '모바일 자리를 따로 저장했어요' : null))
     return
   }
+  if (d.kind === 'nd' || d.kind === 'ndh' || d.kind === 'mv') {
+    $$('.nguide,.ndtag').forEach((g) => g.remove())
+    if (!d.moved || !d.cur) return
+    const lab = d.kind === 'mv' ? (d.key.startsWith('btn') ? '버튼' : fieldLabel(d.b, d.key)) : NODE_DEF[d.n.t].lab
+    const where = d.dev === 'mo' ? '모바일에서 ' : ''
+    if (d.kind === 'mv') return setMv(d.b, d.key, d.dev, d.cur.x || d.cur.y ? d.cur : null, d.cur.x || d.cur.y ? `${where}${eul(lab)} 옮겼어요` : `${eul(lab)} 원래 자리로 옮겼어요`)
+    return setNodePos(d.b, d.n.k, d.dev, d.cur, d.kind === 'ndh' ? `${where}${lab} 크기를 바꿨어요` : `${where}${eul(lab)} 옮겼어요`)
+  }
   if (d.kind === 'crumb') {
     if (!d.moved) return select({ k: 'crumb' }, 'pc')
     ui.sel = { k: 'crumb' }; ui.dev = 'pc'
@@ -2140,6 +2305,43 @@ canvas.addEventListener('pointerup', (e) => {
     else render()
   }
 })
+function moveNd(d, dx, dy) {
+  const sec = d.sec, SW = sec.offsetWidth, SH = sec.offsetHeight, T = 6 / Math.max(ui.zoom, 0.3)
+  $$('.nguide,.ndtag', sec).forEach((g) => g.remove())
+  const gl = (cls, pos) => { const g = document.createElement('div'); g.className = 'nguide ' + cls; g.style[cls === 'v' ? 'left' : 'top'] = pos + 'px'; sec.appendChild(g) }
+  const tag = (x, y, t) => { const g = document.createElement('div'); g.className = 'ndtag'; g.style.left = x + 'px'; g.style.top = y - 4 + 'px'; g.textContent = t; sec.appendChild(g) }
+  const others = $$('.nd', sec).filter((o) => o !== d.el).map((o) => ({ x: o.offsetLeft, y: o.offsetTop, w: o.offsetWidth, h: o.offsetHeight }))
+  if (d.kind === 'nd') {
+    const w = d.el.offsetWidth, h = d.el.offsetHeight
+    let x = d.p0.x + dx, y = d.p0.y + dy
+    if (Math.abs(x + w / 2 - SW / 2) < T) { x = SW / 2 - w / 2; gl('v', SW / 2) }
+    for (const o of others) {
+      if (Math.abs(x - o.x) < T) { x = o.x; gl('v', o.x) }
+      else if (Math.abs(x + w / 2 - (o.x + o.w / 2)) < T) { x = o.x + o.w / 2 - w / 2; gl('v', o.x + o.w / 2) }
+      if (Math.abs(y - (o.y + o.h + 16)) < T) { y = o.y + o.h + 16; gl('h', y) }
+      else if (Math.abs(y - o.y) < T) { y = o.y; gl('h', o.y) }
+    }
+    x = Math.max(0, Math.min(x, SW - w)); y = Math.max(0, Math.min(y, SH - h + 160))
+    d.el.style.left = x + 'px'; d.el.style.top = y + 'px'
+    d.cur = { x: Math.round(x), y: Math.round(y) }
+    tag(x, y, `X ${d.cur.x} · Y ${d.cur.y}`)
+  } else if (d.kind === 'ndh') {
+    const w = Math.round(Math.max(40, Math.min(d.p0.w + dx, SW - d.p0.x)))
+    d.el.style.width = w + 'px'
+    d.cur = { w }
+    if (d.n.t === 'img') { const h = Math.round(Math.max(40, Math.min(d.p0.h + dy, SH - d.p0.y))); d.el.style.height = h + 'px'; d.cur.h = h }
+    tag(d.p0.x, d.p0.y, d.n.t === 'img' ? `W ${d.cur.w} · H ${d.cur.h}` : `W ${d.cur.w}`)
+  } else {
+    let ox = d.o0.x + dx, oy = d.o0.y + dy
+    if (Math.abs(ox) < T) ox = 0
+    if (Math.abs(oy) < T) oy = 0
+    if (Math.abs(d.bx + ox + d.bw / 2 - SW / 2) < T) { ox = SW / 2 - d.bw / 2 - d.bx; gl('v', SW / 2) }
+    ox = Math.max(-d.bx, Math.min(ox, SW - d.bw - d.bx)); oy = Math.max(-d.by, Math.min(oy, SH - d.bh - d.by))
+    d.el.style.translate = `${ox}px ${oy}px`
+    d.cur = { x: Math.round(ox), y: Math.round(oy) }
+    tag(d.bx + ox, d.by + oy, !d.cur.x && !d.cur.y ? '원래 자리' : `가로 ${d.cur.x} · 세로 ${d.cur.y}`)
+  }
+}
 function guides(dev, r, p) {
   $$('.guide').forEach((g) => g.remove())
   const layer = $(`.frame[data-dev="${dev}"] .flayer`)
@@ -2176,6 +2378,9 @@ canvas.addEventListener('dblclick', (e) => {
   const b = hit && hit.closest('.blk')
   if (!fEl || !b) return
   if (isPostKey(fEl.dataset.f)) return toast('글은 관리자 게시판에서 고쳐요 · 오른쪽 [이 글 고치기]')
+  const ndn = nodeOf(findBlock(b.dataset.b), fEl.dataset.f)
+  if (ndn && ndn.t === 'line') return
+  if (ndn && ndn.t === 'img') { ui.ltab = 'media'; renderLeft(); return toast('왼쪽 미디어에서 사진을 눌러 바꿔요') }
   if (fEl.dataset.f === 'img' || fEl.dataset.f.endsWith('.img')) { ui.ltab = 'media'; renderLeft(); return toast('왼쪽 미디어에서 사진을 눌러 바꿔요') }
   if (b.classList.contains('locked')) {
     if (fEl.dataset.f !== 'logo') return toast('공통 헤더 · 푸터는 디자인 고정 영역이에요')
@@ -2283,11 +2488,13 @@ $('#left').addEventListener('click', (e) => {
   if (ph) {
     const sb = ui.sel && ui.sel.k === 'block' ? findBlock(ui.sel.id) : null
     if (sb && isMenuKey(ui.sel.f)) { const m = doc.menu[menuOf(ui.sel.f).i]; return change(() => { m.img = ph.dataset.photo }, `${m.name} 사진을 바꿨어요`) }
+    const pn = sb && nodeOf(sb, ui.sel.f)
+    if (pn && pn.t === 'img') return change(() => { pn.img = ph.dataset.photo }, '사진을 바꿨어요')
     if (!sb || !HAS_IMG.includes(sb.t)) return toast('사진이 있는 블록을 먼저 고르세요')
     return change(() => { sb.img = ph.dataset.photo }, '사진을 바꿨어요')
   }
   const ai2 = t.closest('[data-addimg]')
-  if (ai2) { addBlock('image'); const nb = findBlock(ui.sel && ui.sel.id); if (nb && nb.t === 'image') { nb.img = ai2.dataset.addimg; render() } return }
+  if (ai2) return addNode('img', ai2.dataset.addimg)
   const adm = t.closest('[data-admin]')
   if (adm) return toast(`관리자 화면의 ${adm.dataset.admin} 메뉴로 이동해요 (목업)`)
   const pg = t.closest('[data-page]')
@@ -2306,7 +2513,7 @@ $('#left').addEventListener('click', (e) => {
   const fl = t.closest('[data-float]')
   if (fl) return select({ k: 'float', id: fl.dataset.float })
   const ad = t.closest('[data-add]')
-  if (ad) return addBlock(ad.dataset.add)
+  if (ad) return NODE_OF[ad.dataset.add] ? addNode(NODE_OF[ad.dataset.add]) : addBlock(ad.dataset.add)
   const ac = t.closest('[data-addc]')
   if (ac) return addCommon(ac.dataset.addc)
   const af = t.closest('[data-addf]')
@@ -2473,6 +2680,8 @@ $('#right').addEventListener('input', (e) => {
 })
 $('#right').addEventListener('change', (e) => {
   const t = e.target
+  if (t.dataset.np) { preEdit = null; const b = findBlock(ui.sel.id); return setNodePos(b, ui.sel.f, ui.dev, { [t.dataset.np]: Math.max(0, Math.round(+t.value || 0)) }) }
+  if (t.dataset.mvp) { preEdit = null; const b = findBlock(ui.sel.id); const o = { ...mvOf(b, ui.sel.f, ui.dev), [t.dataset.mvp]: Math.round(+t.value || 0) }; return setMv(b, ui.sel.f, ui.dev, o.x || o.y ? o : null) }
   if (t.dataset.fxfont !== undefined) { preEdit = null; return setFx(t.dataset.fxfont, { font: t.value }, `글꼴을 ${FONTS.find(([v]) => v === t.value)[1]}(으)로 바꿨어요`) }
   if (t.dataset.fxsize !== undefined) {
     preEdit = null
@@ -2506,6 +2715,9 @@ $('#right').addEventListener('click', (e) => {
   const act = t.closest('[data-act]')
   if (act) {
     const a = act.dataset.act
+    if (a === 'ndDel') return delNode()
+    if (a === 'ndMoReset') { const b = findBlock(ui.sel.id); return change(() => { delete nodeOf(b, ui.sel.f).mo }, '모바일은 PC 배치를 따라요') }
+    if (a === 'mvReset') return setMv(findBlock(ui.sel.id), ui.sel.f, ui.dev, null, '원래 자리로 옮겼어요')
     if (a === 'up') return moveBlock(-1)
     if (a === 'down') return moveBlock(1)
     if (a === 'dup') return dupBlock()
@@ -2658,7 +2870,16 @@ addEventListener('keydown', (e) => {
   if (e.key === 'Escape') { closePop(); $$('.modal-bg,.preview').forEach((m) => m.remove()); return ui.sel && select(null) }
   const s = ui.sel
   if (!s) return
-  if ((e.key === 'Backspace' || e.key === 'Delete') && s.k === 'block') { e.preventDefault(); return delBlock() }
+  if ((e.key === 'Backspace' || e.key === 'Delete') && s.k === 'block') { e.preventDefault(); return nodeOf(findBlock(s.id), s.f) ? delNode() : delBlock() }
+  if (s.k === 'block' && !e.altKey && e.key.startsWith('Arrow') && canMove(findBlock(s.id), s.f)) {
+    e.preventDefault()
+    const b = findBlock(s.id), n = e.shiftKey ? 10 : 1
+    const dx = e.key === 'ArrowLeft' ? -n : e.key === 'ArrowRight' ? n : 0, dy = e.key === 'ArrowUp' ? -n : e.key === 'ArrowDown' ? n : 0
+    const nd = nodeOf(b, s.f)
+    if (nd) { const p = nodePos(b, nd, ui.dev); return setNodePos(b, s.f, ui.dev, { x: Math.max(0, p.x + dx), y: Math.max(0, p.y + dy) }) }
+    const o = mvOf(b, s.f, ui.dev), v = { x: o.x + dx, y: o.y + dy }
+    return setMv(b, s.f, ui.dev, v.x || v.y ? v : null)
+  }
   if (e.altKey && s.k === 'block' && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) { e.preventDefault(); return moveBlock(e.key === 'ArrowUp' ? -1 : 1) }
   if (s.k === 'float' && e.key.startsWith('Arrow') && !(s.id === 'popup' && ui.dev === 'mo')) {
     e.preventDefault()
