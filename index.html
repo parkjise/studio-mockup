@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <meta name="robots" content="noindex,nofollow">
 <title>디자인 스튜디오 — 올리브 키친</title>
-<meta name="claude:search" content="피그마처럼 생긴 홈페이지 디자인 편집 화면 목업입니다. 왼쪽 세로 메뉴(디자인·요소·레이어·미디어·페이지·AI·관리)와 옆 패널, 가운데 PC·휴대폰 캔버스, 오른쪽 속성 패널로 되어 있고 블록을 쌓아 고치며 퀵메뉴·팝업·버튼은 끌어서 옮깁니다. 레스토랑 예시 사이트로 보여 줍니다.">
+<meta name="claude:search" content="noindex">
 <!--
   T-375 · 디자인 스튜디오 목업 (기획: docs/CMS_Studio_Plan_v1.0.md)
   - 피그마식 3단: 왼쪽 레이어 · 가운데 캔버스(PC · 모바일 프레임) · 오른쪽 디자인 패널, 아래 떠 있는 도구 막대
@@ -723,6 +723,10 @@
   .pop hr { border: 0; border-top: 1px solid #ffffff1f; margin: 4px 0; }
   .pop .ic { width: 16px; text-align: center; }
   .pop .ic.purple { color: #c7a4ff; }
+  .toast.act { pointer-events: auto; display: flex; align-items: center; gap: 12px; }
+  .toast button { background: none; border: 0; color: #7cb8ff; font: inherit; font-weight: 600; cursor: pointer; padding: 0; }
+  .toast button:hover { text-decoration: underline; }
+  .hovpv { position: fixed; top: 108px; left: 50%; transform: translateX(-50%); background: var(--blue); color: #fff; padding: 6px 12px; border-radius: 99px; font-size: 12px; z-index: 120; pointer-events: none; box-shadow: 0 4px 16px #0003; }
   .toast { position: fixed; left: 50%; bottom: 72px; transform: translateX(-50%) translateY(8px); background: #1e1e1e; color: #fff; padding: 8px 14px; border-radius: 8px; z-index: 200; opacity: 0; transition: .2s; pointer-events: none; white-space: nowrap; }
   .toast.show { opacity: 1; transform: translateX(-50%); }
   .modal-bg { position: fixed; inset: 0; background: #0006; z-index: 150; display: grid; place-items: center; }
@@ -1004,12 +1008,13 @@ function paintSave() {
   if (el) el.innerHTML = ui.saving ? '저장 중…' : `저장됨${pendingCount() ? ` · <i>공개 안 한 변경 ${pendingCount()}</i>` : ''}`
 }
 let toastTimer
-function toast(t) {
+function toast(t, undoable) {
   const el = $('#toast')
-  el.textContent = t
+  el.innerHTML = esc(t) + (undoable ? '<button data-toastundo="1">되돌리기</button>' : '')
+  el.classList.toggle('act', !!undoable)
   el.classList.add('show')
   clearTimeout(toastTimer)
-  toastTimer = setTimeout(() => el.classList.remove('show'), 1800)
+  toastTimer = setTimeout(() => el.classList.remove('show', 'act'), undoable ? 5000 : 1800)
 }
 
 /* ───────────────────────── 위치 계산 ───────────────────────── */
@@ -1415,7 +1420,7 @@ function libDo(preview) {
   const before = snapshot()
   const msg = libApply(t, v)
   closeLib()
-  if (!preview) { commit(before, msg); return reveal(ui.sel.id) }
+  if (!preview) { commit(before, msg); toast(msg, true); return reveal(ui.sel.id) }
   render(); reveal(ui.sel.id)
   $$('.pvbar').forEach((x) => x.remove())
   const bar = document.createElement('div')
@@ -1427,7 +1432,7 @@ function libDo(preview) {
     const b = e.target.closest('[data-pv]')
     if (!b) return
     bar.remove()
-    if (b.dataset.pv === 'ok') { commit(before, msg); return reveal(ui.sel.id) }
+    if (b.dataset.pv === 'ok') { commit(before, msg); toast(msg, true); return reveal(ui.sel.id) }
     doc = JSON.parse(before); fixSel(); render()
     if (b.dataset.pv === 'back') renderLib()
     else toast('미리 보기를 취소했어요')
@@ -1440,21 +1445,22 @@ function renderLeft() {
   h += `<div class="lib"${lt ? '' : ' hidden'}><div class="libh"><h2>${LIB_TITLE[lt] || ''}</h2><button class="ib" data-act="closeLib" title="패널 닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="scroll">`
   if (lt === 'design') {
     const dc = ui.dchip || 0
-    const cat = ui.dcat || 'all'
     const sb = ui.sel && ui.sel.k === 'block' ? findBlock(ui.sel.id) : null
+    const cat = ui.dcat || (sb && VARIANTS[sb.t] ? sb.t : 'header')
     h += `<button class="wide pri" data-act="aiStart">${LI.plus}AI 로 페이지 구성 받기</button>`
     h += `<div class="dchips">${['전체', '즐겨찾기', '내 디자인'].map((c, i) => `<button class="${dc === i ? 'on' : ''}" data-dchip="${i}">${c}</button>`).join('')}</div>`
     h += `<input class="search" id="dsearch" placeholder="이름 · 종류 검색" value="${esc(ui.dq || '')}">`
-    h += `<div class="dsel"><select id="dcat" aria-label="분류"><option value="all"${cat === 'all' ? ' selected' : ''}>전체 분류</option>${LIB.map(([g, ts]) => `<optgroup label="${g}">${ts.map((t) => `<option value="${t}"${cat === t ? ' selected' : ''}>${LIB_NAME[t]} (${VARIANTS[t].length})</option>`).join('')}</optgroup>`).join('')}</select></div>`
+    h += `<div class="dsel"><select id="dcat" aria-label="컴포넌트">${LIB.flatMap(([, ts]) => ts).map((t) => `<option value="${t}"${cat === t ? ' selected' : ''}>${LIB_NAME[t]} (${VARIANTS[t].length})</option>`).join('')}</select></div>`
     h += `<button class="wide" data-libopen="1" style="margin:-2px 6px 12px">${EI.grid}크게 보기 (PC · 휴대폰 함께)</button>`
     const repT = sb && VARIANTS[sb.t] ? sb.t : null
-    h += repT && (cat === 'all' || cat === repT) ? `<div class="dtip">선택한 <b>${esc(sb.name)}</b> 블록과 같은 종류를 누르면 <b>교체</b>돼요 · 글 · 사진은 그대로 <button data-act="dsel0">선택 풀기</button></div>` : ''
     const q = (ui.dq || '').trim()
-    let list = ALL_VARIANTS().filter(([t]) => cat === 'all' || t === cat).filter(([t, , n, tag]) => !q || (LIB_NAME[t] + n + tag).includes(q))
+    const across = !!q || dc === 1
+    h += repT && (across || cat === repT) ? `<div class="dtip">선택한 <b>${esc(sb.name)}</b> 블록과 같은 종류를 누르면 <b>교체</b>돼요 · 글 · 사진은 그대로 <button data-act="dsel0">선택 풀기</button></div>` : ''
+    let list = ALL_VARIANTS().filter(([t]) => across || t === cat).filter(([t, , n, tag]) => !q || (LIB_NAME[t] + n + tag).includes(q))
     if (dc === 1) list = list.filter(([t, v]) => ui.fav[t + ':' + v])
     if (dc === 2) list = []
-    h += `<div class="dlist">${list.map(([t, v, n, tag]) => { const k = t + ':' + v; const rp = t === 'header' || t === 'footer' || repT === t; return `<div class="dlc" data-dpick="${k}" data-tipx="${t === 'header' || t === 'footer' ? `눌러서 ${LIB_NAME[t]} 교체 · 모든 페이지에 적용` : rp ? '눌러서 교체 · 글 · 사진은 그대로' : sb ? `눌러서 ‘${esc(sb.name)}’ 아래에 넣어요` : '눌러서 페이지 끝에 넣어요'}">${thumbHTML(t, v, 'pc')}<div class="ln"><span><b>${n}</b><small>${LIB_NAME[t]} · ${tag}${rp ? ' · <em>교체</em>' : ''}</small></span><button class="star" data-dfav="${k}" title="즐겨찾기">${ui.fav[k] ? '★' : '☆'}</button></div></div>` }).join('')}</div>`
-    if (!list.length) h += `<div class="note" style="margin:0 6px">${dc === 2 ? '고친 블록을 오른쪽 <b>내 디자인 저장</b>으로 모아 두는 곳이에요. 2단계(2027-03)에서 열려요.' : dc === 1 ? '☆ 를 눌러 즐겨찾기에 넣어 보세요.' : '맞는 디자인이 없어요. 분류를 바꿔 보세요.'}</div>`
+    h += `<div class="dlist">${list.map(([t, v, n, tag]) => { const k = t + ':' + v; const rp = t === 'header' || t === 'footer' || repT === t; return `<div class="dlc" data-dpick="${k}"${rp ? ' data-rp="1"' : ''} data-tipx="${t === 'header' || t === 'footer' ? `올리면 미리 보기 · 눌러서 ${LIB_NAME[t]} 교체 · 모든 페이지에 적용` : rp ? '올리면 미리 보기 · 눌러서 교체 · 글 · 사진은 그대로' : sb ? `눌러서 ‘${esc(sb.name)}’ 아래에 넣어요` : '눌러서 페이지 끝에 넣어요'}">${thumbHTML(t, v, 'pc')}<div class="ln"><span><b>${n}</b><small>${LIB_NAME[t]} · ${tag}${rp ? ' · <em>교체</em>' : ''}</small></span><button class="star" data-dfav="${k}" title="즐겨찾기">${ui.fav[k] ? '★' : '☆'}</button></div></div>` }).join('')}</div>`
+    if (!list.length) h += `<div class="note" style="margin:0 6px">${dc === 2 ? '고친 블록을 오른쪽 <b>내 디자인 저장</b>으로 모아 두는 곳이에요. 2단계(2027-03)에서 열려요.' : dc === 1 ? '☆ 를 눌러 즐겨찾기에 넣어 보세요.' : '맞는 디자인이 없어요. 검색어를 바꿔 보세요.'}</div>`
   } else if (lt === 'elem') {
     const EL = [['hero', EI.heading, '큰 제목'], ['text', EI.text, '글'], ['btns', EI.cursor, '버튼'], ['image', EI.image, '이미지'], ['divider', EI.sep, '구분선']]
     h += `<div class="h3x"><span>기본 요소</span><small>위아래로 쌓여요</small></div><div class="egrid">${EL.map(([t, ic, n]) => `<button data-add="${t}">${ic}${n}</button>`).join('')}</div>`
@@ -2221,7 +2227,9 @@ $('#left').addEventListener('click', (e) => {
   if (df) { e.stopPropagation(); ui.fav[df.dataset.dfav] = !ui.fav[df.dataset.dfav]; toast(ui.fav[df.dataset.dfav] ? '즐겨찾기에 넣었어요' : '즐겨찾기에서 뺐어요'); return renderLeft() }
   const dp = t.closest('[data-dpick]')
   if (dp) {
+    hovEnd()
     const [pt] = dp.dataset.dpick.split(':')
+    if (pt === 'header' || pt === 'footer') return confirmHF(dp.dataset.dpick)
     libState({ cat: pt }); ui.lib.pick = dp.dataset.dpick; return libDo(false)
   }
   if (t.closest('[data-act="dsel0"]')) return select(null)
@@ -2349,6 +2357,53 @@ $('#left').addEventListener('mouseover', (e) => {
   $$('.blk.hov').forEach((x) => x.classList.remove('hov'))
   if (id) $$(`.blk[data-b="${id}"]`).forEach((x) => x.classList.add('hov'))
 })
+
+/* 교체 미리 보기: 교체될 카드에 마우스를 올리면 캔버스만 잠깐 바꿔 보여 준다 (누를 때만 진짜 바뀜) */
+let hov = null
+function hovStart(k) {
+  if (hov && hov.k === k) return
+  hovEnd()
+  const [t, v] = k.split(':')
+  const sel = ui.sel, rview = ui.rview, lib = ui.lib
+  hov = { k, before: snapshot(), sel, rview, lib }
+  libState({ cat: t })
+  if (!(t === 'header' || t === 'footer') && !libIsReplace(t)) { ui.lib = lib; hov = null; return }
+  libApply(t, v)
+  renderCanvas(); reveal(ui.sel.id)
+  const d = VARIANTS[t].find((x) => x[0] === v)
+  const pill = document.createElement('div')
+  pill.className = 'hovpv'
+  pill.textContent = `미리 보기 · ${LIB_NAME[t]} · ${d[1]} — 누르면 바뀌어요`
+  document.body.appendChild(pill)
+}
+function hovEnd() {
+  $$('.hovpv').forEach((x) => x.remove())
+  if (!hov) return
+  doc = JSON.parse(hov.before); ui.sel = hov.sel; ui.rview = hov.rview; ui.lib = hov.lib
+  hov = null
+  renderCanvas()
+}
+$('#left').addEventListener('mouseover', (e) => {
+  const c = e.target.closest('.dlc[data-rp]')
+  if (c) hovStart(c.dataset.dpick)
+  else if (hov) hovEnd()
+})
+$('#left').addEventListener('mouseleave', () => { if (hov) hovEnd() })
+function confirmHF(k) {
+  const [t, v] = k.split(':')
+  const d = VARIANTS[t].find((x) => x[0] === v)
+  const el = document.createElement('div')
+  el.className = 'modal-bg'
+  el.innerHTML = `<div class="modal"><h3>${LIB_NAME[t]}를 ‘${d[1]}’로 바꿀까요?</h3><p style="margin-bottom:4px">${LIB_NAME[t]}는 사이트에 하나라서 <b>모든 페이지의 ${LIB_NAME[t]}</b>가 함께 바뀌어요. 메뉴 · 연락처 내용은 그대로예요.</p><div class="ft"><button class="btn" data-m="x">취소</button><button class="btn pri" data-m="ok">바꾸기</button></div></div>`
+  el.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-m]')
+    if (e.target === el || (b && b.dataset.m === 'x')) return el.remove()
+    if (b && b.dataset.m === 'ok') { el.remove(); libState({ cat: t }); ui.lib.pick = k; libDo(false) }
+  })
+  document.body.appendChild(el)
+  $('[data-m="ok"]', el).focus()
+}
+$('#toast').addEventListener('click', (e) => { if (e.target.closest('[data-toastundo]')) { $('#toast').classList.remove('show', 'act'); undo() } })
 
 /* 오른쪽 패널 이벤트 */
 let preEdit = null
