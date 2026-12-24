@@ -308,6 +308,17 @@
   .panel.right .seg.ico.fx { flex: none; width: 76px; }
   .panel.right .tcap { display: flex; justify-content: space-between; padding: 6px 16px 0; color: #858a97; }
   .panel.right .tcap span { flex: 1; text-align: center; }
+  .panel.right .tfont { display: flex; gap: 8px; padding: 8px 16px 0; }
+  .panel.right .tfont .ff { flex: 1; position: relative; }
+  .panel.right .tfont .ff select { appearance: none; -webkit-appearance: none; }
+  .panel.right .tfont .fs { width: 92px; flex: none; }
+  .panel.right .tfont .fs input { width: 100%; }
+  .panel.right .tcol { margin-top: 4px; }
+  .panel.right .cpick { flex: 1; gap: 8px; }
+  .panel.right .cpick input[type=color] { width: 22px; height: 22px; padding: 0; border: 0; border-radius: 50%; background: none; flex: none; cursor: pointer; }
+  .panel.right .cpick input[type=color]::-webkit-color-swatch-wrapper { padding: 0; }
+  .panel.right .cpick input[type=color]::-webkit-color-swatch { border: 1px solid #0000002a; border-radius: 50%; }
+  .panel.right .tcap .lnk { margin-left: 4px; }
   .panel.right .fxtabs { display: flex; gap: 4px; flex: 1; overflow: hidden; }
   .panel.right .fxtabs button { height: 28px; border: 0; border-radius: 7px; background: none; color: #616673; padding: 0 7px; white-space: nowrap; font-weight: 550; }
   .panel.right .fxtabs button.on { background: #e8f3ff; color: #0b72d9; }
@@ -481,6 +492,13 @@
   .t-notice ul { list-style: none; margin: 0; padding: 0; text-align: left; border-top: 1px solid #2f3b2a33; }
   .t-notice li { display: flex; gap: 32px; padding: 20px 4px; border-bottom: 1px solid #2f3b2a22; }
   .t-notice li time { color: #a37a3f; font-variant-numeric: tabular-nums; width: 96px; flex: none; }
+  .ff-sans { font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif !important; }
+  .ff-serif { font-family: 'Nanum Myeongjo', 'AppleMyungjo', Georgia, serif !important; }
+  .ff-display { font-family: Georgia, 'Times New Roman', serif !important; }
+  .ff-mono { font-family: ui-monospace, Menlo, monospace !important; }
+  .fx-c { color: var(--fc) !important; }
+  .frame[data-dev="pc"] .fs-pc { font-size: var(--fs-pc) !important; line-height: 1.2; }
+  .frame[data-dev="mo"] .fs-mo { font-size: var(--fs-mo) !important; line-height: 1.2; }
   .fx-b { font-weight: 700 !important; } .fx-nb { font-weight: 400 !important; } .fx-i { font-style: italic !important; } .fx-ni { font-style: normal !important; }
   .t-notice ul.lk-card { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; border: 0; }
   .t-notice .lk-card li { flex-direction: column; gap: 8px; padding: 0 0 8px; border: 0; }
@@ -834,9 +852,11 @@ Object.assign(RI, {
 const TEXT_KEYS = (b) => Object.keys(fieldsOf(b)).filter((k) => !k.startsWith('btn'))
 function fxState(b, k) {
   const el = document.querySelector(`.frame [data-b="${b.id}"] [data-f="${k}"]`)
-  if (!el) return { b: false, i: false }
+  if (!el) return { b: false, i: false, size: 16, color: '#000000' }
   const cs = getComputedStyle(el)
-  return { b: parseInt(cs.fontWeight, 10) >= 600, i: cs.fontStyle === 'italic' }
+  const elD = document.querySelector(`.frame[data-dev="${ui.dev}"] [data-b="${b.id}"] [data-f="${k}"]`) || el
+  const rgb = (getComputedStyle(elD).color.match(/\d+/g) || [0, 0, 0]).slice(0, 3).map((n) => (+n).toString(16).padStart(2, '0')).join('')
+  return { b: parseInt(cs.fontWeight, 10) >= 600, i: cs.fontStyle === 'italic', size: Math.round(parseFloat(getComputedStyle(elD).fontSize)), color: '#' + rgb }
 }
 const FIELD_ICON = (k) => (k === 'img' ? EI.image : k.startsWith('btn') ? LI.btn : k === 'title' ? LI.H : LI.T)
 const ICON = { hero: '▣', intro: '◫', cards: '▦', notice: '☰', text: '¶', list: '≣', map: '⌖', sub: '▭', cta: '◇', header: '#', footer: '#', btns: '⬭', divider: '—', image: '▨', greeting: '❝', history: '⋮', gallery: '▦', review: '★', form: '✉' }
@@ -1076,8 +1096,9 @@ function clampRect(r, FW, FH) {
 function F(b, key, tag = 'span', cls = '') {
   const v = fieldsOf(b)[key]
   const fx = (styleOf(b).fx || {})[key] || {}
-  const c = [cls, fx.b === true ? 'fx-b' : fx.b === false ? 'fx-nb' : '', fx.i === true ? 'fx-i' : fx.i === false ? 'fx-ni' : ''].filter(Boolean).join(' ')
-  return `<${tag} data-f="${key}" class="${c}">${esc(v)}</${tag}>`
+  const c = [cls, fx.b === true ? 'fx-b' : fx.b === false ? 'fx-nb' : '', fx.i === true ? 'fx-i' : fx.i === false ? 'fx-ni' : '', fx.font ? 'ff-' + fx.font : '', fx.c ? 'fx-c' : '', fx.pc ? 'fs-pc' : '', fx.mo || fx.pc ? 'fs-mo' : ''].filter(Boolean).join(' ')
+  const sty = [fx.c ? `--fc:${fx.c}` : '', fx.pc ? `--fs-pc:${fx.pc}px` : '', fx.mo || fx.pc ? `--fs-mo:${fx.mo || Math.round(fx.pc * (fx.r || 0.72))}px` : ''].filter(Boolean).join(';')
+  return `<${tag} data-f="${key}" class="${c}"${sty ? ` style="${sty}"` : ''}>${esc(v)}</${tag}>`
 }
 function crumbHTML(dev) {
   const slot = doc.crumb[dev]
@@ -1614,6 +1635,12 @@ function designFoot(b) {
     <div class="row"><button class="btn soft" style="flex:1" data-act="libReplace">디자인 교체</button><button class="ib" data-act="up" title="위로">${RI.up}</button><button class="ib" data-act="down" title="아래로">${RI.down}</button><button class="ib" data-act="del" title="삭제">${RI.del}</button></div>
     <button class="btn full" data-act="saveMine">내 디자인 저장</button></div>`
 }
+const FONTS = [['', '디자인 기본'], ['sans', '고딕'], ['serif', '명조'], ['display', '세리프 (영문)'], ['mono', '고정폭']]
+const TCOLORS = ['', '#ffffff', '#1f261c', '#2f3b2a', '#6b5a43', '#c08a4a', '#b5473a']
+function setFx(k, patch, msg) {
+  const b = findBlock(ui.sel.id)
+  change(() => { const o = styleOf(b); o.fx = o.fx || {}; const n = { ...(o.fx[k] || {}), ...patch }; Object.keys(n).forEach((x) => (n[x] === '' || n[x] == null) && delete n[x]); o.fx[k] = n }, msg)
+}
 function toggleFx(k, which) {
   const b = findBlock(ui.sel.id)
   const cur = fxState(b, k)[which]
@@ -1645,7 +1672,11 @@ function blockPanel(b) {
       h += `<div class="sec"><div class="sech">텍스트<span class="sp"></span><small>${LABEL[tk] || tk}</small></div>
       <div class="tools2"><div class="seg ico fx">${[['b', '두껍게 ⌘B', RI.bold, fs.b], ['i', '기울임 ⌘I', RI.italic, fs.i]].map(([v, n, ic, on]) => `<button class="${on ? 'on' : ''}" data-fx="${v}" data-fk="${tk}" title="${n}" aria-label="${n}">${ic}</button>`).join('')}</div>
       <div class="fxtabs">${tks.map((k) => `<button class="${k === tk ? 'on' : ''}" data-fsel="${k}">${LABEL[k] || k}</button>`).join('')}</div></div>
-      <div class="note">캔버스에서 글을 눌러도 그 글이 골라져요. 글꼴 · 크기 · 색은 디자인에 맞춰 고정이에요.</div></div>`
+      ${(() => { const fx = (styleOf(b).fx || {})[tk] || {}; const dv = ui.dev; const own = fx[dv]; const autoMo = dv === 'mo' && !fx.mo && fx.pc; return `<div class="tfont"><div class="field ff"><select data-fxfont="${tk}" aria-label="글꼴">${FONTS.map(([v, n]) => `<option value="${v}"${(fx.font || '') === v ? ' selected' : ''}>${n}</option>`).join('')}</select><span>▾</span></div><div class="field fs" title="${dv === 'pc' ? 'PC' : '모바일'} 글자 크기"><input type="number" min="8" max="160" data-fxsize="${tk}" value="${own || ''}" placeholder="${fs.size}"><span>px</span></div></div>
+      <div class="tcap"><span>글꼴 · ${FONTS.find(([v]) => v === (fx.font || ''))[1]}</span><span>크기 · ${dv === 'pc' ? 'PC' : '모바일'} ${own ? own + 'px' : autoMo ? `${fs.size}px · 자동` : `${fs.size}px · 기본`}${own ? ` <span class="lnk" data-fxsize0="${tk}" title="디자인 기본 크기로">↺</span>` : ''}</span></div>
+      <div class="row tcol"><label>글자색</label><div class="field cpick"><input type="color" data-fxcolor="${tk}" value="${fx.c || fs.color}" aria-label="글자색 직접 고르기"><span>${(fx.c || fs.color).toUpperCase()}</span></div></div>
+      <div class="swatches">${TCOLORS.map((c) => `<button class="sw${(fx.c || '') === c ? ' on' : ''}" data-fxc="${c}" data-fk="${tk}" title="${c || '디자인 기본'}" style="background:${c || 'linear-gradient(135deg,#fff 45%,#f24822 45% 55%,#fff 55%)'}"></button>`).join('')}</div>` })()}
+      <div class="note">캔버스에서 글을 눌러도 그 글이 골라져요. 크기는 지금 보는 화면(${ui.dev === 'pc' ? 'PC' : '모바일'})에만 적용되고, 모바일을 따로 안 정하면 PC 크기에 맞춰 줄어요.</div></div>`
     }
     h += `<div class="sec"><div class="sech">배치</div>
       <div class="tools2"><div class="seg ico">${[['left', '왼쪽 정렬', RI.al], ['center', '가운데 정렬', RI.ac], ['right', '오른쪽 정렬', RI.ar]].map(([v, n, ic]) => `<button class="${st.align === v ? 'on' : ''}" data-st="align" data-v="${v}" title="${n}" aria-label="${n}">${ic}</button>`).join('')}</div>
@@ -2437,6 +2468,15 @@ $('#right').addEventListener('input', (e) => {
 })
 $('#right').addEventListener('change', (e) => {
   const t = e.target
+  if (t.dataset.fxfont !== undefined) { preEdit = null; return setFx(t.dataset.fxfont, { font: t.value }, `글꼴을 ${FONTS.find(([v]) => v === t.value)[1]}(으)로 바꿨어요`) }
+  if (t.dataset.fxsize !== undefined) {
+    preEdit = null
+    const k = t.dataset.fxsize, n = Math.min(160, Math.max(8, Math.round(+t.value || 0)))
+    const b = findBlock(ui.sel.id), fx = (styleOf(b).fx || {})[k] || {}
+    const patch = { [ui.dev]: t.value === '' ? '' : n }
+    if (ui.dev === 'pc' && !fx.r) { const sz = (d) => { const el = $(`.frame[data-dev="${d}"] [data-b="${b.id}"] [data-f="${k}"]`); return el ? parseFloat(getComputedStyle(el).fontSize) : 0 }; const a = sz('pc'), m = sz('mo'); if (a && m) patch.r = +(m / a).toFixed(3) }
+    return setFx(k, patch, t.value === '' ? '글자 크기를 기본으로 되돌렸어요' : `${ui.dev === 'pc' ? 'PC' : '모바일'} 글자 크기 ${n}px`) }
+  if (t.dataset.fxcolor !== undefined) { preEdit = null; return setFx(t.dataset.fxcolor, { c: t.value }, `글자색을 ${t.value} 로 바꿨어요`) }
   if (t.dataset.bf || t.dataset.mf || t.dataset.pg || t.dataset.site) { if (preEdit && preEdit !== snapshot()) commit(preEdit); preEdit = null; return }
   if (t.dataset.ps) {
     const k = ui.sel.id, dev = ui.dev
@@ -2489,6 +2529,10 @@ $('#right').addEventListener('click', (e) => {
   if (rt) { ui.rtab = rt.dataset.rtab; return renderRight() }
   const z = t.closest('[data-z]')
   if (z) { fit(); return }
+  const fxc = t.closest('[data-fxc]')
+  if (fxc) return setFx(fxc.dataset.fk, { c: fxc.dataset.fxc }, fxc.dataset.fxc ? `글자색을 ${fxc.dataset.fxc} 로 바꿨어요` : '글자색을 디자인 기본으로 되돌렸어요')
+  const fz0 = t.closest('[data-fxsize0]')
+  if (fz0) return setFx(fz0.dataset.fxsize0, { [ui.dev]: '' }, '글자 크기를 기본으로 되돌렸어요')
   const fxb = t.closest('[data-fx]')
   if (fxb) return toggleFx(fxb.dataset.fk, fxb.dataset.fx)
   const fsb = t.closest('[data-fsel]')
