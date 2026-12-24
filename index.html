@@ -1514,7 +1514,8 @@ function layerRow({ id, icon, name, locked, purple, hidden, drag, block }) {
 function renderRight() {
   const pageView = !ui.sel || ui.rview === 'page'
   const selName = ui.sel ? (ui.sel.k === 'block' ? (ui.sel.id === '_header' ? '공통 헤더' : ui.sel.id === '_footer' ? '공통 푸터' : (findBlock(ui.sel.id) || {}).name || '') : ui.sel.k === 'float' ? doc.floats[ui.sel.id].name : '브레드크럼') : ''
-  let h = `  <div class="rtabs"><button class="tab${pageView ? '' : ' on'}${ui.sel ? '' : ' dis'}" data-rview="design" data-tipx="${ui.sel ? esc(selName) + ' 디자인' : '캔버스에서 고르면 열려요'}">${RI.eq}디자인</button><button class="tab${pageView ? ' on' : ''}" data-rview="page" data-tipx="${esc(curPage().name)} 페이지 설정">${RI.page}페이지</button><span class="sp"></span><button class="zoomtxt" data-z="fit" id="zoomTxt">${Math.round(ui.zoom * 100)}%</button></div><div class="scroll">`
+  const last = !ui.sel && lastSelOk()
+  let h = `  <div class="rtabs"><button class="tab${pageView ? ' on' : ''}" data-rview="page" data-tipx="${esc(curPage().name)} 페이지 설정">${RI.page}페이지</button><button class="tab${pageView ? '' : ' on'}${ui.sel || last ? '' : ' dis'}" data-rview="design" data-tipx="${ui.sel ? esc(selName) + ' 디자인' : last ? '마지막에 고른 것 다시 고르기' : '캔버스에서 고르면 열려요'}">${RI.eq}디자인</button><span class="sp"></span><button class="zoomtxt" data-z="fit" id="zoomTxt">${Math.round(ui.zoom * 100)}%</button></div><div class="scroll">`
   h += pageView ? (ui.sel ? `<div class="note blue" style="margin:10px 16px 0">고르던 <b>${esc(selName)}</b>은 그대로예요. 위 <b>디자인</b>을 누르면 돌아가요.</div>` : '') + pagePanel() : designPanel()
   h += `</div>`
   $('#right').innerHTML = h
@@ -1788,9 +1789,16 @@ function render() {
 }
 
 /* ───────────────────────── 동작 ───────────────────────── */
+function lastSelOk() {
+  const l = ui.lastSel
+  if (!l || l.page !== ui.page) return false
+  if (l.sel.k === 'block') return l.sel.id === '_header' || l.sel.id === '_footer' || !!findBlock(l.sel.id)
+  return true
+}
 function select(sel, dev) {
   if (JSON.stringify(sel) === JSON.stringify(ui.sel) && (!dev || dev === ui.dev)) { if (sel && ui.rview === 'page') { ui.rview = 'design'; renderRight() } return }
   ui.rview = 'design'
+  if (ui.sel) ui.lastSel = { sel: ui.sel, dev: ui.dev, page: ui.page }
   ui.sel = sel
   if (dev) ui.dev = dev
   if (sel && sel.k === 'block') ui.fold[sel.id] = false
@@ -2243,7 +2251,7 @@ $('#left').addEventListener('input', onSearch)
 $('#right').addEventListener('click', (e) => {
   const rv = e.target.closest('[data-rview]')
   if (!rv) return
-  if (rv.dataset.rview === 'design' && !ui.sel) return toast('캔버스에서 바꿀 것을 누르면 디자인이 열려요')
+  if (rv.dataset.rview === 'design' && !ui.sel) { if (lastSelOk()) return select(ui.lastSel.sel, ui.lastSel.dev); return toast('캔버스에서 바꿀 것을 누르면 디자인이 열려요') }
   ui.rview = rv.dataset.rview
   renderRight()
 }, true)
