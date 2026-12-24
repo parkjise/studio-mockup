@@ -419,6 +419,23 @@
   .t-map dl { margin: 0; } .t-map dt { font-weight: 600; margin-top: 16px; color: #2f3b2a; } .t-map dd { margin: 2px 0 0; color: #4d4a40; }
 
   /* 모바일 프레임 */
+  .t-btns .row2 { display: flex; gap: 12px; flex-wrap: wrap; }
+  .t-btns.a-center .row2 { justify-content: center; } .t-btns.a-right .row2 { justify-content: flex-end; }
+  .t-btns .bb { display: inline-block; padding: 14px 32px; border-radius: 99px; background: #2f3b2a; color: #f7f1e6; font-weight: 600; font-size: 15px; border: 1.5px solid #2f3b2a; }
+  .t-btns .bb.line { background: none; color: #2f3b2a; }
+  .t-divider hr { border: 0; border-top: 1px solid #2f3b2a40; margin: 0; }
+  .t-divider hr.thick { border-top: 3px solid #c08a4a; }
+  .t-divider hr.short { width: 120px; display: inline-block; vertical-align: middle; }
+  .t-image figure { margin: 0; }
+  .t-image .im { display: block; width: 100%; height: 520px; background: center/cover; }
+  .t-image figure.w-mid { max-width: 760px; display: inline-block; width: 100%; }
+  .t-image.a-center figure.w-mid { margin: 0 auto; }
+  .t-image figure.r-yes .im { border-radius: 24px; }
+  .t-image figcaption { margin-top: 12px; color: #6b675c; font-size: 14px; }
+  .t-image figure.w-full figcaption { padding: 0 96px; }
+  [data-dev='mo'] .t-btns .row2 { flex-direction: column; align-items: stretch; text-align: center; }
+  [data-dev='mo'] .t-image .im { height: 260px; }
+  [data-dev='mo'] .t-image figure.w-full figcaption { padding: 0 24px; }
   [data-dev='mo'] .t-header { padding: 16px 20px; }
   [data-dev='mo'] .t-header nav, [data-dev='mo'] .t-header .rv { display: none; }
   [data-dev='mo'] .t-header .bg { display: block; }
@@ -514,7 +531,7 @@ const H = { pc: 800, mo: 780 }
 const GAP = 120
 const SNAP = 24 // 가장자리 이만큼 안쪽이면 붙는다
 const EDGE = 16 // 붙었을 때 가장자리와의 거리
-const LABEL = { eyebrow: '작은 제목', title: '제목', text: '설명', btn: '버튼 글자', sign: '서명' }
+const LABEL = { eyebrow: '작은 제목', title: '제목', text: '설명', btn: '버튼 글자', btn2: '두 번째 버튼', sign: '서명', cap: '사진 설명' }
 const SLOT = ['', '왼쪽 위', '가운데 위', '오른쪽 위', '왼쪽 아래', '가운데 아래', '오른쪽 아래', '이미지 아래', '숨기기']
 const BLOCKED_SLOT = { 5: '가운데 아래 장식선과 겹쳐요' }
 const LI = {
@@ -530,9 +547,9 @@ const LI = {
   T: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5h14M12 5v15"/></svg>',
   btn: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3l12 7-5.2 1.4L10 17z"/><path d="M14 15l4 5" stroke="currentColor" stroke-width="2"/></svg>',
 }
-const FIELD_ICON = (k) => (k === 'btn' ? LI.btn : k === 'title' ? LI.H : LI.T)
-const ICON = { hero: '▣', intro: '◫', cards: '▦', notice: '☰', text: '¶', list: '≣', map: '⌖', sub: '▭', cta: '◇', header: '#', footer: '#' }
-const TYPE_NAME = { hero: '메인 비주얼', intro: '소개', cards: '메뉴 카드', notice: '소식 목록', text: '글', list: '메뉴판', map: '지도 · 오시는 길', sub: '서브 상단 이미지', cta: '예약 안내 띠' }
+const FIELD_ICON = (k) => (k.startsWith('btn') ? LI.btn : k === 'title' ? LI.H : LI.T)
+const ICON = { hero: '▣', intro: '◫', cards: '▦', notice: '☰', text: '¶', list: '≣', map: '⌖', sub: '▭', cta: '◇', header: '#', footer: '#', btns: '⬭', divider: '—', image: '▨' }
+const TYPE_NAME = { hero: '메인 비주얼', intro: '소개', cards: '메뉴 카드', notice: '소식 목록', text: '글', list: '메뉴판', map: '지도 · 오시는 길', sub: '서브 상단 이미지', cta: '예약 안내 띠', btns: '버튼', divider: '구분선', image: '이미지' }
 
 const uid = () => 'b' + Math.random().toString(36).slice(2, 8)
 const sub = (img, title, text) => ({ id: uid(), t: 'sub', name: '서브 상단 이미지', img, f: { title, text } })
@@ -545,6 +562,9 @@ const NEW = {
   notice: () => ({ t: 'notice', align: 'left', pad: 'm', link: '공지사항', f: { title: 'News' } }),
   text: () => ({ t: 'text', align: 'left', pad: 'm', f: { title: '제목', text: '내용을 적어 주세요.' } }),
   map: () => ({ t: 'map', align: 'left', pad: 'm', f: { title: 'Visit us' } }),
+  btns: () => ({ t: 'btns', align: 'center', pad: 's', look: 'fill', link: 'page', f: { btn: '예약하기', btn2: '메뉴 보기' } }),
+  divider: () => ({ t: 'divider', align: 'center', pad: 's', line: 'thin', len: 'short', f: {} }),
+  image: () => ({ t: 'image', align: 'center', pad: 'm', img: 'candlelit-table', width: 'full', round: 'no', f: { cap: '오늘 저녁, 촛불 아래에서' } }),
 }
 
 let doc = {
@@ -746,6 +766,15 @@ function blockInner(b, dev) {
     }
     case 'map':
       return [`t-map inner ${ac}`, `<div class="wrap"><div class="mp"></div><div>${F(b, 'title', 'h2')}<dl><dt>주소</dt><dd>${esc(doc.site.addr)}</dd><dt>대중교통</dt><dd>성수역 3번 출구에서 걸어서 5분</dd><dt>영업시간</dt><dd>매일 11:30 – 22:00 · 월요일 휴무</dd><dt>전화</dt><dd>${esc(doc.site.phone)}</dd></dl></div></div>`, bg]
+    case 'btns': {
+      const f = fieldsOf(b)
+      const one = (k, second) => (f[k] ? `<span data-f="${k}" class="bb${b.look === 'line' || second ? ' line' : ''}">${esc(f[k])}</span>` : '')
+      return [`t-btns inner ${ac}`, `<div class="row2">${one('btn')}${one('btn2', true)}</div>`, bg]
+    }
+    case 'divider':
+      return [`t-divider inner ${ac}`, `<hr class="${b.line} ${b.len}">`, bg]
+    case 'image':
+      return [`t-image ${b.width === 'full' ? '' : 'inner '}${ac}`, `<figure class="w-${b.width} r-${b.round}"><div class="im" style="background-image:url(${IMG}${b.img}.webp)"></div>${fieldsOf(b).cap ? F(b, 'cap', 'figcaption') : ''}</figure>`, bg]
     case 'sub': {
       const slot = doc.crumb[dev]
       const marks = dev === 'pc' ? [1, 2, 3, 4, 5, 6, 7].map((n) => `<div class="mk m${n}${BLOCKED_SLOT[n] ? ' dis' : ''}" data-mk="${n}">${n} ${SLOT[n]}</div>`).join('') : ''
@@ -894,7 +923,7 @@ function renderLeft() {
     else if (!list.length) h += `<div class="note" style="margin:0 6px">맞는 디자인이 없어요.</div>`
   } else if (lt === 'elem') {
     h += `<div class="h3">기본 블록<small>위아래로 쌓여요</small></div><div class="egrid">`
-    const EL = [['text', LI.T, '글'], ['hero', LI.H, '큰 제목'], ['notice', '<span class="ic2">☰</span>', '소식 목록'], ['map', '<span class="ic2">⌖</span>', '지도'], ['cards', '<span class="ic2">▦</span>', '카드'], ['intro', '<span class="ic2">◫</span>', '사진 + 글']]
+    const EL = [['text', LI.T, '글'], ['hero', LI.H, '큰 제목'], ['notice', '<span class="ic2">☰</span>', '소식 목록'], ['map', '<span class="ic2">⌖</span>', '지도'], ['cards', '<span class="ic2">▦</span>', '카드'], ['intro', '<span class="ic2">◫</span>', '사진 + 글'], ['btns', LI.btn, '버튼'], ['divider', '<span class="ic2">—</span>', '구분선'], ['image', '<span class="ic2">▨</span>', '이미지']]
     h += EL.map(([t, ic, n]) => `<button data-add="${t}">${ic}${n}</button>`).join('') + `</div>`
     h += `<div class="h3">떠 있는 요소<small>끌어서 옮겨요</small></div><div class="egrid">`
     for (const [k, f] of Object.entries(doc.floats)) h += `<button class="${f.on ? '' : 'off'}" data-addf="${k}"><span class="ic2">${f.icon}</span>${esc(f.name.split(' · ')[0])}</button>`
@@ -922,7 +951,7 @@ function renderLeft() {
   } else if (lt === 'media') {
     const sb = ui.sel && ui.sel.k === 'block' ? findBlock(ui.sel.id) : null
     h += `<button class="wide" data-act="upload"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>사진 가져오기</button>`
-    h += `<div class="note" style="margin:0 6px 4px">${sb && sb.t === 'sub' ? '사진을 누르면 선택한 블록 사진이 바뀌어요.' : '사진이 있는 블록(서브 상단 이미지)을 고른 뒤 사진을 누르세요.'}</div>`
+    h += `<div class="note" style="margin:0 6px 4px">${sb && (sb.t === 'sub' || sb.t === 'image') ? '사진을 누르면 선택한 블록 사진이 바뀌어요.' : '사진이 있는 블록(이미지 · 서브 상단 이미지)을 고른 뒤 사진을 누르세요.'}</div>`
     h += `<div class="h3">올리바 라이브러리</div><div class="mgrid">${PHOTOS.map((im) => `<button class="${sb && sb.img === im ? 'on' : ''}" data-photo="${im}" title="${im}" style="background-image:url(${IMG}${im}.webp)"></button>`).join('')}</div>`
   } else if (lt === 'pages') {
     // 페이지
@@ -1003,18 +1032,32 @@ function blockPanel(b) {
   let h = `<div class="target"><span class="ic${isC ? ' purple' : ''}">${ICON[b.t]}</span><span class="nm">${esc(isC ? doc.common[b.common].name : b.name)}</span>
     <button class="ib" data-act="up" title="위로 ⌥↑">↑</button><button class="ib" data-act="down" title="아래로 ⌥↓">↓</button><button class="ib" data-act="dup" title="복제 ⌘D">⧉</button><button class="ib" data-act="del" title="삭제 ⌫">🗑</button></div>`
   if (isC) h += `<div class="note purple">◇ <b>공통 블록</b> · 고치면 ${pages.map((p) => p.name).join(' · ')} ${pages.length}개 페이지가 함께 바뀌어요. <span class="lnk" data-act="detach">이 페이지만 따로 쓰기</span></div>`
-  h += `<div class="sec"><div class="sech">내용<span class="sp"></span><small>캔버스에서 두 번 눌러도 고쳐요</small></div>`
+  h += `<div class="sec"><div class="sech">내용<span class="sp"></span><small>${Object.keys(f).length ? '캔버스에서 두 번 눌러도 고쳐요' : ''}</small></div>`
+  if (!Object.keys(f).length) h += `<div class="note">구분선은 글이 없어요. 아래에서 모양만 골라요.</div>`
   for (const k of Object.keys(f)) {
     const long = k === 'text'
     h += long ? `<div class="row" style="min-height:24px"><label>${LABEL[k] || k}</label></div><textarea class="ta" data-bf="${k}">${esc(f[k])}</textarea>` : `<div class="row"><label>${LABEL[k] || k}</label><div class="field" style="flex:1"><input data-bf="${k}" value="${esc(f[k])}"></div></div>`
   }
-  if (b.t === 'sub') h += `<div class="row"><label>사진</label><div class="field" style="flex:1"><span>🖼</span><input value="${b.img}.webp" readonly></div><button class="ib" data-act="swapImg" title="사진 바꾸기">↻</button></div>`
+  if (b.t === 'sub' || b.t === 'image') h += `<div class="row"><label>사진</label><div class="field" style="flex:1"><span>🖼</span><input value="${b.img}.webp" readonly></div><button class="ib" data-act="swapImg" title="사진 바꾸기">↻</button></div>`
   h += `</div>`
   if (b.t !== 'sub') {
     h += `<div class="sec"><div class="sech">배치</div>
       <div class="row"><label>정렬</label><div class="seg">${[['left', '왼쪽'], ['center', '가운데'], ['right', '오른쪽']].map(([v, n]) => `<button class="${st.align === v ? 'on' : ''}" data-st="align" data-v="${v}">${n}</button>`).join('')}</div></div>
       <div class="row"><label>위아래 여백</label><div class="seg">${[['s', '좁게'], ['m', '보통'], ['l', '넓게']].map(([v, n]) => `<button class="${st.pad === v ? 'on' : ''}" data-st="pad" data-v="${v}">${n}</button>`).join('')}</div></div>
       <div class="note">휴대폰에서는 여백이 알아서 줄고, 여러 칸은 한 줄로 내려가요.</div></div>`
+    const seg = (key, opts) => `<div class="seg">${opts.map(([v, n]) => `<button class="${b[key] === v ? 'on' : ''}" data-bo="${key}" data-v="${v}">${n}</button>`).join('')}</div>`
+    if (b.t === 'btns') h += `<div class="sec"><div class="sech">버튼</div>
+      <div class="row"><label>모양</label>${seg('look', [['fill', '채움'], ['line', '테두리']])}</div>
+      <div class="row"><label>누르면</label>${seg('link', [['page', '페이지'], ['tel', '전화'], ['kakao', '카카오'], ['url', '주소']])}</div>
+      <div class="note">${{ page: '고른 페이지로 이동해요 · 지금은 <b>메뉴</b>', tel: `<b>${esc(doc.site.phone)}</b> 로 전화를 걸어요`, kakao: '카카오톡 채널 상담을 열어요 · 사이트 설정의 채널 주소를 써요', url: '다른 사이트 주소로 새 탭을 열어요' }[b.link]}</div>
+      <div class="note">두 번째 버튼 글자를 비우면 버튼 하나만 보여요. 휴대폰에서는 버튼이 세로로 꽉 차게 바뀌어요.</div></div>`
+    if (b.t === 'divider') h += `<div class="sec"><div class="sech">선</div>
+      <div class="row"><label>두께</label>${seg('line', [['thin', '얇게'], ['thick', '굵게']])}</div>
+      <div class="row"><label>길이</label>${seg('len', [['short', '짧게'], ['full', '가로 전체']])}</div></div>`
+    if (b.t === 'image') h += `<div class="sec"><div class="sech">사진 모양</div>
+      <div class="row"><label>폭</label>${seg('width', [['full', '화면 가득'], ['mid', '가운데']])}</div>
+      <div class="row"><label>모서리</label>${seg('round', [['no', '각지게'], ['yes', '둥글게']])}</div>
+      <div class="note">사진은 왼쪽 <b>미디어</b>에서 눌러 바꿔도 돼요. 휴대폰에서는 높이가 알아서 줄어요.</div></div>`
     const sws = ['', '#f7f1e6', '#efe7d8', '#ffffff', '#2f3b2a', '#1f261c', '#c08a4a']
     h += `<div class="sec"><div class="sech">배경</div><div class="swatches">${sws.map((c) => `<button class="sw${(st.bg || '') === c ? ' on' : ''}" data-st="bg" data-v="${c}" title="${c || '디자인 기본'}" style="background:${c || 'linear-gradient(135deg,#fff 45%,#f24822 45% 55%,#fff 55%)'}"></button>`).join('')}</div></div>`
   }
@@ -1485,7 +1528,7 @@ $('#left').addEventListener('click', (e) => {
   const ph = t.closest('[data-photo]')
   if (ph) {
     const sb = ui.sel && ui.sel.k === 'block' ? findBlock(ui.sel.id) : null
-    if (!sb || sb.t !== 'sub') return toast('사진이 있는 블록을 먼저 고르세요')
+    if (!sb || (sb.t !== 'sub' && sb.t !== 'image')) return toast('사진이 있는 블록을 먼저 고르세요')
     return change(() => { sb.img = ph.dataset.photo }, '사진을 바꿨어요')
   }
   const adm = t.closest('[data-admin]')
@@ -1649,6 +1692,8 @@ $('#right').addEventListener('click', (e) => {
   if (z) { fit(); return }
   const st = t.closest('[data-st]')
   if (st) { const b = findBlock(ui.sel.id); return change(() => { styleOf(b)[st.dataset.st] = st.dataset.v }) }
+  const bo = t.closest('[data-bo]')
+  if (bo) { const b = findBlock(ui.sel.id); return change(() => { b[bo.dataset.bo] = bo.dataset.v }) }
   const dv = t.closest('[data-dev]')
   if (dv) { ui.dev = dv.dataset.dev; return render() }
   const cell = t.closest('[data-cell]')
