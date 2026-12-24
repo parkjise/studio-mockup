@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <meta name="robots" content="noindex,nofollow">
 <title>디자인 스튜디오 — 올리브 키친</title>
-<meta name="claude:search" content="피그마처럼 생긴 홈페이지 디자인 편집 화면 목업입니다. 위쪽 헤더, 왼쪽 페이지·레이어, 가운데 PC·휴대폰 캔버스, 오른쪽 속성 패널로 되어 있고 블록을 쌓아 고치며 퀵메뉴·팝업·버튼은 끌어서 옮깁니다. 레스토랑 예시 사이트로 보여 줍니다.">
+<meta name="claude:search" content="피그마처럼 생긴 홈페이지 디자인 편집 화면 목업입니다. 위쪽 헤더, 왼쪽 페이지·레이어 목록, 가운데 PC·휴대폰 캔버스, 오른쪽 속성 패널로 되어 있고 블록을 쌓아 고치며 퀵메뉴·팝업·버튼은 끌어서 옮깁니다. 레스토랑 예시 사이트로 보여 줍니다.">
 <!--
   T-375 · 디자인 스튜디오 목업 (기획: docs/CMS_Studio_Plan_v1.0.md)
   - 피그마식 3단: 왼쪽 레이어 · 가운데 캔버스(PC · 모바일 프레임) · 오른쪽 디자인 패널, 아래 떠 있는 도구 막대
@@ -116,10 +116,31 @@
   .file b { display: block; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .file span { color: var(--tx2); }
   .file span i { font-style: normal; }
-  .tabs { display: flex; gap: 2px; padding: 8px 8px 0; }
+  .panel.left { font-size: 12px; }
   .tab { height: 28px; padding: 0 8px; border: 0; background: none; border-radius: 5px; font-weight: 600; color: var(--tx2); }
   .tab:hover { color: var(--tx); }
   .tab.on { color: var(--tx); background: var(--hover); }
+  .tabs { display: flex; align-items: center; gap: 2px; padding: 9px 6px; border-bottom: 1px solid var(--line); }
+  .tabs .tab { height: 30px; padding: 0 8px; border: 0; background: none; border-radius: 7px; font-weight: 550; font-size: 12px; color: var(--tx); }
+  .tabs .tab:hover { background: #f2f3f7; }
+  .tabs .tab.on { background: #efeff1; color: #202025; }
+  .panel.left .scroll { padding: 4px 10px 0; }
+  .panel.left .tree { padding: 0; }
+  .panel.left .li { min-height: 31px; height: auto; padding: 0 3px; gap: 5px; }
+  .panel.left .li:hover { background: #f3f3f4; }
+  .panel.left .li.on { background: #d8edff; }
+  .panel.left .li.top .nm { font-weight: 600; }
+  .panel.left .li.child { padding-left: 23px; height: auto; color: var(--tx); }
+  .panel.left .li svg { width: 14px; height: 14px; color: #707075; flex: none; }
+  .panel.left .li .ic { width: 14px; display: grid; place-items: center; }
+  .panel.left .li .chev { width: 18px; height: 22px; display: grid; place-items: center; border-radius: 4px; }
+  .panel.left .li .chev:hover svg { color: var(--blue); }
+  .panel.left .li .act:hover svg { color: var(--blue); }
+  .panel.left .li .act.keep svg, .panel.left .li .fixed svg { color: #1889ed; }
+  .panel.left .grp { margin: 16px 4px 8px; padding: 0; height: auto; color: var(--tx); font-weight: 700; gap: 5px; }
+  .panel.left .grp:first-child { margin-top: 10px; }
+  .panel.left .grp .ib svg { width: 15px; height: 15px; }
+  .panel.left .grp small { font-weight: 400; color: var(--tx2); font-size: 11px; }
   .tree { padding: 0 8px; }
   .li { display: flex; align-items: center; height: 32px; border-radius: 5px; padding: 0 4px 0 8px; gap: 6px; position: relative; color: var(--tx); }
   .li:hover { background: var(--hover); }
@@ -445,6 +466,20 @@ const EDGE = 16 // 붙었을 때 가장자리와의 거리
 const LABEL = { eyebrow: '작은 제목', title: '제목', text: '설명', btn: '버튼 글자', sign: '서명' }
 const SLOT = ['', '왼쪽 위', '가운데 위', '오른쪽 위', '왼쪽 아래', '가운데 아래', '오른쪽 아래', '이미지 아래', '숨기기']
 const BLOCKED_SLOT = { 5: '가운데 아래 장식선과 겹쳐요' }
+const LI = {
+  down: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 15.5l-6-6 1.4-1.4 4.6 4.6 4.6-4.6L18 9.5z"/></svg>',
+  right: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 12l-6 6-1.4-1.4 4.6-4.6-4.6-4.6L9.5 6z"/></svg>',
+  hash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 9h15M4 15h15M10 3L8 21M16 3l-2 18"/></svg>',
+  lock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>',
+  eye: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+  eyeOff: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 3l18 18M10.6 5.1A10 10 0 0112 5c6.4 0 10 7 10 7a17 17 0 01-3.2 4M6.6 6.6A17 17 0 002 12s3.6 7 10 7a9.6 9.6 0 005.4-1.6M9.9 9.9a3 3 0 004.2 4.2"/></svg>',
+  plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+  fold: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9l4-4 4 4M8 15l4 4 4-4"/></svg>',
+  H: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 4v16M18 4v16M6 12h12"/></svg>',
+  T: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5h14M12 5v15"/></svg>',
+  btn: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3l12 7-5.2 1.4L10 17z"/><path d="M14 15l4 5" stroke="currentColor" stroke-width="2"/></svg>',
+}
+const FIELD_ICON = (k) => (k === 'btn' ? LI.btn : k === 'title' ? LI.H : LI.T)
 const ICON = { hero: '▣', intro: '◫', cards: '▦', notice: '☰', text: '¶', list: '≣', map: '⌖', sub: '▭', cta: '◇', header: '#', footer: '#' }
 const TYPE_NAME = { hero: '메인 비주얼', intro: '소개', cards: '메뉴 카드', notice: '소식 목록', text: '글', list: '메뉴판', map: '지도 · 오시는 길', sub: '서브 상단 이미지', cta: '예약 안내 띠' }
 
@@ -509,7 +544,7 @@ const QUICK = { consult: ['✉', '상담'], reserve: ['◷', '예약'], call: ['
 const BTN = { kakao: ['k', 'K', '카카오톡'], call: ['c', '☏', '전화 걸기'], top: ['t', '↑', '맨 위로'], reserve: ['r', '예약', '예약 · 상담'] }
 
 let published = JSON.stringify(doc)
-const ui = { page: 'home', sel: null, dev: 'pc', ltab: 'layers', rtab: 'design', tool: 'select', zoom: 0.5, px: 0, py: 0, frames: { pc: true, mo: true }, hov: null, space: false, saving: false, aiOut: null, expand: {} }
+const ui = { page: 'home', sel: null, dev: 'pc', ltab: 'layers', rtab: 'design', tool: 'select', zoom: 0.5, px: 0, py: 0, frames: { pc: true, mo: true }, hov: null, space: false, saving: false, aiOut: null, fold: {} }
 const undoStack = [], redoStack = []
 
 /* ───────────────────────── 도우미 ───────────────────────── */
@@ -778,28 +813,28 @@ function renderLeft() {
   h += `<div class="scroll">`
   if (ui.ltab === 'layers') {
     // 페이지
-    h += `<div class="grp"><span class="sp">페이지</span><button class="ib" data-act="addPage" title="페이지 추가">＋</button></div><div class="tree">`
+    h += `<div class="grp"><span class="sp">페이지</span><button class="ib" data-act="addPage" title="페이지 추가">${LI.plus}</button></div><div class="tree">`
     doc.pages.forEach((pg) => {
-      h += `<div class="li${pg.k === ui.page ? ' on' : ''}${pg.menu ? '' : ' off'}" data-page="${pg.k}" ${pg.k === 'home' ? '' : 'draggable="true"'}><span class="ic">${pg.k === 'home' ? '⌂' : '▤'}</span><span class="nm" data-rename="${pg.k}">${esc(pg.name)}</span><span class="meta">${esc(pg.path)}</span>${pg.k === 'home' ? '' : `<button class="ib act${pg.menu ? '' : ' keep'}" data-act="pageMenu" data-k="${pg.k}" title="${pg.menu ? '메뉴에서 숨기기' : '메뉴에 보이기'}">${pg.menu ? '👁' : '—'}</button>`}</div>`
+      h += `<div class="li${pg.k === ui.page ? ' on' : ''}${pg.menu ? '' : ' off'}" data-page="${pg.k}" ${pg.k === 'home' ? '' : 'draggable="true"'}><span class="ic">${pg.k === 'home' ? '⌂' : '▤'}</span><span class="nm" data-rename="${pg.k}">${esc(pg.name)}</span><span class="meta">${esc(pg.path)}</span>${pg.k === 'home' ? '' : `<button class="ib act${pg.menu ? '' : ' keep'}" data-act="pageMenu" data-k="${pg.k}" title="${pg.menu ? '메뉴에서 숨기기' : '메뉴에 보이기'}">${pg.menu ? LI.eye : LI.eyeOff}</button>`}</div>`
     })
     h += `</div>`
     // 레이어
-    h += `<div class="grp" style="margin-top:8px"><span class="sp">레이어 · ${esc(p.name)}</span></div><div class="tree">`
-    h += layerRow({ id: '_header', icon: '#', name: '공통 헤더', locked: true })
+    h += `<div class="grp"><span class="sp">레이어</span><button class="ib" data-act="foldAll" title="전체 접기 또는 펼치기">${LI.fold}</button></div><div class="tree">`
+    h += layerRow({ id: '_header', icon: LI.hash, name: '공통 헤더', locked: true })
     blocks().forEach((b) => {
       const isC = !!b.common
       h += layerRow({ id: b.id, icon: ICON[b.t], name: isC ? doc.common[b.common].name : b.name, purple: isC, hidden: b.hidden, drag: true, block: b })
       if (b.t === 'sub') {
         const on = ui.sel && ui.sel.k === 'crumb'
-        h += `<div class="li child${on ? ' on' : ''}" data-crumbrow="1"><span class="ic blue">›</span><span class="nm">브레드크럼</span><span class="meta">${SLOT[doc.crumb[ui.dev === 'mo' ? 'mo' : 'pc']]}</span></div>`
+        h += `<div class="li child${on ? ' on' : ''}" data-crumbrow="1"><span class="ic">${LI.right}</span><span class="nm">브레드크럼</span><span class="meta">${SLOT[doc.crumb[ui.dev === 'mo' ? 'mo' : 'pc']]}</span></div>`
       }
     })
-    h += layerRow({ id: '_footer', icon: '#', name: '공통 푸터', locked: true })
-    h += `</div><div class="grp" style="margin-top:8px"><span class="sp">떠 있는 요소</span><small style="font-weight:400">사이트 공통</small></div><div class="tree">`
+    h += layerRow({ id: '_footer', icon: LI.hash, name: '공통 푸터', locked: true })
+    h += `</div><div class="grp"><span class="sp">떠 있는 요소</span><small>사이트 공통</small></div><div class="tree">`
     for (const [k, f] of Object.entries(doc.floats)) {
       const on = ui.sel && ui.sel.k === 'float' && ui.sel.id === k
       const hiddenHere = f.hide.includes(ui.page)
-      h += `<div class="li${on ? ' on' : ''}${f.on && !hiddenHere ? '' : ' off'}" data-float="${k}"><span class="ic blue">${f.icon}</span><span class="nm">${esc(f.name)}</span>${hiddenHere && f.on ? '<span class="meta">이 페이지 숨김</span>' : ''}<button class="ib act${f.on ? '' : ' keep'}" data-act="floatOn" data-k="${k}" title="${f.on ? '끄기' : '켜기'}">${f.on ? '👁' : '—'}</button></div>`
+      h += `<div class="li${on ? ' on' : ''}${f.on && !hiddenHere ? '' : ' off'}" data-float="${k}"><span class="ic blue">${f.icon}</span><span class="nm">${esc(f.name)}</span>${hiddenHere && f.on ? '<span class="meta">이 페이지 숨김</span>' : ''}<button class="ib act${f.on ? '' : ' keep'}" data-act="floatOn" data-k="${k}" title="${f.on ? '끄기' : '켜기'}">${f.on ? LI.eye : LI.eyeOff}</button></div>`
     }
     h += `</div><div style="height:24px"></div>`
   } else {
@@ -819,11 +854,12 @@ function renderLeft() {
 }
 function layerRow({ id, icon, name, locked, purple, hidden, drag, block }) {
   const on = ui.sel && ui.sel.k === 'block' && ui.sel.id === id
-  let h = `<div class="li${on && !ui.sel.f ? ' on' : ''}${hidden ? ' off' : ''}${purple ? ' purple' : ''}" data-layer="${id}" ${drag ? 'draggable="true"' : ''}><span class="chev">${block ? (ui.expand[id] || on ? '▾' : '▸') : ''}</span><span class="ic${purple ? ' purple' : ''}">${icon}</span><span class="nm">${esc(name)}</span>${locked ? '<span class="ic" title="디자인 고정 영역">🔒</span>' : `<button class="ib act${hidden ? ' keep' : ''}" data-act="hide" data-id="${id}" title="${hidden ? '보이기' : '숨기기'}">${hidden ? '—' : '👁'}</button>`}</div>`
-  if (block && (ui.expand[id] || on)) {
+  const open = block && !ui.fold[id]
+  let h = `<div class="li top${on && !ui.sel.f ? ' on' : ''}${hidden ? ' off' : ''}${purple ? ' purple' : ''}" data-layer="${id}" ${drag ? 'draggable="true"' : ''}><span class="chev" title="${open ? '접기' : '펼치기'}">${block ? (open ? LI.down : LI.right) : ''}</span><span class="ic${purple ? ' purple' : ''}">${LI.hash}</span><span class="nm">${esc(name)}</span>${locked ? `<span class="ic fixed" title="디자인 고정 영역">${LI.lock}</span>` : `<button class="ib act${hidden ? ' keep' : ''}" data-act="hide" data-id="${id}" title="${hidden ? '보이기' : '숨기기'}">${hidden ? LI.eyeOff : LI.eye}</button>`}</div>`
+  if (open) {
     for (const k of Object.keys(fieldsOf(block))) {
       const fon = on && ui.sel.f === k
-      h += `<div class="li child${fon ? ' on' : ''}" data-layer="${id}" data-lf="${k}"><span class="ic">${k === 'btn' ? '▭' : 'T'}</span><span class="nm">${esc(fieldsOf(block)[k])}</span></div>`
+      h += `<div class="li child${fon ? ' on' : ''}" data-layer="${id}" data-lf="${k}"><span class="ic">${FIELD_ICON(k)}</span><span class="nm">${esc(fieldsOf(block)[k])}</span></div>`
     }
   }
   return h
@@ -1031,7 +1067,7 @@ function select(sel, dev) {
   if (JSON.stringify(sel) === JSON.stringify(ui.sel) && (!dev || dev === ui.dev)) return
   ui.sel = sel
   if (dev) ui.dev = dev
-  if (sel && sel.k === 'block') ui.expand[sel.id] = true
+  if (sel && sel.k === 'block') ui.fold[sel.id] = false
   ui.aiOut = null
   render()
 }
@@ -1338,6 +1374,7 @@ $('#left').addEventListener('click', (e) => {
       ui.page = k; ui.sel = null
     }, '새 페이지를 만들었어요 · 이름을 두 번 눌러 바꾸세요')
     if (a === 'pageMenu') { const pg = doc.pages.find((p) => p.k === act.dataset.k); return change(() => { pg.menu = !pg.menu }, pg.menu ? '메뉴에서 숨겼어요' : '메뉴에 보여요') }
+    if (a === 'foldAll') { const ids = blocks().map((b) => b.id); const anyOpen = ids.some((i) => !ui.fold[i]); ids.forEach((i) => (ui.fold[i] = anyOpen)); return renderLeft() }
     if (a === 'hide') { const b = findBlock(act.dataset.id); return change(() => { b.hidden = !b.hidden }, b.hidden ? '블록을 숨겼어요' : '블록이 다시 보여요') }
     if (a === 'floatOn') { const f = doc.floats[act.dataset.k]; return change(() => { f.on = !f.on }, f.on ? `${f.name} 껐어요` : `${f.name} 켰어요`) }
   }
@@ -1350,7 +1387,7 @@ $('#left').addEventListener('click', (e) => {
   const ly = t.closest('[data-layer]')
   if (ly) {
     const id = ly.dataset.layer
-    if (t.closest('.chev') && !ly.dataset.lf) { ui.expand[id] = !ui.expand[id]; return renderLeft() }
+    if (t.closest('.chev') && !ly.dataset.lf) { ui.fold[id] = !ui.fold[id]; return renderLeft() }
     select({ k: 'block', id, f: ly.dataset.lf || null })
     const el = $(`.frame[data-dev="${ui.dev}"] .blk[data-b="${id}"]`)
     if (el) el.scrollIntoView({ block: 'nearest' })
