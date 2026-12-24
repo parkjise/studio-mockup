@@ -101,6 +101,13 @@
   .chk { display: flex; align-items: center; gap: 8px; padding: 0 16px; height: 28px; }
   .chk input { accent-color: var(--blue); margin: 0; }
   .chk .dim { color: var(--tx3); margin-left: auto; }
+  .chk.tg { justify-content: space-between; cursor: pointer; height: 32px; }
+  .chk.tg input { position: absolute; opacity: 0; pointer-events: none; }
+  .chk.tg i { width: 28px; height: 16px; border-radius: 8px; background: var(--line2); position: relative; flex: none; transition: .15s; }
+  .chk.tg i::after { content: ''; position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; border-radius: 50%; background: #fff; transition: .15s; box-shadow: 0 1px 2px #0003; }
+  .chk.tg input:checked + i { background: var(--blue); }
+  .chk.tg input:checked + i::after { left: 14px; }
+  .chk.tg input:focus-visible + i { outline: 2px solid var(--blue); outline-offset: 2px; }
   .swatches { display: flex; gap: 6px; padding: 4px 16px; flex-wrap: wrap; }
   .sw { width: 20px; height: 20px; border-radius: 4px; border: 1px solid #0000001a; padding: 0; }
   .sw.on { box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px var(--blue); }
@@ -1715,7 +1722,7 @@ function floatPanel(k) {
   }
   h += `</div>`
   if (k === 'quick') {
-    h += `<div class="sec"><div class="sech">버튼<span class="sp"></span><small>위에서부터 순서대로</small></div>${Object.keys(QUICK).map((key) => `<label class="chk"><input type="checkbox" data-item="${key}" ${f.items[key] ? 'checked' : ''}>${QUICK[key][0]} ${QUICK[key][1]}${dupWarn('quick', key)}</label>`).join('')}
+    h += `<div class="sec"><div class="sech">버튼<span class="sp"></span><small>위에서부터 순서대로</small></div>${Object.keys(QUICK).map((key) => `<label class="chk"><input type="checkbox" data-item="${key}" ${f.items[key] ? 'checked' : ''}>${QUICK[key][1]}${dupWarn('quick', key)}</label>`).join('')}
       <div class="row"><label>방향</label><div class="seg"><button class="${f.dir === 'v' ? 'on' : ''}" data-dir="v">세로</button><button class="${f.dir === 'h' ? 'on' : ''}" data-dir="h">가로</button></div></div>
       <div class="note">휴대폰에서는 작은 가로 막대로 보여요.</div></div>`
   }
@@ -1729,7 +1736,7 @@ function floatPanel(k) {
       <div class="row"><label>기간</label><div style="flex:1">${f.period}</div></div>
       <div class="note">사진 · 링크 · 기간은 <span class="lnk">팝업 관리 ↗</span>에서 바꿔요.</div></div>`
   }
-  h += `<div class="sec"><div class="sech">보일 페이지</div>${doc.pages.map((pg) => `<label class="chk"><input type="checkbox" data-hide="${pg.k}" ${f.hide.includes(pg.k) ? '' : 'checked'}>${esc(pg.name)}</label>`).join('')}</div>`
+  h += `<div class="sec"><div class="sech">보일 페이지</div>${doc.pages.map((pg) => `<label class="chk tg"><span>${esc(pg.name)}</span><input type="checkbox" data-hide="${pg.k}" ${f.hide.includes(pg.k) ? '' : 'checked'}><i></i></label>`).join('')}</div>`
   return h
 }
 function dupWarn(kind, key) {
